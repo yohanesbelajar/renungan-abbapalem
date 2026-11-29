@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import PencatatKunjungan from "@/components/PencatatKunjungan";
 import DaftarServiceWorker from "@/components/DaftarServiceWorker";
 import EfekKlik from "@/components/EfekKlik";
+import PenyegarEdisi from "@/components/PenyegarEdisi";
 import { SITE_NAME } from "@/lib/constants";
 import { SITE_URL } from "@/lib/topik";
 
@@ -98,6 +99,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <PencatatKunjungan />
         <DaftarServiceWorker />
         <EfekKlik />
+        <PenyegarEdisi />
       </body>
     </html>
   );

@@ -93,7 +93,10 @@ export default async function DevotionPage({
   }
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-10 sm:py-14">
+    <div
+      className="mx-auto max-w-2xl px-4 py-10 sm:py-14"
+      data-edisi-terkini={d.devotion_date}
+    >
       {/* Breadcrumb */}
       <nav className="flex items-center gap-2 text-[13px] text-tinta-3" aria-label="Breadcrumb">
         <Link href="/" className="transition hover:text-ungu">

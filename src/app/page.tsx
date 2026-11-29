@@ -33,7 +33,7 @@ export default async function HomePage() {
   const pembuka = featured?.body ? pembukaIsi(featured.body, 3, 420) : "";
 
   return (
-    <div>
+    <div data-edisi-terkini={featured?.devotion_date ?? undefined}>
       {/* ============ HERO ============
           Acuan warna dari banner: ungu keluarga Abbalove + jingga/amber matahari
           terbit di laut. Latar lavender→krem, pendar jingga di kanan atas. */}
