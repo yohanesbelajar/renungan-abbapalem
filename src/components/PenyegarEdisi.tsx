@@ -36,8 +36,10 @@ export default function PenyegarEdisi() {
   const jalan = useRef(false);
   const disegarkan = useRef(0);
 
+  const sudahTersembunyi = useRef(false);
+
   const periksa = useCallback(
-    async (segera = false) => {
+    async (segera = false, bolehBanner = true) => {
       if (jalan.current) return;
       const kini = Date.now();
       if (!segera && kini - terakhir.current < JEDA_MS) return;
@@ -64,7 +66,10 @@ export default function PenyegarEdisi() {
           router.refresh();
           return;
         }
-        setBaru(edisi);
+        // Halaman edisi lama: beri tahu, tetapi HANYA kalau halaman ini dibuka
+        // kembali setelah ditinggal (aplikasi di latar) — pembaca yang sedang
+        // menelusuri arsip tidak diganggu pemberitahuan di tiap edisi lama.
+        if (bolehBanner) setBaru(edisi);
       } catch {
         // Jaringan putus/lambat — biarkan halaman apa adanya; coba lagi nanti.
       } finally {
@@ -76,18 +81,25 @@ export default function PenyegarEdisi() {
 
   useEffect(() => {
     const saatTerlihat = () => {
-      if (document.visibilityState === "visible") void periksa(true);
+      if (document.visibilityState === "visible") {
+        // Kembali ke depan setelah ditinggal = aplikasi dibuka dari latar.
+        void periksa(true, sudahTersembunyi.current);
+      } else {
+        sudahTersembunyi.current = true;
+      }
     };
-    const saatFokus = () => void periksa();
+    const saatFokus = () => void periksa(false, sudahTersembunyi.current);
 
     // Pemeriksaan pertama digeser keluar dari badan effect (aturan
     // react-hooks/set-state-in-effect): setState hanya dari callback.
-    const awal = window.setTimeout(() => void periksa(true), 0);
+    // Pada muat pertama cukup segarkan beranda; jangan munculkan pemberitahuan
+    // saat pengunjung baru membuka edisi lama dari arsip.
+    const awal = window.setTimeout(() => void periksa(true, false), 0);
     document.addEventListener("visibilitychange", saatTerlihat);
     window.addEventListener("pageshow", saatFokus);
     window.addEventListener("focus", saatFokus);
     const jam = window.setInterval(() => {
-      if (document.visibilityState === "visible") void periksa();
+      if (document.visibilityState === "visible") void periksa(false, true);
     }, JEDA_TERBUKA_MS);
 
     return () => {
