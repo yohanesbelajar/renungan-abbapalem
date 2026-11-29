@@ -24,7 +24,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 type Edisi = { tanggal: string; slug: string; judul: string };
 
 const JEDA_MS = 45_000; // jarak minimal antar pemeriksaan biasa
-const JEDA_TERBUKA_MS = 300_000; // pemeriksaan berkala selama halaman terlihat
+// Pemeriksaan berkala hanya untuk halaman yang DIBIARKAN TERBUKA (mis. melewati
+// tengah malam). Pemicu utama tetap saat aplikasi dibuka/dikembalikan ke depan.
+// 15 menit, bukan 5: satu pemeriksaan hanya 110 byte + satu baris Supabase, dan
+// halaman yang sedang dibaca tidak perlu diperiksa sesering itu.
+const JEDA_TERBUKA_MS = 900_000;
 const MAKS_SEGARKAN = 3; // batas penyegaran per muat halaman (anti-ulang tanpa henti)
 
 export default function PenyegarEdisi() {
