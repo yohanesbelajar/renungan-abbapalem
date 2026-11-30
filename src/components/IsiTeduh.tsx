@@ -111,7 +111,13 @@ export default function IsiTeduh({ isi }: { isi: string }) {
         ))}
       </div>
 
-      {rujukan && <PopupAyat rujukan={rujukan} tutup={() => setRujukan(null)} />}
+      {rujukan && (
+        <PopupAyat
+          rujukan={rujukan}
+          ukuranHuruf={HURUF[ukuran]}
+          tutup={() => setRujukan(null)}
+        />
+      )}
       {salah && (
         <div
           role="dialog"

@@ -110,10 +110,13 @@ function Ikon({ d, ...p }: { d: string } & React.SVGProps<SVGSVGElement>) {
 export function PopupAyat({
   rujukan,
   cadangan,
+  ukuranHuruf,
   tutup,
 }: {
   rujukan: Rujukan | null;
   cadangan?: { rujukan: string; teks: string };
+  /** Ukuran huruf teks ayat; diisi ukuran isi saat teduh supaya keduanya sama. */
+  ukuranHuruf?: string;
   tutup: () => void;
 }) {
   const [ayat, setAyat] = useState<AyatTerpilih[] | null>(null);
@@ -270,6 +273,8 @@ export function PopupAyat({
         {/* Isi ayat — panel terang, tinta plum */}
         <div
           ref={refIsi}
+          data-ukuran-ayat={ukuranHuruf ?? "16px"}
+          style={ukuranHuruf ? { fontSize: ukuranHuruf } : undefined}
           className={`ayat-isi min-h-0 flex-1 overflow-y-auto overscroll-contain bg-kertas px-5 pb-8 pt-4 text-[16px] leading-[1.8] text-tinta ${
             adaLanjutan
               ? "[mask-image:linear-gradient(to_bottom,#000_90%,transparent_100%)]"
