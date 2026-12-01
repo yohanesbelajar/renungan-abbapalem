@@ -40,6 +40,12 @@ export default function Header() {
             Topik
           </Link>
           <Link
+            href="/alkitab"
+            className="hidden min-h-11 items-center rounded-full px-3 text-tinta-2 transition hover:bg-lavender hover:text-plum sm:inline-flex"
+          >
+            Alkitab
+          </Link>
+          <Link
             href="/grup"
             className="hidden min-h-11 items-center rounded-full px-3 text-tinta-2 transition hover:bg-lavender hover:text-plum sm:inline-flex"
           >

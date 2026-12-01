@@ -8,12 +8,12 @@
 //    tampilkan /offline (halaman HTML yang ikut di-precache).
 //  - Gambar: jaringan dulu, disimpan ke cache gambar; bila jaringan gagal,
 //    pakai simpanan (splash & ikon bilah tetap tampil tanpa sinyal).
-//  - /alkitab/*.json: cache dulu (teks Alkitab tidak berubah).
+//  - /alkitab/*.json dan /alkitab-bimk/*.json: cache dulu (teks Alkitab tidak berubah).
 //  - Aset /_next/static/*: cache dulu (namanya ber-hash).
 //  - /api/*: tidak disentuh (data harus segar).
 // Versi cache dinaikkan setiap kali build berubah — ganti angka VERSI.
 
-const VERSI = "sate-v4";
+const VERSI = "sate-v5";
 const CACHE_INTI = `${VERSI}-inti`;
 const CACHE_HALAMAN = `${VERSI}-halaman`;
 const CACHE_ASET = `${VERSI}-aset`;
@@ -71,7 +71,11 @@ self.addEventListener("fetch", (e) => {
   if (url.pathname.startsWith("/api/")) return;
 
   // Teks Alkitab & aset ber-hash: cache dulu.
-  if (url.pathname.startsWith("/alkitab/") || url.pathname.startsWith("/_next/static/")) {
+  if (
+    url.pathname.startsWith("/alkitab/") ||
+    url.pathname.startsWith("/alkitab-bimk/") ||
+    url.pathname.startsWith("/_next/static/")
+  ) {
     e.respondWith(
       (async () => {
         const c = await caches.open(CACHE_ASET);
