@@ -2,6 +2,7 @@ import Link from "next/link";
 import MenuMobile from "./MenuMobile";
 import HeaderAkun from "./HeaderAkun";
 import TombolTema from "./TombolTema";
+import TombolMusikNatal from "./natal/TombolMusikNatal";
 
 // Header ini SENGAJA tidak menyentuh cookie/sesi. Dulu ia memanggil
 // createClient() lalu auth.getUser(), sehingga setiap halaman ditandai
@@ -57,6 +58,7 @@ export default function Header() {
           >
             Tentang
           </Link>
+          <TombolMusikNatal />
           <TombolTema className="hidden sm:inline-flex" />
           <HeaderAkun />
           <MenuMobile />

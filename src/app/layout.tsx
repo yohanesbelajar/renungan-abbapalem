@@ -66,12 +66,21 @@ export const viewport: Viewport = {
   themeColor: "#9a4b9e",
 };
 
+// Saklar musim — dipasang sebelum cat pertama (anti-kedip), seperti SKRIP_TEMA.
+// Desain semula tetap dasarnya; dekorasi hanya muncul saat atribut ini ada.
+//   natal     : 1–30 Desember
+//   tahun-baru: 31 Desember – 5 Januari (gaya baru menyusul; tanpa atribut =
+//               tampilan normal)
+// Waktu dihitung dalam WIB (Asia/Jakarta) apa pun zona waktu perangkat.
+const SKRIP_MUSIM = `try{var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Jakarta",day:"numeric",month:"numeric"}).format(new Date()).split("/");var t=+p[0],b=+p[1],m="";if(b===12&&t<=30)m="natal";else if((b===12&&t>=31)||(b===1&&t<=5))m="tahun-baru";if(m)document.documentElement.setAttribute("data-musim",m);}catch(e){}`;
+
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="id" className={`${geistSans.variable} h-full antialiased`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: SKRIP_TEMA }} />
+        <script dangerouslySetInnerHTML={{ __html: SKRIP_MUSIM }} />
       </head>
       <body className="flex min-h-full flex-col bg-cream text-tinta">
         {/* Splash pembuka — HTML murni + CSS, hilang sendiri walau JS gagal */}

@@ -42,6 +42,10 @@ export default function Footer() {
           <p>
             Alkitab dikutip dari ALKITAB (TB) © LAI 1974.
           </p>
+          <p className="kredit-natal">
+            Musik Natal: "Jingle Bells (Calm)" Kevin MacLeod (incompetech.com)
+            — CC BY 3.0.
+          </p>
           <p>© {new Date().getFullYear()} Abbalove Palem</p>
         </div>
       </div>

@@ -751,6 +751,204 @@ body {
   border-radius: 4px;
 }
 
+/* ========== Dekorasi Natal (musim, 1–30 Des) ==========================
+   Semua tersembunyi sebagai dasar — hanya tampil saat <html data-musim="natal">
+   dipasang skrip saklar musim di layout.tsx (sebelum cat pertama).
+   Di luar musim tidak ada satu pun aturan ini yang aktif, jadi tampilan
+   kembali persis desain semula. Lihat components/natal/DekorasiNatal.tsx. */
+.natal-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  display: none;
+}
+.natal-pita,
+.tombol-musik-natal,
+.kredit-natal {
+  display: none;
+}
+html[data-musim="natal"] .natal-layer {
+  display: block;
+}
+html[data-musim="natal"] .natal-pita {
+  display: inline-block;
+}
+html[data-musim="natal"] .kredit-natal {
+  display: block;
+}
+html[data-musim="natal"] .tombol-musik-natal {
+  display: inline-flex;
+}
+
+/* Rangkaian daun di tepi atas hero */
+.natal-garland {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 74px;
+  background-image: radial-gradient(38px 30px at 20px 8px, #357a4f 0 60%, transparent 62%),
+    radial-gradient(46px 34px at 70px 20px, #2b6542 0 60%, transparent 62%),
+    radial-gradient(40px 30px at 120px 6px, #357a4f 0 60%, transparent 62%);
+  background-size: 150px 60px;
+  background-repeat: repeat-x;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.18));
+  -webkit-mask-image: linear-gradient(#000 70%, transparent);
+  mask-image: linear-gradient(#000 70%, transparent);
+}
+.natal-kerucut {
+  position: absolute;
+  top: -4px;
+}
+.natal-kiri {
+  left: -20px;
+}
+.natal-kanan {
+  right: -20px;
+}
+.natal-gantung {
+  position: absolute;
+  top: 8px;
+  left: 0;
+  right: 0;
+  height: 0;
+}
+.natal-gantung > div {
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  animation: natal-goyang 4.5s ease-in-out infinite alternate;
+}
+.natal-gantung > div:nth-child(2n) {
+  animation-delay: -2s;
+}
+.natal-gantung > div:nth-child(3n) {
+  animation-delay: -3.2s;
+}
+.natal-tali {
+  display: block;
+  width: 2px;
+  background: linear-gradient(#b98a2e, rgba(185, 138, 46, 0.35));
+}
+@keyframes natal-goyang {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
+}
+
+/* Pita "Selamat Natal" — mengalir di antara judul dan paragraf */
+.natal-pita {
+  position: relative;
+  margin: 1.5rem auto 0;
+  background: linear-gradient(#b3261e, #8f1d17);
+  color: #ffe9b8;
+  font: 700 15px/1 system-ui, sans-serif;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  padding: 13px 30px 13px 36px;
+  border-radius: 6px;
+  box-shadow: 0 8px 22px rgba(140, 20, 15, 0.35);
+  white-space: nowrap;
+}
+.natal-pita::before,
+.natal-pita::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  border-style: solid;
+}
+.natal-pita::before {
+  right: 100%;
+  border-width: 0 22px 38px 0;
+  border-color: transparent #6d1410 transparent transparent;
+}
+.natal-pita::after {
+  left: 100%;
+  border-width: 38px 22px 0 0;
+  border-color: transparent transparent transparent #6d1410;
+}
+
+/* Tombol musik Santa di header — figur bergoyang saat musik berjalan */
+.tombol-musik-natal {
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  position: relative;
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.97), rgba(244, 240, 250, 0.9));
+  box-shadow: 0 4px 12px rgba(138, 100, 32, 0.3), inset 0 0 0 2px rgba(185, 138, 46, 0.5);
+  transition: transform 0.15s;
+}
+.tombol-musik-natal:hover {
+  transform: scale(1.08);
+}
+.tombol-musik-natal:active {
+  transform: scale(0.96);
+}
+.tombol-musik-natal > svg:first-child {
+  animation: bel-ayun 2.8s ease-in-out infinite;
+  transform-origin: 50% 20%;
+}
+.tombol-musik-natal[aria-pressed="true"] > svg:first-child {
+  animation: bel-ayun-cepat 1.1s ease-in-out infinite;
+}
+.tombol-musik-natal:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.tombol-musik-gelombang {
+  position: absolute;
+  right: -2px;
+  top: 7px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.tombol-musik-natal[aria-pressed="true"] .tombol-musik-gelombang {
+  opacity: 1;
+}
+@keyframes bel-ayun {
+  0%,
+  88%,
+  100% {
+    transform: rotate(0);
+  }
+  92% {
+    transform: rotate(7deg);
+  }
+  96% {
+    transform: rotate(-6deg);
+  }
+}
+@keyframes bel-ayun-cepat {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .natal-gantung > div,
+  .tombol-musik-natal > svg:first-child {
+    animation: none;
+  }
+}
+
+
 /* ========== Efek klik global ============================================
    Umpan balik halus di titik tekan mana pun (lihat components/EfekKlik.tsx).
    Satu cincin tipis + pendar yang memudar ±0,45 detik lalu lenyap.
