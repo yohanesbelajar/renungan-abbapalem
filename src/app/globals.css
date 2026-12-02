@@ -764,16 +764,12 @@ body {
   z-index: 0;
   display: none;
 }
-.natal-pita,
 .tombol-musik-natal,
 .kredit-natal {
   display: none;
 }
 html[data-musim="natal"] .natal-layer {
   display: block;
-}
-html[data-musim="natal"] .natal-pita {
-  display: inline-block;
 }
 html[data-musim="natal"] .kredit-natal {
   display: block;
@@ -842,38 +838,6 @@ html[data-musim="natal"] .tombol-musik-natal {
   to {
     transform: rotate(3deg);
   }
-}
-
-/* Pita "Selamat Natal" — mengalir di antara judul dan paragraf */
-.natal-pita {
-  position: relative;
-  margin: 1.5rem auto 0;
-  background: linear-gradient(#b3261e, #8f1d17);
-  color: #ffe9b8;
-  font: 700 15px/1 system-ui, sans-serif;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  padding: 13px 30px 13px 36px;
-  border-radius: 6px;
-  box-shadow: 0 8px 22px rgba(140, 20, 15, 0.35);
-  white-space: nowrap;
-}
-.natal-pita::before,
-.natal-pita::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  border-style: solid;
-}
-.natal-pita::before {
-  right: 100%;
-  border-width: 0 22px 38px 0;
-  border-color: transparent #6d1410 transparent transparent;
-}
-.natal-pita::after {
-  left: 100%;
-  border-width: 38px 22px 0 0;
-  border-color: transparent transparent transparent #6d1410;
 }
 
 /* Tombol musik Santa di header — figur bergoyang saat musik berjalan */

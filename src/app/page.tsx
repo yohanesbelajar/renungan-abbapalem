@@ -1,6 +1,6 @@
 import Link from "next/link";
 import DevotionCardItem from "@/components/DevotionCardItem";
-import { DekorasiNatal, PitaNatal } from "@/components/natal/DekorasiNatal";
+import { DekorasiNatal } from "@/components/natal/DekorasiNatal";
 import { IkonBuku, IkonPanah } from "@/components/Ikon";
 import { todayJakarta, formatTanggalID } from "@/lib/dates";
 import { SITE_NAME, VALUE_STATEMENT } from "@/lib/constants";
@@ -87,9 +87,6 @@ export default async function HomePage() {
                   aria-hidden
                   className="mx-auto mt-4 block h-[5px] w-[96px] rounded-full bg-[linear-gradient(90deg,rgba(247,194,116,0)_0%,rgba(224,138,0,0.55)_50%,rgba(247,194,116,0)_100%)]"
                 />
-
-                {/* Pita Natal — mengalir di alur teks, tidak menimpa apa pun */}
-                <PitaNatal />
 
                 {pembuka && (
                   <p className="mx-auto mt-7 max-w-2xl text-[16px] leading-relaxed text-tinta-2 sm:text-[17.5px]">

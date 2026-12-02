@@ -78,8 +78,5 @@ export function DekorasiNatal() {
   );
 }
 
-// Pita "Selamat Natal" — disisipkan alur teks (bukan menimpa), jadi aman
-// di lebar berapa pun. Tampil hanya saat musim Natal.
-export function PitaNatal() {
-  return <span className="natal-pita">Selamat Natal</span>;
-}
+// Pita "Selamat Natal" dihapus atas permintaan Jo (2 Des 2026) — komponen
+// PitaNatal dan gaya .natal-pita ikut dibuang supaya tidak jadi kode mati.
