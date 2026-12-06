@@ -613,20 +613,50 @@ body {
   margin-right: -0.08em;
 }
 
-/* Warna biru import PDF: jadi plum, kecuali label bagian pendek → amber */
+/* Warna biru dari impor PDF TETAP dibedakan (permintaan Jo 6 Des 2026):
+   teks penekanan biru → ungu brand, bukan disamakan dengan tinta biasa.
+   Label bagian pendek tetap amber. */
 .isi-teduh [style*="#0000FF"],
-.isi-teduh [style*="#0000ff"] {
-  color: var(--color-plum) !important;
+.isi-teduh [style*="#0000ff"],
+.isi-teduh [style*="#1a34c8"],
+.isi-teduh [style*="#1A34C8"] {
+  color: var(--color-ungu) !important;
 }
+:root[data-tema="gelap"] .isi-teduh [style*="#0000FF"],
+:root[data-tema="gelap"] .isi-teduh [style*="#0000ff"],
+:root[data-tema="gelap"] .isi-teduh [style*="#1a34c8"],
+:root[data-tema="gelap"] .isi-teduh [style*="#1A34C8"],
+:root.dark .isi-teduh [style*="#0000FF"],
+:root.dark .isi-teduh [style*="#0000ff"],
+:root.dark .isi-teduh [style*="#1a34c8"],
+:root.dark .isi-teduh [style*="#1A34C8"] {
+  color: var(--color-ungu) !important;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="terang"]) .isi-teduh [style*="#0000FF"],
+  :root:not([data-tema="terang"]) .isi-teduh [style*="#0000ff"],
+  :root:not([data-tema="terang"]) .isi-teduh [style*="#1a34c8"],
+  :root:not([data-tema="terang"]) .isi-teduh [style*="#1A34C8"] {
+    color: var(--color-ungu) !important;
+  }
+}
+.blok-label-lembar,
+.blok-label-lembar em,
+.blok-label-lembar strong,
 .blok-label-lembar [style*="#0000FF"],
 .blok-label-lembar [style*="#0000ff"] {
-  color: var(--color-jingga) !important;
+  color: var(--color-jingga);
   font-style: normal;
   font-family: var(--font-geist-sans), system-ui, sans-serif;
   font-size: 10.5px;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   font-weight: 700;
+}
+/* Label bagian versi HTML (blok-label) memakai warna biru dari CSS, bukan inline */
+.blok-label-lembar.blok-label h2,
+.blok-label-lembar.blok-label h3 {
+  color: var(--color-jingga);
 }
 
 /* Daftar pertanyaan: tanpa kotak lavender, nomor amber */

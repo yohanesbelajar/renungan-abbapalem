@@ -107,13 +107,21 @@ export default function IsiTeduh({ isi }: { isi: string }) {
         className="isi-teduh mt-5 space-y-4 leading-[1.85] text-tinta"
         style={{ "--skala": SKALA[ukuran] } as React.CSSProperties}
       >
-        {blok.map((b, i) => (
-          <div
-            key={i}
-            className={`${KELAS[b.jenis] ?? ""}${labelBagian(b.html) ? " blok-label-lembar" : ""}`}
-            dangerouslySetInnerHTML={{ __html: b.html }}
-          />
-        ))}
+        {blok.map((b, i) => {
+          const label = labelBagian(b.html);
+          // Label bagian: buang warna inline dari impor PDF supaya warnanya
+          // diatur tema (amber) dan tidak bentrok dengan aturan mode gelap.
+          const html = label
+            ? b.html.replace(/color\s*:\s*#[0-9a-fA-F]{3,8}\s*;?/g, "")
+            : b.html;
+          return (
+            <div
+              key={i}
+              className={`${KELAS[b.jenis] ?? ""}${label ? " blok-label-lembar" : ""}`}
+              dangerouslySetInnerHTML={{ __html: html }}
+            />
+          );
+        })}
       </div>
 
       {rujukan && (
