@@ -56,7 +56,9 @@ export async function GET(
           "Content-Length": String(akhir - awal + 1),
           "Content-Range": `bytes ${awal}-${akhir}/${total}`,
           "Accept-Ranges": "bytes",
-          "Cache-Control": "public, max-age=86400, s-maxage=86400",
+          // Jangan biarkan CDN menyimpan potongan 206: satu URL bisa
+          // menyajikan byte awal untuk permintaan lain. Cukup cache browser.
+          "Cache-Control": "private, max-age=31536000",
         },
       });
     }
