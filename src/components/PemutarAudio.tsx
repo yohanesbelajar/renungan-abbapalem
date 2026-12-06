@@ -179,7 +179,7 @@ export default function PemutarAudio({
           aria-label="Mundur 15 detik"
           className="rounded-[2px] px-1.5 py-0.5 text-[11.5px] font-semibold text-tinta-3 transition hover:text-ungu"
         >
-          ↺15
+          −15 dtk
         </button>
         <button
           type="button"
@@ -187,7 +187,7 @@ export default function PemutarAudio({
           aria-label="Maju 15 detik"
           className="rounded-[2px] px-1.5 py-0.5 text-[11.5px] font-semibold text-tinta-3 transition hover:text-ungu"
         >
-          15↻
+          +15 dtk
         </button>
         <span className="ml-1 text-[11px] tabular-nums text-tinta-3">
           {galat ? "gagal" : `${jam(waktu)} / ${jam(total)}`}
