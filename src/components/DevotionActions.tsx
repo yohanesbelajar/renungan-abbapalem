@@ -87,7 +87,7 @@ export default function DevotionActions({
   }
 
   return (
-    <div className="mt-8 flex flex-wrap items-center gap-2.5">
+    <div className="aksi-lembar mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
       <button
         onClick={toggleHeart}
         disabled={busy}

@@ -549,6 +549,273 @@ body {
   border-radius: 3px;
 }
 
+/* ============ Halaman renungan "Lembar Renungan" (dipilih Jo 6 Des 2026) ============
+   Folio koran menggantikan pil edisi/tema, judul serif, isi serif 19,5 px
+   (66 huruf/baris di desktop, 18 px di HP), label bagian amber, audio jadi
+   garis tipis, aksi jadi tautan, arsip terkait jadi ledger. */
+
+.a-folio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 0.7rem;
+  border-top: 3px solid var(--color-plum);
+  padding-top: 0.7rem;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-tinta-3);
+}
+.a-bintang {
+  color: var(--color-senja);
+}
+.a-tema {
+  margin-left: auto;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-style: italic;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--color-jingga);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.a-tema:hover {
+  border-bottom-color: var(--color-senja);
+}
+
+/* Isi renungan: serif, ukuran dasar responsif, skala pilihan pengunjung */
+.isi-teduh {
+  font-family: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  font-size: calc(var(--dasar-isi, 19.5px) * var(--skala, 1));
+  line-height: 1.7;
+  max-width: 64ch;
+}
+.isi-teduh strong {
+  font-weight: 600;
+}
+.isi-teduh > div {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.isi-teduh > div + div {
+  margin-top: 1.05em;
+}
+.isi-teduh > div:nth-child(2) > p::first-letter {
+  float: left;
+  font-size: 3.55em;
+  line-height: 0.78;
+  font-weight: 600;
+  color: var(--color-plum);
+  padding: 0.07em 0 0 0;
+  margin-right: -0.08em;
+}
+
+/* Warna biru import PDF: jadi plum, kecuali label bagian pendek → amber */
+.isi-teduh [style*="#0000FF"],
+.isi-teduh [style*="#0000ff"] {
+  color: var(--color-plum) !important;
+}
+.blok-label-lembar [style*="#0000FF"],
+.blok-label-lembar [style*="#0000ff"] {
+  color: var(--color-jingga) !important;
+  font-style: normal;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-size: 10.5px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+/* Daftar pertanyaan: tanpa kotak lavender, nomor amber */
+.isi-teduh .daftar-isi {
+  background: transparent;
+  padding: 0.95rem 0;
+  border-radius: 0;
+  border-top: 1px solid var(--color-garis-tipis);
+  border-bottom: 1px solid var(--color-garis-tipis);
+  margin: 1.5rem 0;
+  font-weight: 500;
+}
+.isi-teduh .daftar-isi ol {
+  list-style: none;
+  counter-reset: a;
+  padding: 0;
+}
+.isi-teduh .daftar-isi li {
+  counter-increment: a;
+  position: relative;
+  padding-left: 2.4rem;
+  margin: 0.2rem 0 1rem;
+  font-weight: 600;
+  font-size: 0.93em;
+  line-height: 1.55;
+}
+.isi-teduh .daftar-isi li:last-child {
+  margin-bottom: 0;
+}
+.isi-teduh .daftar-isi li::before {
+  content: counter(a) ".";
+  position: absolute;
+  left: 0;
+  top: -0.05em;
+  font-style: italic;
+  font-size: 1.3em;
+  font-weight: 500;
+  color: var(--color-senja);
+}
+
+/* Penutup isi + kolofon */
+.a-tamat {
+  text-align: center;
+  color: var(--color-senja);
+  font-size: 17px;
+  margin: 1.8rem 0 0.2rem;
+}
+.a-kolofon {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-tinta-3);
+  border-top: 1px solid var(--color-garis-tipis);
+  padding-top: 0.75rem;
+  margin-top: 0.4rem;
+}
+
+/* Aksi: tautan bergaris, bukan tombol pil */
+.aksi-lembar .btn {
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--color-garis);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0.1rem 0;
+  height: auto;
+  min-height: 0;
+  gap: 0.35rem;
+  color: var(--color-ungu-2);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* Warna ikon/huruf di atas latar plum (token cream berbalik di mode gelap) */
+.tombol-putar {
+  color: var(--color-cream);
+}
+[role="group"] button[aria-pressed="true"] {
+  background: var(--color-plum);
+  color: var(--color-cream);
+}
+
+/* Navigasi edisi sebelum/berikutnya */
+.nav-edisi {
+  border-top: 3px solid var(--color-plum);
+}
+.edisi-taut {
+  padding: 0.15rem 0;
+  text-decoration: none;
+}
+.edisi-taut > span:last-child {
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--color-plum);
+}
+
+/* Arsip terkait: ledger bertanggal, sama seperti beranda */
+.ledger-edisi {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 3px solid var(--color-plum);
+}
+.ledger-edisi li {
+  border-bottom: 1px solid var(--color-garis-tipis);
+}
+.ledger-edisi a {
+  display: grid;
+  grid-template-columns: 150px 1fr auto;
+  gap: 1.5rem;
+  align-items: baseline;
+  padding: 0.9rem 0.1rem;
+  text-decoration: none;
+}
+.ledger-edisi .tgl {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--color-tinta-3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ledger-edisi .jd {
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: 19px;
+  line-height: 1.25;
+  color: var(--color-plum);
+}
+.ledger-edisi a:hover .jd {
+  color: var(--color-ungu);
+}
+.ledger-edisi .tema {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--color-tinta-3);
+}
+
+@media (max-width: 899px) {
+  .a-folio {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.15rem 0.75rem;
+    align-items: start;
+  }
+  .a-folio > span:nth-child(2),
+  .a-folio > span:nth-child(4) {
+    display: none;
+  }
+  .a-folio > span {
+    grid-column: 1;
+  }
+  .a-tema {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    margin-left: 0;
+    text-align: right;
+    align-self: start;
+  }
+  .isi-teduh {
+    --dasar-isi: 18px;
+    max-width: 100%;
+    line-height: 1.76;
+  }
+  .isi-teduh > div:nth-child(2) > p::first-letter {
+    float: none;
+    font-family: inherit;
+    font-size: 1em;
+    line-height: inherit;
+    font-weight: inherit;
+    color: inherit;
+    padding: 0;
+    margin: 0;
+  }
+  .ledger-edisi a {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+  .ledger-edisi .tema {
+    display: none;
+  }
+}
+
 /* Kartu standar: permukaan putih, garis bisikan, bayangan berlapis */
 .kartu {
   background: var(--color-kertas);
@@ -594,7 +861,7 @@ body {
 /* Bidang isi saat teduh — ukuran huruf diatur pemilih kecil/sedang/besar
    lewat variabel --ukuran-isi pada wadah. Bawaan 17.5px = tampilan lama. */
 .isi-teduh {
-  font-size: var(--ukuran-isi, 17.5px);
+  font-size: calc(var(--dasar-isi, 19.5px) * var(--skala, 1));
 }
 .isi-teduh p {
   margin: 0;

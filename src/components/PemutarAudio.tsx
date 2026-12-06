@@ -115,7 +115,7 @@ export default function PemutarAudio({
   if (galat && !total) return null;
 
   return (
-    <div className="mt-5 rounded-xl border border-garis bg-kertas px-3 py-2.5 shadow-[0_1px_2px_rgba(31,27,24,0.04)]">
+    <div className="pemutar-audio mt-5 border-y border-garis-tipis py-2.5">
       <audio
         ref={audio}
         src={src}
@@ -142,7 +142,7 @@ export default function PemutarAudio({
           type="button"
           onClick={alih}
           aria-label={main ? "Jeda audio" : "Dengarkan renungan"}
-          className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-gradient-to-br from-[#8a2c86] to-[#5b2a63] text-white shadow-[0_2px_6px_rgba(53,22,58,0.3)] transition hover:brightness-110"
+          className="tombol-putar flex h-10 w-10 flex-none items-center justify-center rounded-[2px] bg-plum transition hover:brightness-110"
         >
           {main ? (
             <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden>
@@ -177,7 +177,7 @@ export default function PemutarAudio({
           type="button"
           onClick={() => maju(-15)}
           aria-label="Mundur 15 detik"
-          className="rounded-full px-1.5 py-0.5 text-[11.5px] font-semibold text-tinta-3 transition hover:text-ungu"
+          className="rounded-[2px] px-1.5 py-0.5 text-[11.5px] font-semibold text-tinta-3 transition hover:text-ungu"
         >
           ↺15
         </button>
@@ -185,7 +185,7 @@ export default function PemutarAudio({
           type="button"
           onClick={() => maju(15)}
           aria-label="Maju 15 detik"
-          className="rounded-full px-1.5 py-0.5 text-[11.5px] font-semibold text-tinta-3 transition hover:text-ungu"
+          className="rounded-[2px] px-1.5 py-0.5 text-[11.5px] font-semibold text-tinta-3 transition hover:text-ungu"
         >
           15↻
         </button>
@@ -196,7 +196,7 @@ export default function PemutarAudio({
           value={laju}
           onChange={(e) => ubahLaju(Number(e.target.value))}
           aria-label="Kecepatan audio"
-          className="ml-auto rounded-full border border-garis bg-kertas px-1.5 py-0.5 text-[11.5px] font-semibold text-tinta-2"
+          className="ml-auto rounded-[2px] border border-garis px-1.5 py-0.5 text-[11.5px] font-semibold text-tinta-2"
         >
           {[0.75, 1, 1.25, 1.5].map((v) => (
             <option key={v} value={v}>

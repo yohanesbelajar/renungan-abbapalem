@@ -30,11 +30,16 @@ const KELAS: Record<string, string> = {
 
 // Tinggi huruf isi per pilihan. Sedang = ukuran yang sudah dipakai sekarang,
 // jadi pengunjung yang tidak menyentuh pemilih melihat tampilan yang sama persis.
-const HURUF: Record<Ukuran, string> = {
-  kecil: "15.75px",
-  sedang: "17.5px",
-  besar: "21px",
-};
+// Skala relatif untuk isi serif: ukuran dasar 19,5 px (18 px di HP) dikali
+// angka ini. Dipakai lewat CSS variabel supaya tetap responsif.
+const SKALA: Record<Ukuran, number> = { kecil: 0.84, sedang: 1, besar: 1.13 };
+
+// Label bagian hasil impor PDF ("Pengajaran:", "Ilustrasi:") — hanya teks
+// pendek yang berdiri sendiri. Kalimat panjang berwarna biru bukan label.
+function labelBagian(html: string): boolean {
+  const teks = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  return /^[A-Za-z][A-Za-z ]{2,28}:$/.test(teks);
+}
 
 export default function IsiTeduh({ isi }: { isi: string }) {
   const wadah = useRef<HTMLDivElement>(null);
@@ -100,12 +105,12 @@ export default function IsiTeduh({ isi }: { isi: string }) {
         data-ukuran={ukuran}
         data-siap={siap ? "ya" : "belum"}
         className="isi-teduh mt-5 space-y-4 leading-[1.85] text-tinta"
-        style={{ "--ukuran-isi": HURUF[ukuran] } as React.CSSProperties}
+        style={{ "--skala": SKALA[ukuran] } as React.CSSProperties}
       >
         {blok.map((b, i) => (
           <div
             key={i}
-            className={KELAS[b.jenis] ?? ""}
+            className={`${KELAS[b.jenis] ?? ""}${labelBagian(b.html) ? " blok-label-lembar" : ""}`}
             dangerouslySetInnerHTML={{ __html: b.html }}
           />
         ))}
@@ -114,7 +119,7 @@ export default function IsiTeduh({ isi }: { isi: string }) {
       {rujukan && (
         <PopupAyat
           rujukan={rujukan}
-          ukuranHuruf={HURUF[ukuran]}
+          ukuranHuruf={`${Math.round(19.5 * SKALA[ukuran])}px`}
           tutup={() => setRujukan(null)}
         />
       )}

@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { formatTanggalID } from "@/lib/dates";
 import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
-import DevotionCardItem from "@/components/DevotionCardItem";
 import DevotionActions from "@/components/DevotionActions";
 import IsiTeduh from "@/components/IsiTeduh";
 import PemutarAudio from "@/components/PemutarAudio";
@@ -92,6 +92,11 @@ export default async function DevotionPage({
     completed = !!prog.data;
   }
 
+  const menit = (() => {
+    const kata = d.body.replace(/<[^>]+>/g, " ").trim().split(/\s+/).filter(Boolean).length;
+    return Math.max(2, Math.round(kata / 180));
+  })();
+
   return (
     <div
       className="mx-auto max-w-2xl px-4 py-10 sm:py-14"
@@ -108,31 +113,33 @@ export default async function DevotionPage({
         </Link>
       </nav>
 
-      {/* Kepala edisi + penanda tema */}
-      <div className="mt-6 flex flex-wrap items-center gap-2">
-        <span className="label-kecil rounded-full border border-garis bg-kertas px-2.5 py-1 text-tinta-2 shadow-[0_1px_2px_rgba(31,27,24,0.04)]">
+      {/* Folio edisi: garis koran + edisi · tanggal · waktu baca, tema di kanan.
+          Menggantikan pil "EDISI …" dan pil tema bertitik (dipilih Jo 6 Des 2026). */}
+      <div className="a-folio mt-6">
+        <span>
+          <span className="a-bintang" aria-hidden>
+            ✧
+          </span>{" "}
           {kepalaEdisi(d.devotion_date)}
         </span>
+        <span className="a-titik" aria-hidden>
+          ·
+        </span>
+        <span>{tanggalPanjang(d.devotion_date)}</span>
+        <span className="a-titik" aria-hidden>
+          ·
+        </span>
+        <span>±{menit} menit baca</span>
         {d.theme && (
-          <Link
-            href={`/arsip?tema=${encodeURIComponent(d.theme)}`}
-            className="inline-flex items-center gap-1.5 rounded-full bg-lavender px-2.5 py-1 text-[11.5px] font-semibold tracking-[0.02em] text-ungu-2 transition hover:bg-ungu hover:text-white"
-          >
-            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-current opacity-70" />
+          <Link href={`/arsip?tema=${encodeURIComponent(d.theme)}`} className="a-tema">
             {d.theme}
           </Link>
         )}
       </div>
 
-      {/* Judul — tipografi rapat, bukan banner blok */}
-      <h1 className="judul-rapat mt-5 text-[30px] text-plum sm:text-[40px]">
+      <h1 className="judul-editorial mt-4 max-w-[23ch] text-[31px] text-plum sm:text-[46px]">
         {d.title}
       </h1>
-      <p className="mt-3 text-[14.5px] text-tinta-2">
-        {tanggalPanjang(d.devotion_date)}
-      </p>
-
-      <div className="mt-6 h-px w-full bg-garis" />
 
       {audio && (
         <PemutarAudio
@@ -147,10 +154,10 @@ export default async function DevotionPage({
           di dalamnya otomatis menjadi tautan pembuka ayat. */}
       <IsiTeduh isi={d.body} />
 
-      {/* Kaki halaman seperti PDF */}
-      <p className="mt-10 text-center text-[12px] italic text-[#a6a6a6]">
-        Dept. Pengajaran Abbalove Palem
-      </p>
+      <div className="a-tamat" aria-hidden>
+        ✦
+      </div>
+      <p className="a-kolofon">Dept. Pengajaran Abbalove Palem</p>
 
       {/* Aksi */}
       <DevotionActions
@@ -162,14 +169,11 @@ export default async function DevotionPage({
       />
 
       {/* Navigasi sebelum/berikutnya */}
-      <nav className="mt-12 grid gap-3 border-t border-garis pt-6 text-[14px] sm:grid-cols-2">
+      <nav className="nav-edisi mt-12 grid gap-3 pt-5 text-[14px] sm:grid-cols-2">
         {prev ? (
-          <Link
-            href={`/saat-teduh/${prev.slug}`}
-            className="group rounded-xl border border-garis bg-kertas p-4 shadow-[0_1px_2px_rgba(31,27,24,0.04)] transition hover:border-ungu/35"
-          >
+          <Link href={`/saat-teduh/${prev.slug}`} className="group edisi-taut">
             <span className="label-kecil text-tinta-3">← Sebelumnya</span>
-            <span className="mt-1.5 block font-semibold leading-snug text-tinta transition group-hover:text-ungu">
+            <span className="mt-1.5 block leading-snug transition group-hover:text-ungu">
               {prev.title}
             </span>
           </Link>
@@ -177,12 +181,9 @@ export default async function DevotionPage({
           <span />
         )}
         {next ? (
-          <Link
-            href={`/saat-teduh/${next.slug}`}
-            className="group rounded-xl border border-garis bg-kertas p-4 text-right shadow-[0_1px_2px_rgba(31,27,24,0.04)] transition hover:border-ungu/35"
-          >
+          <Link href={`/saat-teduh/${next.slug}`} className="group edisi-taut text-right">
             <span className="label-kecil text-tinta-3">Berikutnya →</span>
-            <span className="mt-1.5 block font-semibold leading-snug text-tinta transition group-hover:text-ungu">
+            <span className="mt-1.5 block leading-snug transition group-hover:text-ungu">
               {next.title}
             </span>
           </Link>
@@ -195,18 +196,24 @@ export default async function DevotionPage({
       {related && related.length > 0 && (
         <section className="mt-12">
           <div className="flex items-end justify-between gap-3">
-            <h2 className="judul-rapat-sm text-[20px] text-tinta">
+            <h2 className="judul-editorial text-[22px] text-plum">
               Saat teduh terkait
             </h2>
             <Link href="/arsip" className="text-[13.5px] font-semibold text-ungu hover:underline">
               Semua arsip
             </Link>
           </div>
-          <div className="mt-4 grid gap-4">
+          <ul className="ledger-edisi mt-4">
             {related.map((r: DevotionCard) => (
-              <DevotionCardItem key={r.slug} d={r} />
+              <li key={r.slug}>
+                <Link href={`/saat-teduh/${r.slug}`}>
+                  <span className="tgl">{formatTanggalID(r.devotion_date)}</span>
+                  <span className="jd">{r.title}</span>
+                  <span className="tema">{r.theme}</span>
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
       )}
     </div>
