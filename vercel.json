@@ -4,5 +4,8 @@
       "path": "/api/publish-scheduled",
       "schedule": "5 0 * * *"
     }
+  ],
+  "regions": [
+    "sin1"
   ]
 }
