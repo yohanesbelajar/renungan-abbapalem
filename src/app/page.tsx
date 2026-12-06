@@ -169,9 +169,6 @@ export default async function HomePage() {
                   <span className="tgl">{formatTanggalID(d.devotion_date)}</span>
                   <span className="jd">{d.title}</span>
                   <span className="tema">{d.theme}</span>
-                  <span aria-hidden className="panah">
-                    →
-                  </span>
                 </Link>
               </li>
             ))}
