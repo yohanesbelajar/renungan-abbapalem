@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist } from "next/font/google";
+import { Geist, Newsreader } from "next/font/google";
 import "./globals.css";
 import "@/components/loading.css";
 import Header from "@/components/Header";
@@ -18,6 +18,17 @@ const SKRIP_TEMA = `try{var t=localStorage.getItem("sate-tema");if(t==="gelap"||
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+});
+
+// Serif editorial untuk judul — dipakai beranda (desain "Halaman Depan",
+// dipilih Jo 6 Des 2026). Di-host sendiri oleh next/font: tanpa permintaan
+// ke Google saat halaman dibuka, tanpa biaya.
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  style: ["normal"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -77,7 +88,7 @@ const SKRIP_MUSIM = `try{var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/J
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" className={`${geistSans.variable} h-full antialiased`}>
+    <html lang="id" className={`${geistSans.variable} ${newsreader.variable} h-full antialiased`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: SKRIP_TEMA }} />
         <script dangerouslySetInnerHTML={{ __html: SKRIP_MUSIM }} />
