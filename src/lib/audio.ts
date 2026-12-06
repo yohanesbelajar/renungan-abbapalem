@@ -44,5 +44,7 @@ export async function audioUntuk(slug: string): Promise<EntriAudio | null> {
 }
 
 export function urlAudio(berkas: string): string {
-  return `${BUCKET}/${berkas}`;
+  // Lewat rute sendiri supaya bisa di-cache CDN + browser (Supabase mengirim
+  // no-cache sehingga audio terasa patah-patah saat play/geser).
+  return `/api/audio/${encodeURIComponent(berkas)}`;
 }

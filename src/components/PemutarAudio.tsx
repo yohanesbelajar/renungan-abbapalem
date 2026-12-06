@@ -119,7 +119,7 @@ export default function PemutarAudio({
       <audio
         ref={audio}
         src={src}
-        preload="metadata"
+        preload="auto"
         onPlay={() => setMain(true)}
         onPause={() => {
           setMain(false);
