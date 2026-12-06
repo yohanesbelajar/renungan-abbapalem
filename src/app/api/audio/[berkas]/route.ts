@@ -12,6 +12,9 @@ const BUCKET = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public
 const POLA = /^[a-z0-9][a-z0-9-]*\.mp3$/;
 
 export const runtime = "nodejs";
+// Jalankan di Singapura: dekat Supabase dan dekat pendengar Indonesia.
+// Tanpa ini Vercel memakai iad1 (Washington) → audio lambat & mudah tersendat.
+export const preferredRegion = "sin1";
 
 async function ambil(nama: string): Promise<ArrayBuffer | null> {
   const res = await fetch(`${BUCKET}/${nama}`, {
