@@ -18,10 +18,10 @@ export default function DevotionCardItem({
         {d.theme && (
           <Link
             href={`/arsip?tema=${encodeURIComponent(d.theme)}`}
-            className="relative z-10 inline-flex items-center gap-1.5 rounded-full bg-lavender px-2.5 py-1 text-[11.5px] font-semibold tracking-[0.02em] text-ungu-2 transition hover:bg-ungu hover:text-white"
+            className="relative z-10 inline-flex max-w-[62%] items-center gap-1.5 rounded-full bg-lavender px-2.5 py-1 text-[11.5px] font-semibold tracking-[0.02em] text-ungu-2 transition hover:bg-ungu hover:text-white"
           >
-            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-current opacity-70" />
-            {d.theme}
+            <span aria-hidden className="mt-px h-1.5 w-1.5 shrink-0 rounded-full bg-current opacity-70" />
+            <span className="min-w-0 text-left">{d.theme}</span>
           </Link>
         )}
       </div>

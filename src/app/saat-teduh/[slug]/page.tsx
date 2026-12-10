@@ -104,11 +104,11 @@ export default async function DevotionPage({
     >
       {/* Breadcrumb */}
       <nav className="flex items-center gap-2 text-[13px] text-tinta-3" aria-label="Breadcrumb">
-        <Link href="/" className="transition hover:text-ungu">
+        <Link href="/" className="inline-flex min-h-9 items-center transition hover:text-ungu">
           Beranda
         </Link>
         <span aria-hidden>›</span>
-        <Link href="/arsip" className="transition hover:text-ungu">
+        <Link href="/arsip" className="inline-flex min-h-9 items-center transition hover:text-ungu">
           Arsip
         </Link>
       </nav>

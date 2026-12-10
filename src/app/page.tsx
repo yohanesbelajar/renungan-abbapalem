@@ -52,7 +52,7 @@ export default async function HomePage() {
       <section className="relative overflow-hidden border-b border-garis-tipis">
         <DekorasiNatal />
 
-        <div className="relative mx-auto max-w-6xl px-4 pb-14 pt-[186px] sm:px-8 sm:pb-16 sm:pt-[196px]">
+        <div className="relative mx-auto max-w-6xl px-4 pb-12 pt-[186px] sm:px-8 sm:pb-16 sm:pt-[196px]">
           {/* Folio koran: nama terbitan + hari & tanggal */}
           <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
             <p className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-tinta-3">
@@ -66,7 +66,9 @@ export default async function HomePage() {
           <div className="mt-[3px] border-t border-garis" />
 
           {featured ? (
-            <div className="mt-10 grid gap-10 sm:grid-cols-[8fr_4fr] sm:gap-12">
+            /* Rail kanan diberi porsi lebih (1,6 : 1) dan gutter 56 px supaya
+               judul tema serta judul edisi sebelumnya tidak berdesakan. */
+            <div className="mt-9 grid gap-10 sm:mt-10 sm:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] sm:gap-14">
               {/* Kolom utama */}
               <div>
                 <p className="flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.15em] text-jingga">
@@ -74,7 +76,7 @@ export default async function HomePage() {
                   {hariIni ? "Saat teduh hari ini" : "Saat teduh terbaru"}
                 </p>
 
-                <h1 className="judul-editorial mt-4 max-w-[19ch] text-balance text-[36px] text-plum sm:text-[52px] lg:text-[56px]">
+                <h1 className="judul-editorial mt-4 max-w-[19ch] text-balance text-[32px] text-plum sm:text-[46px] lg:text-[50px]">
                   {/* "&" tidak boleh terpisah dari kata sesudahnya di ujung baris */}
                   {featured.title.replace(/&\s+/g, "&\u00a0")}
                 </h1>
@@ -85,7 +87,7 @@ export default async function HomePage() {
                   </p>
                 )}
 
-                <div className="mt-7 flex flex-wrap items-center gap-6">
+                <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
                   <Link href={`/saat-teduh/${featured.slug}`} className="btn-editorial">
                     Baca selengkapnya
                     <IkonPanah className="h-3.5 w-3.5" />
@@ -97,16 +99,16 @@ export default async function HomePage() {
               </div>
 
               {/* Rail: tema bulan + edisi sebelumnya */}
-              <aside className="border-t border-garis pt-5 sm:border-l sm:border-t-0 sm:pl-8 sm:pt-0">
+              <aside className="border-t border-garis pt-5 sm:border-l sm:border-t-0 sm:pl-10 sm:pt-0">
                 <p className="label-kecil text-tinta-3">Tema bulan ini</p>
-                <p className="judul-editorial mt-2 text-[30px] text-plum sm:text-[34px]">
+                <p className="judul-editorial mt-2 text-[28px] text-plum sm:text-[30px]">
                   {featured.theme || "Saat Teduh"}
                 </p>
-                <p className="mt-1.5 text-[12px] tracking-[0.04em] text-tinta-3">
+                <p className="mt-2 text-[12px] tracking-[0.04em] text-tinta-3">
                   {bulanIni} · edisi harian
                 </p>
 
-                <div className="my-5 h-px bg-garis" />
+                <div className="my-6 h-px bg-garis" />
 
                 <p className="label-kecil text-tinta-3">Edisi sebelumnya</p>
                 <ul className="edisi-lalu">
@@ -137,14 +139,14 @@ export default async function HomePage() {
             </div>
           )}
 
-          <p className="mt-8 text-[12.5px] font-medium tracking-[0.05em] text-ungu-2">
+          <p className="mt-10 text-[12.5px] font-medium tracking-[0.05em] text-ungu-2">
             {VALUE_STATEMENT}
           </p>
         </div>
       </section>
 
       {/* ============ ARSIP TERBARU — LEDGER BERTANGGAL ============ */}
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-8 sm:py-16">
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-8 sm:py-16">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="label-kecil text-ungu">Arsip</p>
@@ -182,27 +184,23 @@ export default async function HomePage() {
         {/* Pintu masuk per topik — jalur cepat ke tema bulanan, sekaligus
             jalur masuk dari mesin pencari (halaman /topik diindeks). */}
         {topik.length > 0 && (
-          <div className="mt-12 border-t border-garis-tipis pt-7">
+          <div className="mt-10 border-t border-garis-tipis pt-6">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <h3 className="judul-editorial text-[20px] text-plum">
                 Jelajahi menurut topik
               </h3>
               <Link
                 href="/topik"
-                className="text-[13.5px] font-semibold text-ungu hover:underline"
+                className="inline-flex min-h-11 items-center text-[13.5px] font-semibold text-ungu-2 hover:underline"
               >
                 Semua topik
               </Link>
             </div>
-            <div className="mt-4 flex flex-wrap gap-2">
+            <div className="mt-5 flex flex-wrap gap-2">
               {topik.map((t) => (
-                <Link
-                  key={t.slug}
-                  href={`/topik/${t.slug}`}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-garis bg-kertas px-3 py-1.5 text-[13px] font-semibold text-ungu-2 transition hover:border-ungu/40 hover:bg-lavender"
-                >
+                <Link key={t.slug} href={`/topik/${t.slug}`} className="pil-topik">
                   {t.tema}
-                  <span className="text-[11.5px] font-medium text-tinta-3">{t.n}</span>
+                  <span className="jumlah">{t.n}</span>
                 </Link>
               ))}
             </div>

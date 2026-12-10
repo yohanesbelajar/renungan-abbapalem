@@ -11,7 +11,7 @@ import TombolMusikNatal from "./natal/TombolMusikNatal";
 export default function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-garis-tipis bg-cream/80 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-4">
+      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-4">
         <Link href="/" aria-label="Kembali ke halaman utama" className="flex items-center gap-2.5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -27,7 +27,7 @@ export default function Header() {
           </span>
         </Link>
 
-        <nav className="flex items-center gap-1 text-[14px] font-medium">
+        <nav className="flex items-center gap-2 text-[14px] font-medium">
           <Link
             href="/arsip"
             className="hidden min-h-11 items-center rounded-full px-3 text-tinta-2 transition hover:bg-lavender hover:text-plum sm:inline-flex"
@@ -59,7 +59,13 @@ export default function Header() {
             Tentang
           </Link>
           <TombolMusikNatal />
-          <TombolTema className="hidden sm:inline-flex" />
+          {/* Tombol tema di header hanya untuk ≥ sm. Dibungkus span karena
+              `hidden` pada className TombolTema kalah oleh `inline-flex`
+              bawaan komponennya — akibatnya tombol muncul di HP dan
+              berdesakan dengan tombol akun + menu. Versi HP ada di MenuMobile. */}
+          <span className="hidden sm:inline-flex">
+            <TombolTema />
+          </span>
           <HeaderAkun />
           <MenuMobile />
         </nav>
