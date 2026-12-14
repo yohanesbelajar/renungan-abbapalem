@@ -197,3 +197,225 @@ export async function kartuTopik({
     OG_SIZE
   );
 }
+
+// ===== Kartu laporan grup (1080×1080) untuk dibagikan ke WhatsApp =====
+
+export const KARTU_GRUP_SIZE = { width: 1080, height: 1080 };
+
+export type AnggotaKartu = {
+  nama: string;
+  hari_ini: boolean;
+  streak: number;
+  minggu?: boolean[];
+};
+
+function inisialNama(nama: string): string {
+  const bagian = nama.trim().split(/\s+/).filter(Boolean);
+  if (bagian.length === 0) return "?";
+  if (bagian.length === 1) return bagian[0].slice(0, 2).toUpperCase();
+  return (bagian[0][0] + bagian[bagian.length - 1][0]).toUpperCase();
+}
+
+/** Kartu gambar laporan bacaan satu grup — dipakai rute /grup/[id]/kartu. */
+export async function kartuGrup({
+  namaGrup,
+  tanggal,
+  anggota,
+}: {
+  namaGrup: string;
+  tanggal: string;
+  anggota: AnggotaKartu[];
+}): Promise<ImageResponse> {
+  const { logo } = await gambar();
+  const jumlah = anggota.length;
+  const sudah = anggota.filter((a) => a.hari_ini).length;
+  const persen = jumlah > 0 ? Math.round((sudah / jumlah) * 100) : 0;
+  const streak = anggota.reduce((m, a) => Math.max(m, a.streak ?? 0), 0);
+
+  const MAKS_TAMPIL = 7;
+  const tampil = anggota.slice(0, MAKS_TAMPIL);
+  const sisa = jumlah - tampil.length;
+
+  const kotak = (angka: string, label: string, warna: string) => (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: 2,
+        flex: 1,
+        borderRadius: 20,
+        background: "rgba(243,236,248,0.07)",
+        border: "1px solid rgba(243,236,248,0.12)",
+        padding: "14px 10px",
+      }}
+    >
+      <span style={{ fontSize: 46, fontWeight: 700, color: warna, lineHeight: 1.05 }}>
+        {angka}
+      </span>
+      <span style={{ fontSize: 19, color: "rgba(243,236,248,0.68)" }}>{label}</span>
+    </div>
+  );
+
+  return new ImageResponse(
+    (
+      <div
+        style={{
+          width: "100%",
+          height: "100%",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "flex-start",
+          gap: 30,
+          background: "linear-gradient(150deg,#0b0710 0%,#1b1024 52%,#2a1330 100%)",
+          padding: "50px 56px",
+          position: "relative",
+          color: "#fdf9f3",
+        }}
+      >
+        <div
+          style={{
+            position: "absolute",
+            right: -160,
+            top: -180,
+            width: 620,
+            height: 620,
+            borderRadius: 310,
+            background: "radial-gradient(circle,rgba(150,50,150,0.5) 0%,rgba(150,50,150,0) 70%)",
+            display: "flex",
+          }}
+        />
+
+        <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={logo} alt="" width={180} height={49} style={{ borderRadius: 8 }} />
+          <span style={{ color: "rgba(243,236,248,0.72)", fontSize: 22 }}>
+            Grup Saat Teduh — Palem
+          </span>
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: 22,
+            flex: 1,
+            justifyContent: "center",
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+            <span
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                width: 78,
+                height: 78,
+                borderRadius: 22,
+                background: "linear-gradient(160deg,#963296,#6b2a55)",
+                fontSize: 30,
+                fontWeight: 700,
+                color: "#ffffff",
+              }}
+            >
+              {inisialNama(namaGrup)}
+            </span>
+            <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+              <span style={{ fontSize: 22, color: "#f7c274", letterSpacing: 0.6 }}>{tanggal}</span>
+              <span
+                style={{
+                  fontSize: namaGrup.length > 20 ? 40 : 50,
+                  fontWeight: 700,
+                  lineHeight: 1.06,
+                }}
+              >
+                {potong(namaGrup, 34)}
+              </span>
+              <span style={{ fontSize: 22, color: "rgba(243,236,248,0.72)" }}>
+                {jumlah} anggota · {sudah} sudah baca hari ini
+              </span>
+            </div>
+          </div>
+
+          <div style={{ display: "flex", gap: 14 }}>
+            {kotak(`${persen}%`, "baca hari ini", "#fdf9f3")}
+            {kotak(`${sudah}/${jumlah}`, "sudah hari ini", "#c9a0ea")}
+            {kotak(`${streak}`, "beruntun terpanjang", "#f7c274")}
+          </div>
+
+          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+            {tampil.map((a, i) => (
+              <div key={i} style={{ display: "flex", alignItems: "center", gap: 14 }}>
+                <span
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    width: 42,
+                    height: 42,
+                    borderRadius: 21,
+                    fontSize: 16,
+                    fontWeight: 700,
+                    color: a.hari_ini ? "#1f6b48" : "#a99bb3",
+                    background: a.hari_ini ? "#b8e6cd" : "rgba(255,255,255,0.10)",
+                  }}
+                >
+                  {inisialNama(a.nama)}
+                </span>
+                <span
+                  style={{
+                    width: 360,
+                    fontSize: 26,
+                    fontWeight: 600,
+                    color: a.hari_ini ? "#fdf9f3" : "rgba(253,249,243,0.72)",
+                  }}
+                >
+                  {potong(a.nama, 24)}
+                </span>
+                <div style={{ display: "flex", gap: 5, flex: 1 }}>
+                  {(a.minggu ?? Array<boolean>(7).fill(false)).map((b, j) => (
+                    <span
+                      key={j}
+                      style={{
+                        display: "flex",
+                        width: 14,
+                        height: 14,
+                        borderRadius: 7,
+                        background: b ? "#f7c274" : "rgba(255,255,255,0.12)",
+                      }}
+                    />
+                  ))}
+                </div>
+                <span style={{ fontSize: 21, color: "#f7c274", fontWeight: 600 }}>
+                  {a.streak} hari
+                </span>
+              </div>
+            ))}
+            {sisa > 0 ? (
+              <span style={{ fontSize: 21, color: "rgba(243,236,248,0.6)" }}>
+                +{sisa} anggota lain
+              </span>
+            ) : null}
+          </div>
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            borderTop: "1px solid rgba(243,236,248,0.16)",
+            paddingTop: 20,
+            marginTop: "auto",
+          }}
+        >
+          <span style={{ fontSize: 20, color: "rgba(243,236,248,0.6)" }}>
+            Hanya catatan bacaan — bukan isi saat teduh
+          </span>
+          <span style={{ fontSize: 24, color: "#e08a00", fontWeight: 600 }}>sate-alpalem.xyz</span>
+        </div>
+      </div>
+    ),
+    { ...KARTU_GRUP_SIZE, headers: { "Cache-Control": "private, no-store" } }
+  );
+}

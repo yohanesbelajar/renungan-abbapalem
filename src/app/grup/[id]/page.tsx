@@ -5,6 +5,7 @@ import TautanUndang from "@/components/grup/TautanUndang";
 import UbahPeran from "@/components/grup/UbahPeran";
 import KeluarkanAnggota from "@/components/grup/KeluarkanAnggota";
 import TinggalkanGrup from "@/components/grup/TinggalkanGrup";
+import BagikanGrup from "@/components/grup/BagikanGrup";
 import { HARI_SINGKAT, inisial } from "@/lib/grup-tampilan";
 import type { BarisKomunitas } from "../page";
 
@@ -64,6 +65,13 @@ export default async function HalamanGrup({
   });
 
   const hariIni = new Date().getDay(); // 0 = Minggu
+  const tanggalBagikan = new Intl.DateTimeFormat("id-ID", {
+    timeZone: "Asia/Jakarta",
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(new Date());
 
   return (
     <div className="mx-auto max-w-2xl px-4 pb-16 pt-6">
@@ -148,6 +156,20 @@ export default async function HalamanGrup({
           </div>
         </div>
       </section>
+
+      {/* Bagikan laporan ke WhatsApp (teks + kartu gambar) */}
+      <BagikanGrup
+        grupId={id}
+        namaGrup={grupNama}
+        tanggal={tanggalBagikan}
+        anggota={urut.map((a) => ({
+          nama: a.nama,
+          peran: a.peran,
+          hari_ini: a.hari_ini,
+          streak: a.streak ?? 0,
+          minggu: a.minggu ?? [],
+        }))}
+      />
 
       {/* Tautan undangan hanya untuk pemilik/admin grup */}
       {bolehUndang && (
