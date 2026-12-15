@@ -9,15 +9,17 @@ export type AnggotaBagikan = {
   minggu?: boolean[];
 };
 
-const MAKS_NAMA = 30;
+/** Nama per daftar dipotong di angka ini supaya pesan tidak jadi dinding teks. */
+const MAKS_NAMA = 12;
 
-function daftarNama(orang: AnggotaBagikan[]): string {
+// Daftar nama satu baris satu orang; sisanya diringkas "…dan N lainnya".
+function daftarNama(orang: AnggotaBagikan[]): string[] {
   const nama = orang.map((o) => o.nama);
-  if (nama.length <= MAKS_NAMA) return nama.join(", ");
-  return `${nama.slice(0, MAKS_NAMA).join(", ")} dan ${nama.length - MAKS_NAMA} lainnya`;
+  if (nama.length <= MAKS_NAMA) return nama;
+  return [...nama.slice(0, MAKS_NAMA), `…dan ${nama.length - MAKS_NAMA} lainnya`];
 }
 
-/** Teks laporan siap kirim ke WhatsApp (format *tebal* khas WhatsApp). */
+/** Teks laporan siap kirim ke WhatsApp (format *tebal* / _miring_ khas WhatsApp). */
 export function teksBagikanGrup({
   namaGrup,
   tanggal,
@@ -41,19 +43,33 @@ export function teksBagikanGrup({
   const streak = juara?.streak ?? 0;
 
   const baris: string[] = [];
-  baris.push(`*${namaGrup}* — ${tanggal}`);
-  baris.push(`📖 Saat teduh hari ini: *${sudah.length}/${jumlah}* sudah baca (${persen}%)`);
-  if (juara && streak > 0) {
-    baris.push(`🔥 Beruntun terpanjang: *${streak} hari* (${juara.nama})`);
-  }
-  if (jumlah > 0 && belum.length === 0) {
-    baris.push("🎉 Semua anggota sudah baca hari ini!");
-  } else {
-    if (sudah.length > 0) baris.push(`✅ Sudah baca: ${daftarNama(sudah)}`);
-    if (belum.length > 0) baris.push(`⏳ Belum baca: ${daftarNama(belum)}`);
-  }
+  baris.push(`*${namaGrup}*`);
+  baris.push(tanggal);
   baris.push("");
-  baris.push(`Saat Teduh Abbalove Palem → ${urlSitus}`);
+
+  if (jumlah > 0 && belum.length === 0) {
+    baris.push(`🎉 *Semua sudah baca hari ini!* (${jumlah}/${jumlah})`);
+  } else {
+    baris.push(`📖 *${sudah.length} dari ${jumlah}* sudah baca hari ini (${persen}%)`);
+  }
+  if (juara && streak > 0) {
+    baris.push(`🔥 Beruntun terpanjang: *${streak} hari* — ${juara.nama}`);
+  }
+
+  if (sudah.length > 0) {
+    baris.push("");
+    baris.push(`✅ *Sudah baca (${sudah.length})*`);
+    for (const n of daftarNama(sudah)) baris.push(`• ${n}`);
+  }
+  if (belum.length > 0) {
+    baris.push("");
+    baris.push(`⏳ *Belum baca (${belum.length})*`);
+    for (const n of daftarNama(belum)) baris.push(`• ${n}`);
+  }
+
+  baris.push("");
+  baris.push("_Saat Teduh Abbalove Palem_");
+  baris.push(urlSitus);
   return baris.join("\n");
 }
 
