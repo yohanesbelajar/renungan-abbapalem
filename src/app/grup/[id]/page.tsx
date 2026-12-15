@@ -280,7 +280,7 @@ export default async function HalamanGrup({
                   </span>
                   <span
                     data-streak-angka
-                    title="Baca beruntun sampai hari ini"
+                    title="Baca beruntun — dihitung dari bacaan tepat waktu, mulai 0 tiap 1 Januari"
                     aria-label={`Baca beruntun ${a.streak} hari`}
                     className="inline-flex min-w-[44px] items-center justify-center gap-1 rounded-full bg-senja/15 px-2 py-1 text-[12.5px] font-bold text-jingga"
                   >
@@ -315,7 +315,9 @@ export default async function HalamanGrup({
 
       <p className="mt-3 px-1 text-[11.5px] leading-relaxed text-tinta-3">
         Latar hijau = sudah baca hari ini. Tujuh bintang = hari yang dibaca
-        minggu ini (Minggu–Sabtu), angka di sebelahnya = baca beruntun. Yang
+        minggu ini (Minggu–Sabtu), angka di sebelahnya = baca beruntun. Beruntun
+        dihitung dari bacaan tepat waktu (edisi dibaca pada tanggalnya atau
+        paling lambat besoknya) dan mulai dari 0 setiap 1 Januari. Yang
         tampil hanya catatan bacaan, bukan isi renungan atau doa pribadi Anda.
       </p>
 

@@ -258,7 +258,7 @@ export default async function HalamanPantauGrup() {
                         ))}
                       </span>
                       <span
-                        title="Baca beruntun sampai hari ini"
+                        title="Baca beruntun — dihitung dari bacaan tepat waktu, mulai 0 tiap 1 Januari"
                         className="w-7 shrink-0 text-right text-[11.5px] font-bold tabular-nums text-jingga"
                       >
                         {a.streak}
