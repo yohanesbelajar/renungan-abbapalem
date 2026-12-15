@@ -7,7 +7,7 @@ import {
   type AnggotaBagikan,
 } from "@/lib/grup-bagikan";
 
-// Tombol berbagi laporan grup: teks siap kirim ke WhatsApp + kartu gambar PNG.
+// Satu tombol: bagikan kartu gambar laporan grup (PNG) — teks laporan ikut sebagai keterangan.
 export default function BagikanGrup({
   grupId,
   namaGrup,
@@ -19,25 +19,13 @@ export default function BagikanGrup({
   tanggal: string;
   anggota: AnggotaBagikan[];
 }) {
-  const [tersalin, setTersalin] = useState(false);
   const [sibuk, setSibuk] = useState(false);
 
   const teks = teksBagikanGrup({ namaGrup, tanggal, anggota });
-  const tautanWa = `https://wa.me/?text=${encodeURIComponent(teks)}`;
   const berkasKartu = `/grup/${grupId}/kartu`;
   const namaBerkas = namaBerkasKartu(namaGrup);
 
-  async function salin() {
-    try {
-      await navigator.clipboard.writeText(teks);
-      setTersalin(true);
-      setTimeout(() => setTersalin(false), 2000);
-    } catch {
-      setTersalin(false);
-    }
-  }
-
-  async function bagikanKartu() {
+  async function bagikan() {
     setSibuk(true);
     try {
       const res = await fetch(berkasKartu, { cache: "no-store" });
@@ -74,30 +62,18 @@ export default function BagikanGrup({
       data-bagikan-grup
       className="mt-4 rounded-2xl border border-garis-tipis bg-kertas px-4 py-3.5"
     >
-      <p className="label-kecil text-ungu">Bagikan laporan</p>
-      <div className="mt-2.5 flex flex-wrap gap-2">
-        <a
-          data-wa
-          href={tautanWa}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn-sm btn-utama"
-        >
-          Kirim ke WhatsApp
-        </a>
-        <button
-          type="button"
-          data-kartu
-          onClick={bagikanKartu}
-          disabled={sibuk}
-          className="btn btn-sm btn-sekunder"
-        >
-          {sibuk ? "Menyiapkan…" : "Kartu gambar"}
-        </button>
-        <button type="button" data-salin onClick={salin} className="btn btn-sm btn-halus">
-          {tersalin ? "Tersalin ✓" : "Salin teks"}
-        </button>
-      </div>
+      <button
+        type="button"
+        data-kartu
+        onClick={bagikan}
+        disabled={sibuk}
+        className="btn btn-sm btn-utama w-full sm:w-auto"
+      >
+        {sibuk ? "Menyiapkan…" : "Bagikan laporan"}
+      </button>
+      <p className="mt-2 text-[13px] text-tinta-2">
+        Mengirim kartu laporan grup (gambar) beserta keterangannya ke WhatsApp.
+      </p>
     </section>
   );
 }
