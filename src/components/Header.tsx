@@ -11,8 +11,9 @@ import TabKepala from "./TabKepala";
 // Header SENGAJA tidak menyentuh cookie/sesi — status login dibaca di browser.
 export default function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-garis-tipis bg-cream/80 backdrop-blur-md">
+    <header className="header-sate sticky top-0 z-40 border-b border-garis-tipis bg-cream/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-2 px-4">
+        <span className="min-w-[76px]" aria-hidden="true" />
         <TabKepala />
         <HeaderAkun />
       </div>

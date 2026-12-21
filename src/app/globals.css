@@ -1563,10 +1563,18 @@ html[data-musim="natal"] .tombol-musik-natal {
    Profil, Mode gelap); 2 kolom di HP, 4 + 3 sebaris di desktop (≥1024px). */
 
 .tab-kepala {
+  /* Posisi tab di TENGAH kepala (perintah Jo 21 Des 2026). */
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
   display: flex;
   align-items: center;
   gap: 8px;
   min-width: 0;
+}
+.header-sate {
+  position: relative;
 }
 .tab-sate {
   display: inline-flex;
