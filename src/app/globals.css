@@ -1708,7 +1708,7 @@ html[data-musim="natal"] .tombol-musik-natal {
   outline-offset: -3px;
 }
 
-/* Mode gelap — Opsi 4 + pijar pink-ungu (Redup): latar #1b1622,
+/* Mode gelap — Opsi 4 + pijar pink-ungu (Sedang): latar #1b1622,
    teks krem penuh tebal 700, kaki tab (::before/::after) ikut warna tab aktif.
    Pijar pink-ungu dari token tema gelap: --color-ungu #c07ad0 (192,122,208)
    dan --color-ungu-2 #d7a4e0 (215,164,224). Hanya di atas dan kiri-kanan —
@@ -1719,12 +1719,12 @@ html[data-musim="natal"] .tombol-musik-natal {
     background: var(--color-tab-aktif);
     color: var(--color-tab-aktif-teks);
     font-weight: 700;
-    box-shadow: inset 0 1px 0 rgba(215, 164, 224, 0.24),
-        inset 1px 0 0 rgba(192, 122, 208, 0.16),
-        inset -1px 0 0 rgba(192, 122, 208, 0.16),
-        0 -4px 12px -5px rgba(192, 122, 208, 0.18),
-        -8px -3px 12px -6px rgba(192, 122, 208, 0.15),
-        8px -3px 12px -6px rgba(192, 122, 208, 0.15);
+    box-shadow: inset 0 1px 0 rgba(215, 164, 224, 0.38),
+        inset 1px 0 0 rgba(192, 122, 208, 0.24),
+        inset -1px 0 0 rgba(192, 122, 208, 0.24),
+        0 -4px 12px -5px rgba(192, 122, 208, 0.30),
+        -8px -3px 12px -6px rgba(192, 122, 208, 0.24),
+        8px -3px 12px -6px rgba(192, 122, 208, 0.24);
   }
   :root:not([data-tema="terang"]) .tab-sate[aria-selected="true"]::before {
     background: radial-gradient(circle at 0 0, transparent 0 9px, var(--color-tab-aktif) 9px);
@@ -1737,12 +1737,12 @@ html[data-musim="natal"] .tombol-musik-natal {
   background: var(--color-tab-aktif);
   color: var(--color-tab-aktif-teks);
   font-weight: 700;
-  box-shadow: inset 0 1px 0 rgba(215, 164, 224, 0.24),
-      inset 1px 0 0 rgba(192, 122, 208, 0.16),
-      inset -1px 0 0 rgba(192, 122, 208, 0.16),
-      0 -4px 12px -5px rgba(192, 122, 208, 0.18),
-      -8px -3px 12px -6px rgba(192, 122, 208, 0.15),
-      8px -3px 12px -6px rgba(192, 122, 208, 0.15);
+  box-shadow: inset 0 1px 0 rgba(215, 164, 224, 0.38),
+      inset 1px 0 0 rgba(192, 122, 208, 0.24),
+      inset -1px 0 0 rgba(192, 122, 208, 0.24),
+      0 -4px 12px -5px rgba(192, 122, 208, 0.30),
+      -8px -3px 12px -6px rgba(192, 122, 208, 0.24),
+      8px -3px 12px -6px rgba(192, 122, 208, 0.24);
 }
 :root[data-tema="gelap"] .tab-sate[aria-selected="true"]::before {
   background: radial-gradient(circle at 0 0, transparent 0 9px, var(--color-tab-aktif) 9px);
