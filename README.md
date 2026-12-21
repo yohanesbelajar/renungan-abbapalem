@@ -15,7 +15,8 @@ identitas tanpa persetujuan Jo.
 - Tailwind CSS v4, komponen sendiri
 - Supabase (PostgreSQL + Auth) — skema: `../Tahap 1 Perencanaan/schema.sql`
   lalu patch `supabase-patch-set-role.sql`
-- Vercel (hosting) + Vercel Cron tiap menit untuk penerbitan terjadwal
+- Vercel (hosting) + Vercel Cron sekali sehari pukul 00.05 UTC (07.05 WIB)
+  untuk penerbitan terjadwal (`vercel.json`)
 
 ## Pemasangan (urut)
 
@@ -38,7 +39,8 @@ identitas tanpa persetujuan Jo.
    update public.profiles set role = 'admin' where email = 'email-jo';
    ```
 5. **Vercel** — hubungkan repo GitHub (akun Jo), set env yang sama.
-   Cron sudah dikonfigurasi di `vercel.json` (tiap menit).
+   Cron sudah dikonfigurasi di `vercel.json` (jadwal `5 0 * * *` — sekali
+   sehari pukul 00.05 UTC / 07.05 WIB).
 6. **Uji** — pastikan kriteria di `../Tahap 1 Perencanaan/laporan-tahap1.md` §7 lulus.
 
 ## Struktur
