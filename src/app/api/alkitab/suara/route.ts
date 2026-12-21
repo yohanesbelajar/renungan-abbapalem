@@ -8,7 +8,9 @@ export const runtime = "nodejs";
 export const maxDuration = 60;
 export const dynamic = "force-dynamic";
 
-const SUARA = "id-ID-ArdiNeural";
+const SUARA = "id-ID-GadisNeural";
+// Harus sama dengan audio renungan (scripts/audio/buat_audio.py): Gadis +7%.
+const TEMPO = "+7%";
 const MAKS_KARAKTER = 1500;
 
 const NAMA_KITAB = /^[a-z0-9]{2,4}$/;
@@ -59,7 +61,7 @@ export async function GET(req: NextRequest) {
   const tts = new MsEdgeTTS();
   try {
     await tts.setMetadata(SUARA, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3);
-    const { audioStream } = tts.toStream(teks);
+    const { audioStream } = tts.toStream(teks, { rate: TEMPO, pitch: "+0Hz", volume: "+0%" });
     const potongan: Buffer[] = [];
     for await (const bagian of audioStream) potongan.push(Buffer.from(bagian));
     const buf = Buffer.concat(potongan);
