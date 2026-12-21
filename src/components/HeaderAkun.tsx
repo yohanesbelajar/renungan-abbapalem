@@ -22,14 +22,24 @@ export default function HeaderAkun() {
 
   return (
     <span className="inline-flex items-center gap-1">
-      {/* Tautan Admin pindah ke tab Menu di beranda (khusus staf), 21 Des 2026. */}
-      <Link
-        href={sesi?.masuk ? "/profil" : "/masuk"}
-        aria-busy={sesi === null}
-        className="btn btn-utama btn-sm ml-1 min-w-[76px]"
-      >
-        {sesi?.masuk ? "Profil" : "Masuk"}
-      </Link>
+      {/* Tombol masuk/keluar akun di kepala. Jo (21 Des 2026): web ini cuma
+          punya 2 menu utama — Renungan dan Menu; Profil ada di dalam tab Menu.
+          Jadi di kepala cukup "Masuk" saat belum masuk, dan saat sudah masuk
+          tak ada tautan lain (ikon keluar akun tidak perlu: logout ada di /profil). */}
+      {sesi?.masuk ? (
+        /* Sudah masuk: kepala TIDAK diberi tautan "Profil" — Profil ada di tab
+           Menu. Yang tersisa hanya tombol Masuk saat belum masuk. Icon keluar
+           akun ada di /profil (LogoutButton). */
+        null
+      ) : (
+        <Link
+          href="/masuk"
+          aria-busy={sesi === null}
+          className="btn btn-utama btn-sm ml-1 min-w-[76px]"
+        >
+          Masuk
+        </Link>
+      )}
     </span>
   );
 }
