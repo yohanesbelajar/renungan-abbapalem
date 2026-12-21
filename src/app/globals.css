@@ -2072,7 +2072,6 @@ button.menu-bulat {
   display: block;
   width: 100%;
   min-height: 132px;
-  margin-top: 0.9rem;
   padding: 0.8rem 0.95rem;
   border-radius: 12px;
   border: 1px solid var(--color-garis);
@@ -2083,6 +2082,65 @@ button.menu-bulat {
   line-height: 1.6;
   resize: vertical;
   transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+/* Wadah kotak tulis: biasa di dalam kartu; saat diklik (mode menulis) melebar
+   hampir menutupi layar agar nyaman mengetik. "Selip" menutupnya kembali. */
+.refleksi-wadah {
+  margin-top: 0.9rem;
+}
+.refleksi-wadah-buka {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  margin-top: 0;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: max(0.5rem, env(safe-area-inset-top)) 0.75rem max(0.75rem, env(safe-area-inset-bottom));
+  background: rgba(18, 16, 22, 0.55);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+.refleksi-wadah-buka .refleksi-wadah-dalam {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 46rem;
+  min-height: 0;
+  padding: 0.6rem 0.7rem 0.7rem;
+  border-radius: 20px;
+  border: 1px solid var(--color-garis);
+  background: var(--color-kertas);
+  box-shadow: 0 24px 70px -20px rgba(74, 35, 82, 0.55);
+}
+.refleksi-wadah-buka .refleksi-tulis {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+  resize: none;
+  margin-top: 0.15rem;
+  font-size: 19px;
+  line-height: 1.7;
+}
+.refleksi-kepala-selip {
+  display: flex;
+  justify-content: flex-end;
+  flex: none;
+}
+.refleksi-selip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--color-plum);
+  background: var(--color-lavender);
+}
+.refleksi-selip-btn:hover {
+  background: var(--color-krem-3);
 }
 .refleksi-tulis::placeholder {
   color: var(--color-tinta-3);

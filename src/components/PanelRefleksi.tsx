@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
@@ -28,6 +28,32 @@ export default function PanelRefleksi({
     initialIsi.trim().length > 0 ? "Refleksi tersimpan." : null
   );
   const [gagal, setGagal] = useState(false);
+  // Saat kolom diklik, kotak tulis melebar hampir menutupi layar (mode menulis).
+  // "Selip" (⌄) menutupnya kembali; isi tulisan tetap ada.
+  const [melebar, setMelebar] = useState(false);
+  const refTulis = useRef<HTMLTextAreaElement | null>(null);
+
+  useEffect(() => {
+    if (!melebar) return;
+    // Kunci gulir latar supaya kotak tulis melebar penuh terlihat di layar
+    const gulirLama = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const el = refTulis.current;
+    if (el) {
+      el.focus({ preventScroll: true });
+      // kursor di ujung tulisan yang sudah ada
+      const panjang = el.value.length;
+      el.setSelectionRange(panjang, panjang);
+    }
+    const tekan = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMelebar(false);
+    };
+    window.addEventListener("keydown", tekan);
+    return () => {
+      document.body.style.overflow = gulirLama;
+      window.removeEventListener("keydown", tekan);
+    };
+  }, [melebar]);
 
   function requireLogin() {
     router.push(`/masuk?next=${encodeURIComponent(window.location.pathname)}`);
@@ -103,22 +129,52 @@ export default function PanelRefleksi({
         Hanya tersimpan untuk akunmu sendiri.
       </p>
 
-      <textarea
-        className="refleksi-tulis"
-        value={isi}
-        maxLength={BATAS}
-        rows={4}
-        onChange={(e) => {
-          setIsi(e.target.value);
-          setPesan(null);
-          setGagal(false);
-        }}
-        placeholder="Satu kalimat atau satu paragraf — apa yang mengena hari ini…"
-        aria-describedby="hitung-refleksi"
-      />
-      <p id="hitung-refleksi" className="refleksi-hitung">
-        {isi.length}/{BATAS}
-      </p>
+      <div className={`refleksi-wadah${melebar ? " refleksi-wadah-buka" : ""}`}>
+        <div
+          className="refleksi-wadah-dalam"
+          onMouseDown={(e) => {
+            // klik/tap di luar kotak putih = kecilkan kembali
+            if (e.target === e.currentTarget) setMelebar(false);
+          }}
+        >
+          {melebar && (
+            <div className="refleksi-kepala-selip">
+              <button
+                type="button"
+                className="refleksi-selip-btn"
+                onClick={() => setMelebar(false)}
+                aria-label="Kecilkan kolom tulisan"
+              >
+                <svg aria-hidden viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M5 8l5 5 5-5" />
+                </svg>
+                <span>Selip</span>
+              </button>
+            </div>
+          )}
+          <textarea
+            ref={refTulis}
+            className="refleksi-tulis"
+            value={isi}
+            maxLength={BATAS}
+            rows={4}
+            onFocus={() => {
+              if (!melebar) setMelebar(true);
+            }}
+            onChange={(e) => {
+              setIsi(e.target.value);
+              setPesan(null);
+              setGagal(false);
+            }}
+            placeholder="Satu kalimat atau satu paragraf — apa yang mengena hari ini…"
+            aria-describedby="hitung-refleksi"
+            aria-expanded={melebar}
+          />
+          <p id="hitung-refleksi" className="refleksi-hitung">
+            {isi.length}/{BATAS}
+          </p>
+        </div>
+      </div>
 
       <div className="mt-2 flex flex-wrap items-center gap-2.5">
         <button
@@ -128,7 +184,21 @@ export default function PanelRefleksi({
         >
           <span>{busy ? "Menyimpan…" : "Simpan"}</span>
         </button>
-        <button onClick={bagikan} className="btn btn-sm">
+        <button onClick={bagikan} className="btn btn-sm btn-sekunder">
+          <svg
+            aria-hidden
+            viewBox="0 0 20 20"
+            width="15"
+            height="15"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.9"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M10 13V3.2M6.2 6.8 10 3l3.8 3.8" />
+            <path d="M4 10.6V15a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-4.4" />
+          </svg>
           <span>Bagikan</span>
         </button>
       </div>
