@@ -142,7 +142,7 @@ export default function PemutarAudio({
           type="button"
           onClick={alih}
           aria-label={main ? "Jeda audio" : "Dengarkan renungan"}
-          className="tombol-putar flex h-10 w-10 flex-none items-center justify-center rounded-[2px] bg-plum transition hover:brightness-110"
+          className="tombol-putar flex h-12 w-12 flex-none items-center justify-center rounded-[2px] bg-plum transition hover:brightness-110"
         >
           {main ? (
             <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden>
@@ -172,12 +172,12 @@ export default function PemutarAudio({
         />
       </div>
 
-      <div className="mt-1.5 flex items-center gap-1 pl-[50px]">
+      <div className="mt-1.5 flex items-center gap-1 pl-[58px]">
         <button
           type="button"
           onClick={() => maju(-15)}
           aria-label="Mundur 15 detik"
-          className="rounded-[2px] px-1.5 py-0.5 text-[11.5px] font-semibold text-tinta-3 transition hover:text-ungu"
+          className="inline-flex min-h-11 min-w-16 items-center justify-center rounded-[2px] px-1.5 text-[13px] font-semibold text-tinta-3 transition hover:text-ungu"
         >
           −15 dtk
         </button>
@@ -185,18 +185,18 @@ export default function PemutarAudio({
           type="button"
           onClick={() => maju(15)}
           aria-label="Maju 15 detik"
-          className="rounded-[2px] px-1.5 py-0.5 text-[11.5px] font-semibold text-tinta-3 transition hover:text-ungu"
+          className="inline-flex min-h-11 min-w-16 items-center justify-center rounded-[2px] px-1.5 text-[13px] font-semibold text-tinta-3 transition hover:text-ungu"
         >
           +15 dtk
         </button>
-        <span className="ml-1 text-[11px] tabular-nums text-tinta-3">
+        <span className="ml-1 text-[13px] tabular-nums text-tinta-3">
           {galat ? "gagal" : `${jam(waktu)} / ${jam(total)}`}
         </span>
         <select
           value={laju}
           onChange={(e) => ubahLaju(Number(e.target.value))}
           aria-label="Kecepatan audio"
-          className="ml-auto rounded-[2px] border border-garis px-1.5 py-0.5 text-[11.5px] font-semibold text-tinta-2"
+          className="ml-auto min-h-11 min-w-20 rounded-[2px] border border-garis px-2 text-[13px] font-semibold text-tinta-2"
         >
           {[0.75, 1, 1.25, 1.5].map((v) => (
             <option key={v} value={v}>

@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
+import { Suspense, useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { EV_TAB_BERANDA, bacaTabDariLokasi, beritahuTab, type TabBeranda } from "@/lib/tab-beranda";
 
 // Tab Renungan | Menu di kepala — tampil di SEMUA halaman (perintah Jo 21 Des 2026).
@@ -10,11 +10,66 @@ import { EV_TAB_BERANDA, bacaTabDariLokasi, beritahuTab, type TabBeranda } from 
 // panel 7 tombol bulat di beranda lewat `/?tab=menu`.
 // Di beranda klik tab tidak memuat ulang halaman: URL diganti (router) dan
 // panel BerandaTab diberi tahu lewat peristiwa window.
-export default function TabKepala() {
+//
+// Keadaan tab dibaca dari URL (bukan hanya dari klik): `usePathname()` saja
+// TIDAK cukup — pada halaman beranda yang di-render ulang ISR nilainya null
+// sehingga kedua tab tampil `aria-selected="false"` di HTML server (temuan
+// tinjauan 21 Des 2026). `useSearchParams()` menyertakan `?tab=menu` pada
+// render server, jadi HTML pertama sudah benar untuk `/` maupun `/?tab=menu`.
+// Dibungkus Suspense supaya halaman statis lain (topik, tentang, …) tetap
+// boleh dibangun tanpa memaksa render per permintaan.
+
+type Props = {
+  aktif: TabBeranda | null;
+  diBeranda: boolean;
+  pilih?: (ke: TabBeranda, e: MouseEvent<HTMLAnchorElement>) => void;
+  tombolPapan?: (e: KeyboardEvent<HTMLAnchorElement>) => void;
+  refRenungan?: React.RefObject<HTMLAnchorElement | null>;
+  refMenu?: React.RefObject<HTMLAnchorElement | null>;
+};
+
+function TabTampilan({ aktif, diBeranda, pilih, tombolPapan, refRenungan, refMenu }: Props) {
+  return (
+    <div className="tab-kepala" role="tablist" aria-label="Pilih tampilan">
+      <Link
+        href="/"
+        id="tab-renungan"
+        role="tab"
+        ref={refRenungan}
+        aria-selected={aktif === "renungan"}
+        aria-controls={diBeranda ? "panel-renungan" : undefined}
+        tabIndex={aktif === "menu" ? -1 : 0}
+        className="tab-sate"
+        onClick={pilih ? (e) => pilih("renungan", e) : undefined}
+        onKeyDown={tombolPapan}
+      >
+        Renungan
+      </Link>
+      <Link
+        href="/?tab=menu"
+        id="tab-menu"
+        role="tab"
+        ref={refMenu}
+        aria-selected={aktif === "menu"}
+        aria-controls={diBeranda ? "panel-menu" : undefined}
+        tabIndex={aktif === "menu" ? 0 : -1}
+        className="tab-sate"
+        onClick={pilih ? (e) => pilih("menu", e) : undefined}
+        onKeyDown={tombolPapan}
+      >
+        Menu
+      </Link>
+    </div>
+  );
+}
+
+function TabKepalaIsi() {
   const pathname = usePathname();
+  const cari = useSearchParams();
   const router = useRouter();
   const diBeranda = pathname === "/";
-  const [tab, setTab] = useState<TabBeranda>("renungan");
+  const dariUrl: TabBeranda = cari.get("tab") === "menu" ? "menu" : "renungan";
+  const [tab, setTab] = useState<TabBeranda>(dariUrl);
   const refRenungan = useRef<HTMLAnchorElement | null>(null);
   const refMenu = useRef<HTMLAnchorElement | null>(null);
 
@@ -34,7 +89,7 @@ export default function TabKepala() {
       window.removeEventListener(EV_TAB_BERANDA, baca);
       window.removeEventListener("popstate", baca);
     };
-  }, [diBeranda]);
+  }, [diBeranda, dariUrl]);
 
   const aktif: TabBeranda | null = diBeranda ? tab : null;
 
@@ -62,35 +117,21 @@ export default function TabKepala() {
   }
 
   return (
-    <div className="tab-kepala" role="tablist" aria-label="Pilih tampilan">
-      <Link
-        href="/"
-        id="tab-renungan"
-        role="tab"
-        ref={refRenungan}
-        aria-selected={aktif === "renungan"}
-        aria-controls={diBeranda ? "panel-renungan" : undefined}
-        tabIndex={aktif === "menu" ? -1 : 0}
-        className="tab-sate"
-        onClick={(e) => pilih("renungan", e)}
-        onKeyDown={tombolPapan}
-      >
-        Renungan
-      </Link>
-      <Link
-        href="/?tab=menu"
-        id="tab-menu"
-        role="tab"
-        ref={refMenu}
-        aria-selected={aktif === "menu"}
-        aria-controls={diBeranda ? "panel-menu" : undefined}
-        tabIndex={aktif === "menu" ? 0 : -1}
-        className="tab-sate"
-        onClick={(e) => pilih("menu", e)}
-        onKeyDown={tombolPapan}
-      >
-        Menu
-      </Link>
-    </div>
+    <TabTampilan
+      aktif={aktif}
+      diBeranda={diBeranda}
+      pilih={pilih}
+      tombolPapan={tombolPapan}
+      refRenungan={refRenungan}
+      refMenu={refMenu}
+    />
+  );
+}
+
+export default function TabKepala() {
+  return (
+    <Suspense fallback={<TabTampilan aktif={null} diBeranda={false} />}>
+      <TabKepalaIsi />
+    </Suspense>
   );
 }

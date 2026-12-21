@@ -152,8 +152,15 @@ function TombolModeGelap() {
   );
 }
 
-export default function BerandaTab({ renungan }: { renungan: ReactNode }) {
-  const [tab, setTab] = useState<Tab>("renungan");
+export default function BerandaTab({
+  renungan,
+  tabAwal = "renungan",
+}: {
+  renungan: ReactNode;
+  /** Tab dari URL yang diminta server (`?tab=menu`) — supaya HTML pertama sudah benar. */
+  tabAwal?: Tab;
+}) {
+  const [tab, setTab] = useState<Tab>(tabAwal);
   const [staf, setStaf] = useState(false);
 
   // Tab mengikuti URL (`?tab=menu`) dan peristiwa dari TabKepala di kepala.

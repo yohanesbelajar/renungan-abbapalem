@@ -18,7 +18,7 @@ export default function DevotionCardItem({
         {d.theme && (
           <Link
             href={`/arsip?tema=${encodeURIComponent(d.theme)}`}
-            className="relative z-10 inline-flex max-w-[62%] items-center gap-1.5 rounded-full bg-lavender px-2.5 py-1 text-[11.5px] font-semibold tracking-[0.02em] text-ungu-2 transition hover:bg-ungu hover:text-white"
+            className="relative z-10 inline-flex max-w-[62%] items-center gap-1.5 rounded-full bg-lavender px-2.5 py-1 text-[13px] font-semibold tracking-[0.02em] text-ungu-2 transition hover:bg-ungu hover:text-white"
           >
             <span aria-hidden className="mt-px h-1.5 w-1.5 shrink-0 rounded-full bg-current opacity-70" />
             <span className="min-w-0 text-left">{d.theme}</span>
@@ -27,8 +27,8 @@ export default function DevotionCardItem({
       </div>
 
       <h3
-        className={`judul-rapat-sm mt-3 text-plum ${
-          unggulan ? "text-[22px] sm:text-[26px]" : "text-[18.5px]"
+        className={`judul-rapat-sm judul-kartu mt-3 text-plum ${
+          unggulan ? "text-[22px] sm:text-[26px]" : "text-[19px]"
         }`}
       >
         {/* after:absolute inset-0: seluruh kartu membuka isi saat teduh */}
@@ -45,7 +45,7 @@ export default function DevotionCardItem({
 
       <div className="mt-auto flex items-center justify-end gap-3 pt-4">
         <p className="flex items-center gap-1 text-[12.5px] text-tinta-3">
-          <span aria-hidden className="text-[13px] text-ungu/70">
+          <span aria-hidden className="hati-kartu text-[13px]">
             ♥
           </span>
           {d.hearts_count}

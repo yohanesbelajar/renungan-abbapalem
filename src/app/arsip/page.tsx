@@ -188,10 +188,8 @@ export default async function ArchivePage({
           <h1 className="judul-rapat-sm mt-2 text-[32px] text-plum sm:text-[40px]">
             Semua saat teduh
           </h1>
-          <p className="mt-2 max-w-xl text-[15.5px] leading-relaxed text-tinta-2">
-            Cari berdasarkan topik atau ayat — mis. “jiwa”, “Matius 9”, atau
-            “Yoh 3:16” (singkatan kitab dikenali) — atau pilih tahun, lalu
-            bulan, untuk menelusuri arsip.
+          <p className="mt-2 text-[15.5px] leading-relaxed text-tinta-2">
+            Cari topik atau ayat — mis. “jiwa”, “Matius 9”.
           </p>
         </>
       ) : mode === "pilih-bulan" ? (
@@ -272,13 +270,13 @@ export default async function ArchivePage({
               aria-label="Cari topik atau ayat"
             />
             {/* Cakupan: dicentang = judul saja; tidak dicentang = judul + isi */}
-            <label className="absolute right-3 top-1/2 z-10 flex -translate-y-1/2 cursor-pointer items-center gap-1.5 rounded-full px-1.5 py-1 text-[12px] font-medium text-tinta-2 transition select-none hover:text-ungu">
+            <label className="absolute right-2 top-1/2 z-10 flex -translate-y-1/2 cursor-pointer items-center gap-1.5 rounded-full px-1.5 py-1 text-[14px] font-medium text-tinta-2 transition select-none hover:text-ungu">
               <input
                 type="checkbox"
                 name="di"
                 value="judul"
                 defaultChecked={hanyaJudul}
-                className="h-3.5 w-3.5 accent-[#6C3483]"
+                className="h-[22px] w-[22px] accent-[#6C3483]"
               />
               judul saja
             </label>
@@ -380,7 +378,7 @@ export default async function ArchivePage({
                   </span>
                 </span>
                 {o.tema && (
-                  <span className="inline-flex max-w-[55%] items-center gap-1.5 rounded-full bg-lavender px-2.5 py-1 text-[11.5px] font-semibold tracking-[0.02em] text-ungu-2">
+                  <span className="inline-flex max-w-[55%] items-center gap-1.5 rounded-full bg-lavender px-2.5 py-1 text-[13px] font-semibold tracking-[0.02em] text-ungu-2">
                     <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-current opacity-70" />
                     <span className="truncate">{o.tema}</span>
                   </span>

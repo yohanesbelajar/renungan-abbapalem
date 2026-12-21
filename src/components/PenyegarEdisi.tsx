@@ -131,7 +131,7 @@ export default function PenyegarEdisi() {
       >
         ×
       </button>
-      <p className="label-kecil text-[10.5px] text-senja-muda">
+      <p className="label-kecil text-[13px] text-senja-muda">
         Saat teduh hari ini sudah terbit
       </p>
       <Link

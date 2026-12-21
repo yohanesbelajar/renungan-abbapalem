@@ -113,7 +113,7 @@ export default function DevotionActions({
         <span>{completed ? "Selesai dibaca" : "Tandai selesai membaca"}</span>
       </button>
 
-      <button onClick={share} className="btn btn-sm btn-halus">
+      <button onClick={share} className="btn btn-sm btn-halus min-w-[96px]">
         <span aria-hidden>↗</span>
         <span>{copied ? "Tautan tersalin!" : "Bagikan"}</span>
       </button>

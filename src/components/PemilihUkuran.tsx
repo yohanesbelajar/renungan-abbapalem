@@ -35,11 +35,11 @@ export default function PemilihUkuran({
 }) {
   return (
     <div className="mt-5 flex items-center justify-between border-b border-garis-tipis pb-2">
-      <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-tinta-3">Ukuran huruf</span>
+      <span className="text-[12.5px] font-semibold uppercase tracking-[0.16em] text-tinta-3">Ukuran huruf</span>
       <div
         role="group"
         aria-label="Ukuran huruf isi saat teduh"
-        className="inline-flex items-center gap-1"
+        className="inline-flex items-center gap-1.5"
       >
         {PILIHAN.map((p) => {
           const aktif = ukuran === p.nilai;
@@ -51,7 +51,7 @@ export default function PemilihUkuran({
               aria-pressed={aktif}
               aria-label={`Ukuran huruf ${p.label.toLowerCase()}`}
               title={`Ukuran huruf ${p.label.toLowerCase()}`}
-              className={`flex h-8 w-8 items-center justify-center rounded-[2px] leading-none transition ${
+              className={`flex h-11 w-11 items-center justify-center rounded-[2px] leading-none transition ${
                 aktif
                   ? "bg-plum font-semibold text-cream"
                   : "font-medium text-tinta-2 hover:bg-krem-2 hover:text-ungu"

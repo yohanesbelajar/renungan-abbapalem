@@ -35,7 +35,7 @@ export default function HeaderAkun() {
         <Link
           href="/masuk"
           aria-busy={sesi === null}
-          className="btn btn-utama btn-sm ml-1 min-w-[76px]"
+          className="btn btn-masuk btn-sm ml-1 min-w-[76px]"
         >
           Masuk
         </Link>

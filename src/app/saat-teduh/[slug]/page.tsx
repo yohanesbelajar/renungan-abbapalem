@@ -104,11 +104,11 @@ export default async function DevotionPage({
     >
       {/* Breadcrumb */}
       <nav className="flex items-center gap-2 text-[13px] text-tinta-3" aria-label="Breadcrumb">
-        <Link href="/" className="inline-flex min-h-9 items-center transition hover:text-ungu">
+        <Link href="/" className="inline-flex min-h-11 items-center transition hover:text-ungu">
           Beranda
         </Link>
         <span aria-hidden>›</span>
-        <Link href="/arsip" className="inline-flex min-h-9 items-center transition hover:text-ungu">
+        <Link href="/arsip" className="inline-flex min-h-11 items-center transition hover:text-ungu">
           Arsip
         </Link>
       </nav>
@@ -199,7 +199,7 @@ export default async function DevotionPage({
             <h2 className="judul-editorial text-[22px] text-plum">
               Saat teduh terkait
             </h2>
-            <Link href="/arsip" className="text-[13.5px] font-semibold text-ungu hover:underline">
+            <Link href="/arsip" className="inline-flex min-h-11 items-center text-[13.5px] font-semibold text-ungu hover:underline">
               Semua arsip
             </Link>
           </div>

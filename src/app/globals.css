@@ -31,7 +31,7 @@
   --color-gelap: #171420;
   --color-gelap-2: #221d2e;
   /* Aksen "nabrak" dari banner: jingga senja + amber */
-  --color-jingga: #a3521f;
+  --color-jingga: #8a4318;
   --color-senja: #e08a00;
   --color-senja-muda: #f7c274;
   --color-merah: #e01b22;
@@ -45,7 +45,7 @@
 @theme inline {
   --color-brand: #7a2679;
   --color-brand-soft: #f3ecf8;
-  --color-accent: #a3521f;
+  --color-accent: #8a4318;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --shadow-kartu: 0 1px 2px rgba(74, 35, 82, 0.05),
@@ -421,7 +421,7 @@ body {
   border-radius: 3px;
   background: var(--color-plum);
   color: var(--color-cream);
-  font-size: 12.5px;
+  font-size: 15px;
   font-weight: 650;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -473,7 +473,7 @@ body {
 }
 .edisi-lalu .tgl {
   display: block;
-  font-size: 10.5px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.11em;
   text-transform: uppercase;
@@ -522,7 +522,7 @@ body {
   text-decoration: none;
 }
 .ledger-arsip .tgl {
-  font-size: 10.5px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.11em;
   text-transform: uppercase;
@@ -541,7 +541,7 @@ body {
 }
 .ledger-arsip .tema {
   display: none;
-  font-size: 10.5px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.13em;
   text-transform: uppercase;
@@ -614,7 +614,7 @@ body {
   gap: 0.5rem 0.7rem;
   border-top: 3px solid var(--color-plum);
   padding-top: 0.7rem;
-  font-size: 10.5px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -701,7 +701,7 @@ body {
   color: var(--color-jingga);
   font-style: normal;
   font-family: var(--font-geist-sans), system-ui, sans-serif;
-  font-size: 10.5px;
+  font-size: 13px;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   font-weight: 700;
@@ -758,7 +758,7 @@ body {
   margin: 1.8rem 0 0.2rem;
 }
 .a-kolofon {
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -775,9 +775,9 @@ body {
   border-bottom: 1px solid var(--color-garis);
   border-radius: 0;
   box-shadow: none;
-  padding: 0.1rem 0;
+  padding: 0 0.45rem;
   height: auto;
-  min-height: 0;
+  min-height: 44px;
   gap: 0.35rem;
   color: var(--color-ungu-2);
   font-size: 13px;
@@ -829,7 +829,7 @@ body {
   text-decoration: none;
 }
 .ledger-edisi .tgl {
-  font-size: 10.5px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.11em;
   text-transform: uppercase;
@@ -847,7 +847,7 @@ body {
   color: var(--color-ungu);
 }
 .ledger-edisi .tema {
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.13em;
   text-transform: uppercase;
@@ -919,7 +919,7 @@ body {
 
 /* Label kecil huruf besar */
 .label-kecil {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1338,6 +1338,27 @@ html[data-musim="natal"] .tombol-musik-natal {
   right: 0;
   height: 0;
 }
+@media (max-width: 639px) {
+  /* Musim Natal di HP: kerucut 128 → 80 px dan ornamen lebih pendek supaya
+     tombol utama beranda (Baca Selengkapnya) utuh di atas lipatan layar. */
+  .natal-kerucut svg {
+    width: auto;
+    height: 80px;
+  }
+  .natal-tali {
+    max-height: 50px;
+  }
+  .natal-gantung svg {
+    width: auto;
+    height: 42px;
+  }
+  /* Ruang atas hero ikut dirapatkan HANYA saat musim Natal di HP: kerucut
+     sudah lebih pendek (80 px) dan tombol utama harus utuh di atas lipatan
+     (mulai y ≤ 720). Di luar musim padding kembali 186 px. */
+  html[data-musim="natal"] .hero-depan {
+    padding-top: 116px;
+  }
+}
 .natal-gantung > div {
   position: absolute;
   top: 0;
@@ -1636,9 +1657,40 @@ html[data-musim="natal"] .tombol-musik-natal {
   margin: 18px auto 0;
 }
 .kisi-menu > :nth-child(7) {
+  /* Tombol ke-7 (Mode gelap) tidak lagi yatim: pil lebar dua kolom. */
   grid-column: 1 / -1;
-  justify-self: center;
-  width: calc(50% - 6px);
+  justify-self: stretch;
+  width: 100%;
+  min-height: 88px;
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 16px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--color-kertas);
+  border: 1.5px solid var(--color-garis);
+  box-shadow: var(--shadow-kartu);
+}
+.kisi-menu > :nth-child(7) .c {
+  grid-row: 1 / span 2;
+  width: 60px;
+  height: 60px;
+}
+.kisi-menu > :nth-child(7) .c svg {
+  width: 28px;
+  height: 28px;
+}
+.kisi-menu > :nth-child(7) .t {
+  grid-column: 2;
+  align-self: end;
+  text-align: left;
+}
+.kisi-menu > :nth-child(7) .d {
+  grid-column: 2;
+  align-self: start;
+  text-align: left;
 }
 .menu-bulat {
   display: flex;
@@ -1673,7 +1725,7 @@ button.menu-bulat {
   height: 38px;
 }
 .menu-bulat .t {
-  font-size: 15px;
+  font-size: 16.5px;
   font-weight: 700;
   letter-spacing: -0.005em;
   color: var(--color-plum);
@@ -1681,7 +1733,7 @@ button.menu-bulat {
   text-align: center;
 }
 .menu-bulat .d {
-  display: none;
+  display: block;
   font-size: 12.5px;
   color: var(--color-tinta-3);
   text-align: center;
@@ -1738,6 +1790,31 @@ button.menu-bulat {
     width: 164px;
     grid-column: auto;
   }
+  /* Desktop: tombol ke-7 kembali jadi bulatan seperti enam tombol lain. */
+  .kisi-menu > :nth-child(7) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    min-height: 0;
+    padding: 4px 2px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .kisi-menu > :nth-child(7) .c {
+    width: 104px;
+    height: 104px;
+  }
+  .kisi-menu > :nth-child(7) .c svg {
+    width: 46px;
+    height: 46px;
+  }
+  .kisi-menu > :nth-child(7) .t,
+  .kisi-menu > :nth-child(7) .d {
+    text-align: center;
+  }
   .menu-bulat .c {
     width: 104px;
     height: 104px;
@@ -1745,9 +1822,6 @@ button.menu-bulat {
   .menu-bulat .c svg {
     width: 46px;
     height: 46px;
-  }
-  .menu-bulat .t {
-    font-size: 16.5px;
   }
   .menu-bulat .d {
     display: block;
@@ -1764,5 +1838,56 @@ button.menu-bulat {
   }
   .menu-bulat:hover .c {
     transform: none;
+  }
+}
+
+
+/* ========== Tombol "Masuk" di kepala (21 Des 2026) =====================
+   Latar krem + garis ungu + tulisan ungu: tidak lagi sepekat tab aktif
+   supaya penanda tab tidak bersaing. Ukuran tetap ≥44 px (btn-sm). */
+.btn-masuk {
+  color: var(--color-ungu-2);
+  background: var(--color-cream);
+  box-shadow: inset 0 0 0 1.5px rgba(122, 38, 121, 0.42);
+}
+.btn-masuk:hover {
+  background: var(--color-lavender);
+  box-shadow: inset 0 0 0 1.5px rgba(122, 38, 121, 0.6);
+}
+:root[data-tema="gelap"] .btn-masuk {
+  box-shadow: inset 0 0 0 1.5px rgba(215, 164, 224, 0.55);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="terang"]) .btn-masuk {
+    box-shadow: inset 0 0 0 1.5px rgba(215, 164, 224, 0.55);
+  }
+}
+
+/* ========== Judul kartu: bentuk huruf biasa (21 Des 2026) =============
+   Judul di database tersimpan HURUF KAPITAL SEMUA. Tampilan dijadikan
+   kalimat biasa (huruf awal besar, sisanya kecil) lewat CSS — data tidak
+   diubah. 19 px di kartu arsip. */
+.judul-kartu {
+  text-transform: lowercase;
+}
+.judul-kartu a::first-letter {
+  text-transform: uppercase;
+}
+
+/* ========== Ikon hati di kartu =========================================
+   Mode terang: ungu lembut. Mode gelap: #b7b1a8 (dulu 1,23:1 — nyaris
+   hilang di atas kartu gelap). */
+.hati-kartu {
+  color: var(--color-ungu);
+  opacity: 0.7;
+}
+:root[data-tema="gelap"] .hati-kartu {
+  color: #b7b1a8;
+  opacity: 1;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="terang"]) .hati-kartu {
+    color: #b7b1a8;
+    opacity: 1;
   }
 }

@@ -8,10 +8,12 @@ import { dataBeranda } from "@/lib/beranda";
 import { semuaTerbit } from "@/lib/publik";
 import { kelompokTema } from "@/lib/topik";
 import { pembukaIsi } from "@/lib/isi";
+import type { TabBeranda } from "@/lib/tab-beranda";
 
-// Beranda kini memakai data ter-cache (lib/beranda.ts). Dulu force-dynamic:
-// tiap kunjungan menembak Supabase tiga kali, TTFB 1,24 s.
-export const revalidate = 300;
+// Data beranda tetap di-cache (lib/beranda.ts: unstable_cache 300 dtk), tetapi
+// HALAMAN-nya dirender per permintaan karena membaca `?tab=menu`: dengan begitu
+// HTML server sudah memuat tab yang benar (Renungan di `/`, Menu di `/?tab=menu`)
+// — tab aktif dulu tidak menyala saat beranda dimuat langsung (ISR, 21 Des 2026).
 
 const BULAN_PANJANG = [
   "", "Januari", "Februari", "Maret", "April", "Mei", "Juni",
@@ -26,7 +28,13 @@ function hariDari(tanggal: string) {
   return HARI[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
 }
 
-export default async function HomePage() {
+export default async function HomePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ tab?: string }>;
+}) {
+  const sp = await searchParams;
+  const tabAwal: TabBeranda = sp?.tab === "menu" ? "menu" : "renungan";
   const today = todayJakarta();
   const [{ hariIni, terbaru, arsip }, topik] = await Promise.all([
     dataBeranda(today),
@@ -53,13 +61,13 @@ export default async function HomePage() {
       <section className="relative overflow-hidden border-b border-garis-tipis">
         <DekorasiNatal />
 
-        <div className="relative mx-auto max-w-6xl px-4 pb-12 pt-[186px] sm:px-8 sm:pb-16 sm:pt-[196px]">
+        <div className="hero-depan relative mx-auto max-w-6xl px-4 pb-12 pt-[186px] sm:px-8 sm:pb-16 sm:pt-[196px]">
           {/* Folio koran: nama terbitan + hari & tanggal */}
           <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-            <p className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-tinta-3">
+            <p className="text-[13px] font-semibold uppercase tracking-[0.1em] text-tinta-3">
               <span className="font-bold text-plum">Abbalove Palem</span> · Saat Teduh
             </p>
-            <p className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-tinta-3">
+            <p className="text-[13px] font-semibold uppercase tracking-[0.1em] text-tinta-3">
               {hariDari(acuan)}, {formatTanggalID(acuan)}
             </p>
           </div>
@@ -69,10 +77,10 @@ export default async function HomePage() {
           {featured ? (
             /* Rail kanan diberi porsi lebih (1,6 : 1) dan gutter 56 px supaya
                judul tema serta judul edisi sebelumnya tidak berdesakan. */
-            <div className="mt-9 grid gap-10 sm:mt-10 sm:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] sm:gap-14">
+            <div className="mt-6 grid gap-10 sm:mt-10 sm:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] sm:gap-14">
               {/* Kolom utama */}
               <div>
-                <p className="flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.15em] text-jingga">
+                <p className="flex items-center gap-2.5 text-[13px] font-semibold uppercase tracking-[0.1em] text-jingga">
                   <span aria-hidden className="h-[2px] w-6 bg-senja" />
                   {hariIni ? "Saat teduh hari ini" : "Saat teduh terbaru"}
                 </p>
@@ -83,12 +91,12 @@ export default async function HomePage() {
                 </h1>
 
                 {pembuka && (
-                  <p className="drop-cap mt-6 max-w-[54ch] text-[16.5px] leading-[1.74] text-tinta-2 sm:text-[17.5px]">
+                  <p className="drop-cap mt-5 max-w-[54ch] text-[16.5px] leading-[1.74] text-tinta-2 sm:text-[17.5px]">
                     {pembuka}
                   </p>
                 )}
 
-                <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
                   <Link href={`/saat-teduh/${featured.slug}`} className="btn-editorial">
                     Baca selengkapnya
                     <IkonPanah className="h-3.5 w-3.5" />
@@ -105,7 +113,7 @@ export default async function HomePage() {
                 <p className="judul-editorial mt-2 text-[28px] text-plum sm:text-[30px]">
                   {featured.theme || "Saat Teduh"}
                 </p>
-                <p className="mt-2 text-[12px] tracking-[0.04em] text-tinta-3">
+                <p className="mt-2 text-[13px] tracking-[0.04em] text-tinta-3">
                   {bulanIni} · edisi harian
                 </p>
 
@@ -211,5 +219,5 @@ export default async function HomePage() {
     </div>
   );
 
-  return <BerandaTab renungan={isiRenungan} />;
+  return <BerandaTab renungan={isiRenungan} tabAwal={tabAwal} />;
 }
