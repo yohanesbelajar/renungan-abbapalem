@@ -1,15 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { muatSesi } from "@/lib/sesi-klien";
+import { EV_TAB_BERANDA, bacaTabDariLokasi, type TabBeranda } from "@/lib/tab-beranda";
 
-// Dua tab beranda (mockup2, disetujui Jo 21 Des 2026):
+// Panel beranda (mockup2, disetujui Jo 21 Des 2026; tab pindah ke kepala 21 Des 2026):
 //   Renungan = isi beranda (edisi hari ini, edisi sebelumnya, topik)
-//   Menu     = 5 tombol bulat (Arsip, Topik, Alkitab, Grup, Tentang) + Admin khusus staf
-// Label tab tanpa "Kiri/Kanan". Pilihan tidak disimpan — selalu mulai di "Renungan".
+//   Menu     = 7 tombol bulat (Arsip, Topik, Alkitab, Grup, Tentang, Profil, Mode gelap)
+//              + Admin khusus staf
+// Tab yang terbuka dibaca dari URL `?tab=menu` (default "renungan"). Tabbar-nya
+// ada di Header (TabKepala) — jangan menaruh tab kedua di sini.
 
-type Tab = "renungan" | "menu";
+type Tab = TabBeranda;
 
 const ITEM_MENU: { href: string; label: string; ket: string; ikon: ReactNode }[] = [
   {
@@ -71,15 +74,103 @@ const ITEM_MENU: { href: string; label: string; ket: string; ikon: ReactNode }[]
       </>
     ),
   },
+  {
+    href: "/profil",
+    label: "Profil",
+    ket: "Akun & pengaturan pribadi",
+    ikon: (
+      <>
+        <circle cx="12" cy="8.2" r="3.6" />
+        <path d="M4.6 20c.6-3.6 3.6-5.6 7.4-5.6s6.8 2 7.4 5.6" />
+      </>
+    ),
+  },
 ];
+
+// Tombol bulat Mode gelap/terang di tab Menu. Menulis localStorage "sate-tema"
+// dan atribut data-tema di <html> — sama dengan TombolTema dan SKRIP_TEMA di
+// layout, jadi pilihan tetap terbawa saat halaman dimuat ulang.
+function TombolModeGelap() {
+  const [gelap, setGelap] = useState(false);
+
+  useEffect(() => {
+    const baca = () => {
+      const attr = document.documentElement.getAttribute("data-tema");
+      if (attr === "gelap") setGelap(true);
+      else if (attr === "terang") setGelap(false);
+      else setGelap(window.matchMedia("(prefers-color-scheme: dark)").matches);
+    };
+    const t = setTimeout(baca, 0);
+    return () => clearTimeout(t);
+  }, []);
+
+  function alih() {
+    const berikut = gelap ? "terang" : "gelap";
+    document.documentElement.setAttribute("data-tema", berikut);
+    try {
+      localStorage.setItem("sate-tema", berikut);
+    } catch {
+      // localStorage bisa diblokir (mode privat) — tampilan tetap berganti.
+    }
+    setGelap(!gelap);
+  }
+
+  const label = gelap ? "Mode terang" : "Mode gelap";
+
+  return (
+    <button
+      type="button"
+      onClick={alih}
+      className="menu-bulat"
+      data-menu-bulat={label}
+      aria-pressed={gelap}
+      title={gelap ? "Kembali ke tampilan terang" : "Gelapkan tampilan"}
+    >
+      <span className="c">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.9"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          {gelap ? (
+            <>
+              <circle cx="12" cy="12" r="4.2" />
+              <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6" />
+            </>
+          ) : (
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+          )}
+        </svg>
+      </span>
+      <span className="t">{label}</span>
+      <span className="d">{gelap ? "Kembali ke tampilan terang" : "Gelapkan tampilan"}</span>
+    </button>
+  );
+}
 
 export default function BerandaTab({ renungan }: { renungan: ReactNode }) {
   const [tab, setTab] = useState<Tab>("renungan");
   const [staf, setStaf] = useState(false);
-  const tombolRef = useRef<Record<Tab, HTMLButtonElement | null>>({
-    renungan: null,
-    menu: null,
-  });
+
+  // Tab mengikuti URL (`?tab=menu`) dan peristiwa dari TabKepala di kepala.
+  useEffect(() => {
+    const baca = (ev?: Event) => {
+      const dariPeristiwa = ev instanceof CustomEvent && (ev.detail === "menu" || ev.detail === "renungan");
+      setTab(dariPeristiwa ? (ev.detail as Tab) : bacaTabDariLokasi());
+    };
+    const t = setTimeout(() => baca(), 0);
+    window.addEventListener(EV_TAB_BERANDA, baca);
+    window.addEventListener("popstate", baca);
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener(EV_TAB_BERANDA, baca);
+      window.removeEventListener("popstate", baca);
+    };
+  }, []);
 
   // Status staf dibaca di browser (server tidak menyentuh cookie).
   useEffect(() => {
@@ -92,58 +183,8 @@ export default function BerandaTab({ renungan }: { renungan: ReactNode }) {
     };
   }, []);
 
-  function tombolPapan(e: KeyboardEvent<HTMLButtonElement>) {
-    let berikut: Tab | null = null;
-    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-      berikut = tab === "renungan" ? "menu" : "renungan";
-    } else if (e.key === "Home") {
-      berikut = "renungan";
-    } else if (e.key === "End") {
-      berikut = "menu";
-    }
-    if (!berikut) return;
-    e.preventDefault();
-    setTab(berikut);
-    tombolRef.current[berikut]?.focus();
-  }
-
   return (
     <div>
-      <div className="tab-sate-bar" role="tablist" aria-label="Pilih tampilan">
-        <button
-          type="button"
-          role="tab"
-          id="tab-renungan"
-          ref={(el) => {
-            tombolRef.current.renungan = el;
-          }}
-          aria-selected={tab === "renungan"}
-          aria-controls="panel-renungan"
-          tabIndex={tab === "renungan" ? 0 : -1}
-          className="tab-sate"
-          onClick={() => setTab("renungan")}
-          onKeyDown={tombolPapan}
-        >
-          Renungan
-        </button>
-        <button
-          type="button"
-          role="tab"
-          id="tab-menu"
-          ref={(el) => {
-            tombolRef.current.menu = el;
-          }}
-          aria-selected={tab === "menu"}
-          aria-controls="panel-menu"
-          tabIndex={tab === "menu" ? 0 : -1}
-          className="tab-sate"
-          onClick={() => setTab("menu")}
-          onKeyDown={tombolPapan}
-        >
-          Menu
-        </button>
-      </div>
-
       <div
         role="tabpanel"
         id="panel-renungan"
@@ -185,6 +226,7 @@ export default function BerandaTab({ renungan }: { renungan: ReactNode }) {
                 <span className="d">{m.ket}</span>
               </Link>
             ))}
+            <TombolModeGelap />
           </div>
 
           {staf && (

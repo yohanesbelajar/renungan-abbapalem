@@ -13,7 +13,7 @@
 //  - /api/*: tidak disentuh (data harus segar).
 // Versi cache dinaikkan setiap kali build berubah — ganti angka VERSI.
 
-const VERSI = "sate-v8";
+const VERSI = "sate-v9";
 const CACHE_INTI = `${VERSI}-inti`;
 const CACHE_HALAMAN = `${VERSI}-halaman`;
 const CACHE_ASET = `${VERSI}-aset`;
