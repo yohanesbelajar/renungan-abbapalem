@@ -184,8 +184,12 @@ function TabKepalaIsi() {
 }
 
 export default function TabKepala() {
+  // Fallback Suspense (HTML server halaman statis) harus Menu — sama dengan
+  // `tabDariLokasi()` untuk halaman selain beranda/renungan. Kalau Renungan,
+  // halaman statis (/alkitab, /tentang, /topik/*) tampak menyalakan Renungan
+  // sebelum hidrasi.
   return (
-    <Suspense fallback={<TabTampilan aktif="renungan" diBeranda={false} />}>
+    <Suspense fallback={<TabTampilan aktif="menu" diBeranda={false} />}>
       <TabKepalaIsi />
     </Suspense>
   );
