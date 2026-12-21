@@ -5,9 +5,10 @@
 // (panel gelap, kepala ungu, ayat berpenomoran, sorotan merah muda).
 // Teks Alkitab diambil dari berkas JSON statis /alkitab/<kode>.json (TB © LAI 1974).
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { LAI_CREDIT } from "@/lib/constants";
+import { buatPotongan, urlSuara } from "@/lib/alkitab";
 import {
   RE_RUJUKAN,
   bacaRujukan,
@@ -124,6 +125,10 @@ export function PopupAyat({
   const [tersalin, setTersalin] = useState(false);
   const [adaLanjutan, setAdaLanjutan] = useState(false);
   const [kitab, setKitab] = useState<Kitab | null>(null);
+  // Suara ayat: diputar lewat pemutar kecil di kepala pop-up.
+  const suaraRef = useRef<HTMLAudioElement>(null);
+  const [memutar, setMemutar] = useState(false);
+  const [suaraGalat, setSuaraGalat] = useState(false);
   // Pasal yang sedang ditampilkan. null = tampilkan rujukan saja (perilaku lama).
   const [pasalPenuh, setPasalPenuh] = useState<number | null>(null);
   const judul = rujukan ? tampilkanRujukan(rujukan) : (cadangan?.rujukan ?? "Ayat");
@@ -221,6 +226,47 @@ export function PopupAyat({
     }
   };
 
+  // URL suara untuk ayat yang sedang tampil (satu permintaan TTS = satu
+  // rujukan; pasal penuh dipecah bertahap supaya tidak melewati batas fungsi).
+  const suaraUrl = useMemo(() => {
+    if (!rujukan) return null;
+    if (pasalPenuh === null) {
+      // Rujukan biasa: seluruh ayat rujukan dalam satu permintaan TTS.
+      // `ayat` berisi hasil kumpulAyat (urut), jadi pakai ayat pertama & terakhir.
+      if (!ayat || ayat.length === 0) return null;
+      return urlSuara("tb", rujukan.kode, rujukan.awal.pasal, {
+        dari: ayat[0].ayat - 1,
+        sampai: ayat[ayat.length - 1].ayat - 1,
+        karakter: 0,
+      });
+    }
+    // Pasal penuh: satu potongan TTS (≤1200 karakter) yang memuat ayat rujukan.
+    const pasalAyat = kitab?.pasal[pasalPenuh - 1] ?? [];
+    const potongan = buatPotongan(pasalAyat);
+    const awalAyat = pasalPenuh === rujukan.awal.pasal ? (rujukan.awal.ayat ?? 1) - 1 : 0;
+    const p = potongan.find((x) => awalAyat >= x.dari && awalAyat <= x.sampai) ?? potongan[0];
+    if (!p) return null;
+    return urlSuara("tb", rujukan.kode, pasalPenuh, p);
+  }, [rujukan, pasalPenuh, kitab, ayat]);
+
+  // Berhenti memutar saat pop-up ditutup / ayat diganti.
+  useEffect(() => {
+    setMemutar(false);
+    setSuaraGalat(false);
+    suaraRef.current?.pause();
+  }, [suaraUrl, tutup]);
+
+  const alihSuara = () => {
+    const a = suaraRef.current;
+    if (!a || !suaraUrl) return;
+    if (a.paused) {
+      setSuaraGalat(false);
+      a.play().catch(() => setSuaraGalat(true));
+    } else {
+      a.pause();
+    }
+  };
+
   const memuat = rujukan !== null && ayat === null && !galat;
 
   return createPortal(
@@ -244,6 +290,37 @@ export function PopupAyat({
             {judul}
           </span>
           <div className="flex shrink-0 items-center gap-1">
+            {suaraUrl && (
+              <>
+                <audio
+                  ref={suaraRef}
+                  src={suaraUrl}
+                  preload="none"
+                  onPlay={() => setMemutar(true)}
+                  onPause={() => setMemutar(false)}
+                  onEnded={() => setMemutar(false)}
+                  onError={() => {
+                    setSuaraGalat(true);
+                    setMemutar(false);
+                  }}
+                />
+                <button
+                  type="button"
+                  onClick={alihSuara}
+                  aria-label={memutar ? "Jeda suara ayat" : "Dengarkan ayat"}
+                  title={suaraGalat ? "Suara gagal dimuat" : undefined}
+                  className={`rounded-full p-2 transition hover:bg-white/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ungu ${
+                    suaraGalat ? "text-tinta-3" : "text-plum/70 hover:text-plum"
+                  }`}
+                >
+                  {memutar ? (
+                    <Ikon d="M8 5v14M16 5v14" className="h-5 w-5" />
+                  ) : (
+                    <Ikon d="M5 4.5v15c0 .6.65.97 1.17.66l12.5-7.5a.77.77 0 0 0 0-1.32L6.17 3.84A.77.77 0 0 0 5 4.5Z" className="h-5 w-5" />
+                  )}
+                </button>
+              </>
+            )}
             <button
               type="button"
               onClick={salin}
