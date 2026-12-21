@@ -18,6 +18,20 @@ const BATAS_HALAMAN = 1000;
 const BATAS_HARI_TOTAL = 400;
 const CACHE_MS = 60_000;
 
+// ——— Saringan kunjungan mesin ————————————————————————————————
+// Gejalanya (ditemukan 21 Des 2026, Jo): setiap kali situs di-upgrade, muncul
+// ledakan angka — deretan kunjungan berselang tetap ±1,9 detik (manusia tidak
+// mungkin begitu), puluhan kali dalam sejam, semuanya ber-id baru sekali datang.
+// Itu pengecek/robot yang membuka halaman berulang kali, bukan pembaca.
+// Aturan: kunjungan yang datang beruntun "berirama" (selang antarkunjungan
+// 1–3,3 detik, beruntun minimal 3 kunjungan) dibuang bersama. Diperiksa pada
+// seluruh data 20 Nov–20 Des 2026: aturan ini hanya menyentuh hari-hari dengan
+// ledakan (21 Des: 555 → 287), sedangkan hari biasa yang terkejar paling banyak
+// 2–15 kunjungan palsu karena kebetulan datang bersamaan.
+const IRAMA_MIN_MS = 1000;
+const IRAMA_MAKS_MS = 3300;
+const IRAMA_MIN_ANGKA = 3;
+
 /** Tanggal "hari ini" (YYYY-MM-DD) menurut zona Asia/Jakarta. */
 export function hariJakarta(d: Date = new Date()): string {
   return new Intl.DateTimeFormat("en-CA", {
@@ -53,7 +67,7 @@ export async function catatKunjungan(id: string): Promise<void> {
   if (error) throw new Error(error.message);
 }
 
-type Baris = { nama: string };
+type Baris = { nama: string; waktu: number };
 
 async function daftarDatar(prefix: string, offset = 0): Promise<Baris[]> {
   const supabase = createServiceClient();
@@ -67,13 +81,53 @@ async function daftarDatar(prefix: string, offset = 0): Promise<Baris[]> {
   if (error) throw new Error(error.message);
   return (data ?? [])
     .filter((o) => o.name && o.name.endsWith(".json"))
-    .map((o) => ({ nama: o.name }));
+    .map((o) => {
+      const waktu = o.updated_at ?? o.created_at ?? "";
+      return { nama: o.name, waktu: waktu ? Date.parse(waktu) : 0 };
+    });
+}
+
+/**
+ * Jumlah kunjungan per hari SESUDAH saringan mesin.
+ * Masukan: daftar { hari, waktu } (waktu = milidetik, boleh 0 bila tak terbaca).
+ * Kunjungan tanpa waktu tidak pernah dibuang — saringan hanya bekerja pada
+ * deretan berirama yang waktunya jelas.
+ */
+export function hitungSesudahSaringan(
+  masuk: { hari: string; waktu: number }[]
+): Map<string, number> {
+  const perHari = new Map<string, number[]>();
+  for (const k of masuk) {
+    if (!k.waktu) continue;
+    let arr = perHari.get(k.hari);
+    if (!arr) perHari.set(k.hari, (arr = []));
+    arr.push(k.waktu);
+  }
+  const dibuang = new Map<string, number>();
+  for (const [hari, arr] of perHari) {
+    arr.sort((a, b) => a - b);
+    let i = 0;
+    while (i < arr.length - 1) {
+      let j = i + 1;
+      while (j < arr.length && arr[j] - arr[j - 1] >= IRAMA_MIN_MS && arr[j] - arr[j - 1] <= IRAMA_MAKS_MS) j++;
+      if (j - i >= IRAMA_MIN_ANGKA) dibuang.set(hari, (dibuang.get(hari) ?? 0) + (j - i));
+      i = Math.max(j, i + 1);
+    }
+  }
+  const peta = new Map<string, number>();
+  for (const k of masuk) peta.set(k.hari, (peta.get(k.hari) ?? 0) + 1);
+  for (const [hari, n] of dibuang) {
+    const sisa = (peta.get(hari) ?? 0) - n;
+    peta.set(hari, Math.max(0, sisa));
+  }
+  // hari yang seluruh kunjungannya dibuang tetap tercatat 0
+  for (const hari of dibuang.keys()) if (!peta.has(hari)) peta.set(hari, 0);
+  return peta;
 }
 
 /** Seluruh isi bucket sebagai penghitung per hari — satu kali jalan, hasil disimpan sebentar. */
 async function hitungSemua(): Promise<Map<string, number>> {
-  const peta = new Map<string, number>();
-  const tambah = (hari: string) => peta.set(hari, (peta.get(hari) ?? 0) + 1);
+  const mentah: { hari: string; waktu: number }[] = [];
 
   // Struktur datar baru: kunjungan/<tanggal>__<id>.json
   let offset = 0;
@@ -81,7 +135,7 @@ async function hitungSemua(): Promise<Map<string, number>> {
     const baris = await daftarDatar(PREFIX, offset);
     for (const b of baris) {
       const m = /^(\d{4}-\d{2}-\d{2})__/.exec(b.nama);
-      if (m) tambah(m[1]);
+      if (m) mentah.push({ hari: m[1], waktu: b.waktu });
     }
     if (baris.length < BATAS_HALAMAN) break;
     offset += BATAS_HALAMAN;
@@ -96,10 +150,10 @@ async function hitungSemua(): Promise<Map<string, number>> {
   for (const f of folder ?? []) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(f.name)) continue;
     const baris = await daftarDatar(`${PREFIX_LAMA}/${f.name}`);
-    for (const b of baris) tambah(f.name);
+    for (const b of baris) mentah.push({ hari: f.name, waktu: b.waktu });
   }
 
-  return peta;
+  return hitungSesudahSaringan(mentah);
 }
 
 let cache: { waktu: number; peta: Map<string, number> } | null = null;
