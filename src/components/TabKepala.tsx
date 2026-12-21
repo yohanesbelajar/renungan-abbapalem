@@ -5,7 +5,8 @@ import { Suspense, useEffect, useRef, useState, type KeyboardEvent, type MouseEv
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { EV_TAB_BERANDA, bacaTabDariLokasi, beritahuTab, type TabBeranda } from "@/lib/tab-beranda";
 
-// Tab Renungan | Menu di kepala — tampil di SEMUA halaman (perintah Jo 21 Des 2026).
+// Tab Renungan | Menu di puncak layar — tampil di SEMUA halaman (perintah Jo
+// 21 Des 2026, tafsir A: tab gaya Chrome, isi berganti penuh di bawahnya).
 // Pengganti icon home: "Renungan" selalu membawa pulang ke `/`, "Menu" membuka
 // panel 7 tombol bulat di beranda lewat `/?tab=menu`.
 // Di beranda klik tab tidak memuat ulang halaman: URL diganti (router) dan
@@ -16,11 +17,13 @@ import { EV_TAB_BERANDA, bacaTabDariLokasi, beritahuTab, type TabBeranda } from 
 // sehingga kedua tab tampil `aria-selected="false"` di HTML server (temuan
 // tinjauan 21 Des 2026). `useSearchParams()` menyertakan `?tab=menu` pada
 // render server, jadi HTML pertama sudah benar untuk `/` maupun `/?tab=menu`.
+// Halaman lain (statis) memakai Renungan sebagai tab aktif — satu tab selalu
+// menyala, sama seperti tab Chrome.
 // Dibungkus Suspense supaya halaman statis lain (topik, tentang, …) tetap
 // boleh dibangun tanpa memaksa render per permintaan.
 
 type Props = {
-  aktif: TabBeranda | null;
+  aktif: TabBeranda;
   diBeranda: boolean;
   pilih?: (ke: TabBeranda, e: MouseEvent<HTMLAnchorElement>) => void;
   tombolPapan?: (e: KeyboardEvent<HTMLAnchorElement>) => void;
@@ -28,9 +31,46 @@ type Props = {
   refMenu?: React.RefObject<HTMLAnchorElement | null>;
 };
 
+// Ikon tab diambil dari mockup tafsir A (buku terbuka & kisi empat kotak).
+function IkonBuku() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12 6.5C10.5 5.4 8.6 5 6 5H3v13h3c2.6 0 4.5.4 6 1.5 1.5-1.1 3.4-1.5 6-1.5h3V5h-3c-2.6 0-4.5.4-6 1.5Z" />
+      <path d="M12 6.5V19" />
+    </svg>
+  );
+}
+
+function IkonKisi() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="3.5" y="3.5" width="7" height="7" rx="2" />
+      <rect x="13.5" y="3.5" width="7" height="7" rx="2" />
+      <rect x="3.5" y="13.5" width="7" height="7" rx="2" />
+      <rect x="13.5" y="13.5" width="7" height="7" rx="2" />
+    </svg>
+  );
+}
+
 function TabTampilan({ aktif, diBeranda, pilih, tombolPapan, refRenungan, refMenu }: Props) {
   return (
-    <div className="tab-kepala" role="tablist" aria-label="Pilih tampilan">
+    <div className="tab-dalam" role="tablist" aria-label="Pilih tampilan">
       <Link
         href="/"
         id="tab-renungan"
@@ -43,6 +83,7 @@ function TabTampilan({ aktif, diBeranda, pilih, tombolPapan, refRenungan, refMen
         onClick={pilih ? (e) => pilih("renungan", e) : undefined}
         onKeyDown={tombolPapan}
       >
+        <IkonBuku />
         Renungan
       </Link>
       <Link
@@ -57,6 +98,7 @@ function TabTampilan({ aktif, diBeranda, pilih, tombolPapan, refRenungan, refMen
         onClick={pilih ? (e) => pilih("menu", e) : undefined}
         onKeyDown={tombolPapan}
       >
+        <IkonKisi />
         Menu
       </Link>
     </div>
@@ -91,7 +133,9 @@ function TabKepalaIsi() {
     };
   }, [diBeranda, dariUrl]);
 
-  const aktif: TabBeranda | null = diBeranda ? tab : null;
+  // Satu tab selalu menyala: Menu hanya di beranda dengan `?tab=menu`,
+  // selebihnya Renungan (termasuk /arsip, /alkitab, /admin, …).
+  const aktif: TabBeranda = diBeranda ? tab : "renungan";
 
   function pilih(ke: TabBeranda, e: MouseEvent<HTMLAnchorElement>) {
     // Di halaman lain biarkan Link bekerja biasa (pindah ke / atau /?tab=menu).
@@ -130,7 +174,7 @@ function TabKepalaIsi() {
 
 export default function TabKepala() {
   return (
-    <Suspense fallback={<TabTampilan aktif={null} diBeranda={false} />}>
+    <Suspense fallback={<TabTampilan aktif="renungan" diBeranda={false} />}>
       <TabKepalaIsi />
     </Suspense>
   );

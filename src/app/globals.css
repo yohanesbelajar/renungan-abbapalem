@@ -40,6 +40,11 @@
   --color-baca-tidak: #eeeef2;
   --color-bintang-nyala: #f2b30a;
   --color-bintang-padam: #b7b1a8;
+  /* Tab gaya Chrome di puncak layar (lihat bagian "Tab gaya Chrome" di bawah) */
+  --color-strip: #ece2d4;
+  --color-tab-off: #5f5b56;
+  --color-tab-hover: rgba(74, 35, 82, 0.07);
+  --color-tab-garis: rgba(74, 35, 82, 0.14);
 }
 
 @theme inline {
@@ -86,6 +91,10 @@
     --color-baca-tidak: #2a2533;
     --color-bintang-nyala: #f7c274;
     --color-bintang-padam: #8f8799;
+    --color-strip: #0a0810;
+    --color-tab-off: #a098ab;
+    --color-tab-hover: rgba(236, 231, 240, 0.06);
+    --color-tab-garis: rgba(236, 231, 240, 0.1);
   }
 }
 :root[data-tema="gelap"] {
@@ -111,6 +120,10 @@
   --color-baca-tidak: #2a2533;
   --color-bintang-nyala: #f7c274;
   --color-bintang-padam: #8f8799;
+  --color-strip: #0a0810;
+  --color-tab-off: #a098ab;
+  --color-tab-hover: rgba(236, 231, 240, 0.06);
+  --color-tab-garis: rgba(236, 231, 240, 0.1);
 }
 /* Latar gradasi & kartu yang ditulis langsung (bukan lewat token) */
 @media (prefers-color-scheme: dark) {
@@ -1346,17 +1359,21 @@ html[data-musim="natal"] .tombol-musik-natal {
     height: 80px;
   }
   .natal-tali {
-    max-height: 50px;
+    max-height: 28px;
   }
   .natal-gantung svg {
     width: auto;
-    height: 42px;
+    height: 38px;
   }
   /* Ruang atas hero ikut dirapatkan HANYA saat musim Natal di HP: kerucut
      sudah lebih pendek (80 px) dan tombol utama harus utuh di atas lipatan
-     (mulai y ≤ 720). Di luar musim padding kembali 186 px. */
+     (mulai y ≤ 720). Di luar musim padding kembali 153 px.
+     Angka 83 px = 116 px lama − 33 px (kepala kini 2 baris: strip tab 52 px +
+     baris tombol Masuk 45 px = 97 px, dulu 64 px). Tali ornamen dipendekkan
+     (50 → 28) dan bolanya (42 → 38) supaya 8 + 28 + 38 = 74 px tetap di atas
+     baris folio (mulai 83 px). */
   html[data-musim="natal"] .hero-depan {
-    padding-top: 116px;
+    padding-top: 83px;
   }
 }
 .natal-gantung > div {
@@ -1577,76 +1594,119 @@ html[data-musim="natal"] .tombol-musik-natal {
   }
 }
 
-/* ============ Tab Renungan | Menu di kepala — semua halaman (21 Des 2026) ============
-   Tab pengganti icon home, tinggal di Header yang sticky. Label tab TANPA
-   "Kiri/Kanan". Tab aktif memakai token warna situs supaya terbaca di mode
-   terang & gelap. Menu = 7 tombol bulat (Arsip, Topik, Alkitab, Grup, Tentang,
-   Profil, Mode gelap); 2 kolom di HP, 4 + 3 sebaris di desktop (≥1024px). */
+/* ============ Tab gaya Chrome di puncak layar — semua halaman (21 Des 2026) ============
+   Tafsir A (dipilih Jo 21 Des 2026 dari mockup tiinjau-tab-chrome): deretan tab
+   gaya tab Chrome PC menempel di puncak layar, 2 tab masing-masing selebar
+   separuh layar. Tab aktif berlatar sama dengan isi halaman (menyatu ke bawah),
+   tab tidak aktif lebih redup; sudut atas membulat 10 px, celah tipis antartab,
+   kaki tab melengkung keluar. Tanpa tulisan "Kiri/Kanan", tanpa logo rumah,
+   tanpa ☰. Tab pengganti ikon home: Renungan → `/`, Menu → `/?tab=menu`.
+   Di desktop lebar tab dibatasi lebar isi (max-w-5xl) tetapi tetap dua kolom
+   sama lebar. Tombol Masuk/akun tinggal di baris tipis di bawah strip supaya
+   tidak bertumpuk dengan tab dan tidak mempersempit tab di HP 360 px.
+   Menu = 7 tombol bulat (Arsip, Topik, Alkitab, Grup, Tentang, Profil, Mode
+   gelap); 2 kolom di HP, 4 + 3 sebaris di desktop (≥1024px). */
 
-.tab-kepala {
-  /* Posisi tab di TENGAH kepala (perintah Jo 21 Des 2026):
-     dipusatkan mutlak, bukan ikut alur flex — supaya tab TIDAK bergeser
-     karena ada/tidaknya tombol "Masuk" di kanan. Tab dibuat lebih besar
-     supaya enak untuk orang tua; di HP lebar tab dibatasi supaya tidak
-     menabrak tombol "Masuk". */
+.tabstrip {
+  position: relative;
+  background: var(--color-strip);
+  padding: 6px 6px 0;
+  user-select: none;
+  /* Kaki tab aktif (9 px) di tab kanan menjorok 3 px keluar layar — dipotong
+     di sumbu mendatar saja supaya tidak menimbulkan gulir horizontal. */
+  overflow-x: clip;
+}
+.tabstrip::after {
+  /* garis tipis yang menutup bagian bawah strip */
+  content: "";
   position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--color-tab-garis);
+  z-index: 1;
+}
+.tab-dalam {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  width: 100%;
+  max-width: 1024px; /* = max-w-5xl, lebar isi halaman */
+  margin: 0 auto;
+}
+.tab-sate {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  min-width: 0;
-  width: min(52vw, 320px);
-}
-.tab-kepala .tab-sate {
-  flex: 1 1 0;
+  gap: 8px;
   min-height: 46px;
-  padding: 8px 8px;
-  font-size: 16px;
-  white-space: nowrap;
-}
-.header-sate {
-  position: relative;
-}
-.tab-sate {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 40px;
-  padding: 6px 13px;
-  border-radius: 999px;
-  background: var(--color-kertas);
-  border: 1.5px solid var(--color-garis);
-  color: var(--color-ungu-2);
-  font-size: 14px;
-  font-weight: 650;
+  padding: 0 10px;
+  border-radius: 10px 10px 0 0;
+  color: var(--color-tab-off);
+  font-size: 15.5px;
+  font-weight: 550;
   letter-spacing: -0.01em;
-  line-height: 1.15;
+  line-height: 1.1;
   text-decoration: none;
   white-space: nowrap;
-  box-shadow: 0 1px 2px rgba(74, 35, 82, 0.05);
-  transition: background 0.18s ease, color 0.18s ease, border-color 0.16s ease;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+.tab-sate svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  opacity: 0.85;
 }
 .tab-sate:hover {
-  border-color: rgba(150, 50, 150, 0.38);
+  background: var(--color-tab-hover);
+  color: var(--color-tinta);
 }
 .tab-sate[aria-selected="true"] {
-  background: linear-gradient(
-    168deg,
-    var(--color-ungu) 0%,
-    var(--color-ungu-2) 46%,
-    var(--color-plum) 100%
-  );
-  color: var(--color-cream);
-  border-color: transparent;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    0 2px 4px rgba(53, 22, 58, 0.2), 0 12px 20px -10px rgba(53, 22, 58, 0.5);
+  background: var(--color-cream);
+  color: var(--color-plum);
+  font-weight: 650;
+  /* tab aktif menutupi garis strip (garis ada di z-index 1) → menyatu ke isi.
+     Garis rambut hanya di atas & sisi; sisi bawah sengaja terbuka supaya
+     tab menyatu dengan halaman. (Bayangan inset negatif y tergambar di BAWAH
+     — jangan dipakai di sini.) */
+  box-shadow: 0 1px 0 var(--color-tab-garis) inset, 1px 0 0 var(--color-tab-garis) inset,
+    -1px 0 0 var(--color-tab-garis) inset;
+}
+.tab-sate[aria-selected="true"] svg {
+  opacity: 1;
+}
+/* Kaki tab melengkung keluar seperti tab Chrome asli */
+.tab-sate[aria-selected="true"]::before,
+.tab-sate[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 9px;
+  height: 9px;
+  pointer-events: none;
+}
+.tab-sate[aria-selected="true"]::before {
+  left: -9px;
+  background: radial-gradient(circle at 0 0, transparent 0 9px, var(--color-cream) 9px);
+}
+.tab-sate[aria-selected="true"]::after {
+  right: -9px;
+  background: radial-gradient(circle at 100% 0, transparent 0 9px, var(--color-cream) 9px);
 }
 .tab-sate:focus-visible {
   outline: 3px solid var(--color-senja-muda);
-  outline-offset: 2px;
+  outline-offset: -3px;
+}
+
+/* Baris tipis di bawah strip: tombol Masuk/akun, rata kanan. Latar krem
+   (sama dengan isi) supaya tab aktif tetap tampak menyatu ke bawah. */
+.bar-akun {
+  background: var(--color-cream);
+  border-bottom: 1px solid var(--color-garis-tipis);
 }
 
 .kisi-menu {
@@ -1766,13 +1826,20 @@ button.menu-bulat {
 }
 
 @media (min-width: 640px) {
-  .tab-kepala {
-    gap: 10px;
+  .tabstrip {
+    padding: 8px 8px 0;
+  }
+  .tab-dalam {
+    gap: 4px;
   }
   .tab-sate {
-    min-height: 42px;
-    padding: 6px 17px;
-    font-size: 15px;
+    min-height: 48px;
+    padding: 0 16px;
+    font-size: 16.5px;
+  }
+  .tab-sate svg {
+    width: 17px;
+    height: 17px;
   }
 }
 

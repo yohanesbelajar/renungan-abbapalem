@@ -61,7 +61,7 @@ export default async function HomePage({
       <section className="relative overflow-hidden border-b border-garis-tipis">
         <DekorasiNatal />
 
-        <div className="hero-depan relative mx-auto max-w-6xl px-4 pb-12 pt-[186px] sm:px-8 sm:pb-16 sm:pt-[196px]">
+        <div className="hero-depan relative mx-auto max-w-6xl px-4 pb-12 pt-[153px] sm:px-8 sm:pb-16 sm:pt-[196px]">
           {/* Folio koran: nama terbitan + hari & tanggal */}
           <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
             <p className="text-[13px] font-semibold uppercase tracking-[0.1em] text-tinta-3">
