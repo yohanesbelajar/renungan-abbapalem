@@ -21,7 +21,8 @@ function potong(teks: string, maks: number): string {
   return t.length <= maks ? t : `${t.slice(0, maks - 1).trimEnd()}…`;
 }
 
-/** Kartu untuk satu edisi saat teduh. */
+/** Kartu untuk satu edisi saat teduh — gaya "Kutipan" (dipilih Jo, 22 Des 2026):
+ *  judul jadi kutipan besar berkurung, latar gelap dengan pendar emas + ungu. */
 export async function kartuEdisi({
   judul,
   tema,
@@ -32,6 +33,8 @@ export async function kartuEdisi({
   tanggal?: string;
 }) {
   const { ikon, logo } = await gambar();
+  const huruf = potong(judul, 120);
+  const ukuran = huruf.length > 90 ? 44 : huruf.length > 60 ? 52 : 62;
   return new ImageResponse(
     (
       <div
@@ -41,56 +44,81 @@ export async function kartuEdisi({
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "linear-gradient(150deg,#0b0710 0%,#1b1024 52%,#2a1330 100%)",
-          padding: "58px 62px",
+          background: "linear-gradient(135deg,#120b18 0%,#1e1028 45%,#3a1530 100%)",
+          padding: "52px 64px",
           position: "relative",
         }}
       >
         <div
           style={{
             position: "absolute",
-            right: -140,
-            top: -160,
-            width: 620,
-            height: 620,
-            borderRadius: 310,
-            background: "radial-gradient(circle,rgba(150,50,150,0.55) 0%,rgba(150,50,150,0) 70%)",
+            left: -180,
+            bottom: -260,
+            width: 720,
+            height: 720,
+            borderRadius: 360,
+            background: "radial-gradient(circle,rgba(224,138,0,0.28) 0%,rgba(224,138,0,0) 70%)",
             display: "flex",
           }}
         />
-        <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+        <div
+          style={{
+            position: "absolute",
+            right: -120,
+            top: -180,
+            width: 560,
+            height: 560,
+            borderRadius: 280,
+            background: "radial-gradient(circle,rgba(150,50,150,0.5) 0%,rgba(150,50,150,0) 70%)",
+            display: "flex",
+          }}
+        />
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={logo} alt="" width={190} height={52} style={{ borderRadius: 8 }} />
-          <span style={{ color: "rgba(243,236,248,0.72)", fontSize: 24 }}>
-            Saat Teduh — Palem
+          <span
+            style={{
+              color: "#f7c274",
+              fontSize: 22,
+              letterSpacing: 3,
+              fontWeight: 600,
+              textTransform: "uppercase",
+            }}
+          >
+            Saat Teduh
           </span>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
-          {tema ? (
-            <span
-              style={{
-                alignSelf: "flex-start",
-                fontSize: 26,
-                fontWeight: 600,
-                color: "#f7c274",
-                letterSpacing: 0.5,
-              }}
-            >
-              {potong(tema, 48)}
-            </span>
-          ) : null}
-          <div
+        <div style={{ display: "flex", alignItems: "flex-start", gap: 26 }}>
+          <span
             style={{
-              fontSize: judul.length > 58 ? 58 : 68,
+              fontSize: 150,
+              lineHeight: 0.8,
+              color: "#f7c274",
               fontWeight: 700,
-              lineHeight: 1.16,
-              color: "#fdf9f3",
-              letterSpacing: -1.2,
-              maxWidth: 1000,
+              marginTop: -18,
             }}
           >
-            {potong(judul, 120)}
+            “
+          </span>
+          <div style={{ display: "flex", flexDirection: "column", gap: 18, flex: 1 }}>
+            <div
+              style={{
+                fontSize: ukuran,
+                fontWeight: 600,
+                lineHeight: 1.18,
+                color: "#fdf9f3",
+                letterSpacing: -0.8,
+                maxWidth: 960,
+              }}
+            >
+              {huruf}
+            </div>
+            {tema ? (
+              <span style={{ fontSize: 25, color: "#c9a0ea", letterSpacing: 1.2, fontWeight: 600 }}>
+                {potong(tema, 48)}
+              </span>
+            ) : null}
           </div>
         </div>
 
@@ -99,20 +127,20 @@ export async function kartuEdisi({
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid rgba(243,236,248,0.16)",
-            paddingTop: 22,
+            borderTop: "1px solid rgba(243,236,248,0.18)",
+            paddingTop: 20,
           }}
         >
-          <span style={{ color: "rgba(243,236,248,0.66)", fontSize: 24 }}>{tanggal ?? ""}</span>
+          <span style={{ color: "rgba(243,236,248,0.72)", fontSize: 24 }}>{tanggal ?? ""}</span>
           <span style={{ color: "#e08a00", fontSize: 24, fontWeight: 600 }}>sate-alpalem.xyz</span>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={ikon}
           alt=""
-          width={168}
-          height={168}
-          style={{ position: "absolute", right: 54, bottom: 108, opacity: 0.95 }}
+          width={150}
+          height={150}
+          style={{ position: "absolute", right: 50, bottom: 110, opacity: 0.95 }}
         />
       </div>
     ),
