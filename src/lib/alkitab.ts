@@ -56,6 +56,10 @@ export function buatPotongan(ayat: string[]): Potongan[] {
   return hasil;
 }
 
+// Penanda versi suara: dinaikkan setiap suara/TTS berubah supaya URL baru dan
+// cache lama di browser (max-age 1 tahun, immutable) tidak bisa menang.
+export const VERSI_SUARA = "2";
+
 export function urlSuara(
   versi: Versi,
   kode: string,
@@ -64,6 +68,7 @@ export function urlSuara(
 ): string {
   const p = new URLSearchParams({
     versi,
+    v: VERSI_SUARA,
     kitab: kode.toLowerCase(),
     pasal: String(pasal),
     mulai: String(potongan.dari + 1),
