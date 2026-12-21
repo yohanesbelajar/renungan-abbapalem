@@ -22,7 +22,6 @@ export default function DevotionActions({
   const [hearted, setHearted] = useState(initialHearted);
   const [completed, setCompleted] = useState(initialCompleted);
   const [busy, setBusy] = useState(false);
-  const [copied, setCopied] = useState(false);
 
   function requireLogin() {
     router.push(`/masuk?next=${encodeURIComponent(window.location.pathname)}`);
@@ -74,18 +73,6 @@ export default function DevotionActions({
     setBusy(false);
   }
 
-  async function share() {
-    const url = window.location.href;
-    if (navigator.share) {
-      try { await navigator.share({ url, title: document.title }); return; } catch {}
-    }
-    try {
-      await navigator.clipboard.writeText(url);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {}
-  }
-
   return (
     <div className="aksi-lembar mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
       <button
@@ -97,7 +84,7 @@ export default function DevotionActions({
         }`}
       >
         <span aria-hidden>♥</span>
-        <span>{hearted ? "Batalkan heart" : "Berikan heart"}</span>
+        <span>Suka 👍</span>
         <span className="text-[12px] opacity-70">({count})</span>
       </button>
 
@@ -106,17 +93,41 @@ export default function DevotionActions({
         disabled={busy}
         aria-pressed={completed}
         className={`btn btn-sm ${
-          completed ? "btn-utama" : "btn-halus"
+          completed ? "tuntas" : "btn-halus"
         }`}
       >
-        <span aria-hidden>✓</span>
-        <span>{completed ? "Selesai dibaca" : "Tandai selesai membaca"}</span>
+        {completed ? (
+          <span aria-hidden className="tuntas-ikon tuntas-ikon-sudah">
+            <svg
+              viewBox="0 0 20 20"
+              width="14"
+              height="14"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M4 10.6l3.9 3.9 8.1-8.6" />
+            </svg>
+          </span>
+        ) : (
+          <span aria-hidden className="tuntas-ikon tuntas-ikon-belum">
+            <svg
+              viewBox="0 0 20 20"
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+            >
+              <circle cx="10" cy="10" r="7.6" />
+            </svg>
+          </span>
+        )}
+        <span>{completed ? "Selesai dibaca" : "Selesai membaca"}</span>
       </button>
 
-      <button onClick={share} className="btn btn-sm btn-halus min-w-[96px]">
-        <span aria-hidden>↗</span>
-        <span>{copied ? "Tautan tersalin!" : "Bagikan"}</span>
-      </button>
     </div>
   );
 }

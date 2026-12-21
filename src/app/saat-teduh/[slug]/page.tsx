@@ -4,6 +4,7 @@ import { formatTanggalID } from "@/lib/dates";
 import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import DevotionActions from "@/components/DevotionActions";
+import PanelRefleksi from "@/components/PanelRefleksi";
 import IsiTeduh from "@/components/IsiTeduh";
 import PemutarAudio from "@/components/PemutarAudio";
 import { audioUntuk, urlAudio } from "@/lib/audio";
@@ -73,8 +74,9 @@ export default async function DevotionPage({
   } = await supabase.auth.getUser();
   let hearted = false;
   let completed = false;
+  let refleksiIsi = "";
   if (user) {
-    const [fav, prog] = await Promise.all([
+    const [fav, prog, refl] = await Promise.all([
       supabase
         .from("favorites")
         .select("devotion_id")
@@ -87,9 +89,18 @@ export default async function DevotionPage({
         .eq("user_id", user.id)
         .eq("devotion_id", d.id)
         .maybeSingle(),
+      // Refleksi pribadi (patch supabase-patch-refleksi.sql). Kalau tabel
+      // belum ada, kueri gagal diam-diam dan kotak refleksi kosong.
+      supabase
+        .from("refleksi")
+        .select("isi")
+        .eq("user_id", user.id)
+        .eq("devotion_id", d.id)
+        .maybeSingle(),
     ]);
     hearted = !!fav.data;
     completed = !!prog.data;
+    refleksiIsi = (refl.data?.isi as string | undefined) ?? "";
   }
 
   const menit = (() => {
@@ -165,6 +176,16 @@ export default async function DevotionPage({
         heartsCount={d.hearts_count}
         initialHearted={hearted}
         initialCompleted={completed}
+        loggedIn={!!user}
+      />
+
+      {/* Panen refleksi: catatan pribadi + bagikan ke WhatsApp */}
+      <PanelRefleksi
+        devotionId={d.id}
+        slug={d.slug}
+        judul={d.title}
+        tanggal={tanggalPanjang(d.devotion_date)}
+        initialIsi={refleksiIsi}
         loggedIn={!!user}
       />
 

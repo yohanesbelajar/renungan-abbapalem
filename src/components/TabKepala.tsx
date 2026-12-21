@@ -105,12 +105,23 @@ function TabTampilan({ aktif, diBeranda, pilih, tombolPapan, refRenungan, refMen
   );
 }
 
+// Tab "Renungan" hanya untuk halaman renungan: beranda (`/`, tanpa `?tab=menu`)
+// dan halaman isi renungan (`/saat-teduh/<slug>`). Semua halaman lain
+// (arsip, alkitab, grup, profil, tentang, admin, …) menyalakan tab "Menu"
+// (perintah Jo, 21 Des 2026: "Renungan hanya untuk renungan saja.
+// Selebihnya judul atasnya adalah 'menu'").
+function tabDariLokasi(beranda: boolean, tabUrl: string | null, pathname: string | null): TabBeranda {
+  if (beranda) return tabUrl === "menu" ? "menu" : "renungan";
+  if (pathname && pathname.startsWith("/saat-teduh/")) return "renungan";
+  return "menu";
+}
+
 function TabKepalaIsi() {
   const pathname = usePathname();
   const cari = useSearchParams();
   const router = useRouter();
   const diBeranda = pathname === "/";
-  const dariUrl: TabBeranda = cari.get("tab") === "menu" ? "menu" : "renungan";
+  const dariUrl: TabBeranda = tabDariLokasi(diBeranda, cari.get("tab"), pathname);
   const [tab, setTab] = useState<TabBeranda>(dariUrl);
   const refRenungan = useRef<HTMLAnchorElement | null>(null);
   const refMenu = useRef<HTMLAnchorElement | null>(null);
@@ -118,7 +129,7 @@ function TabKepalaIsi() {
   useEffect(() => {
     const baca = (ev?: Event) => {
       const dariPeristiwa = ev instanceof CustomEvent && (ev.detail === "menu" || ev.detail === "renungan");
-      if (!diBeranda) setTab("renungan");
+      if (!diBeranda) setTab(tabDariLokasi(false, null, pathname));
       else setTab(dariPeristiwa ? (ev.detail as TabBeranda) : bacaTabDariLokasi());
     };
     // Digeser ke giliran berikutnya: aturan react-hooks menolak setState
@@ -131,11 +142,11 @@ function TabKepalaIsi() {
       window.removeEventListener(EV_TAB_BERANDA, baca);
       window.removeEventListener("popstate", baca);
     };
-  }, [diBeranda, dariUrl]);
+  }, [diBeranda, dariUrl, pathname]);
 
-  // Satu tab selalu menyala: Menu hanya di beranda dengan `?tab=menu`,
-  // selebihnya Renungan (termasuk /arsip, /alkitab, /admin, …).
-  const aktif: TabBeranda = diBeranda ? tab : "renungan";
+  // Satu tab selalu menyala: beranda (& ?tab=menu) dan halaman isi renungan
+  // → Renungan; halaman lain (arsip, alkitab, grup, profil, tentang, admin, …) → Menu.
+  const aktif: TabBeranda = diBeranda ? tab : tabDariLokasi(false, null, pathname);
 
   function pilih(ke: TabBeranda, e: MouseEvent<HTMLAnchorElement>) {
     // Di halaman lain biarkan Link bekerja biasa (pindah ke / atau /?tab=menu).

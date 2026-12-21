@@ -40,6 +40,15 @@ export default async function ProfilePage() {
     .order("completed_at", { ascending: false })
     .limit(50);
 
+  // Refleksi pribadi (patch supabase-patch-refleksi.sql). Kalau tabel belum
+  // ada, kueri gagal diam-diam dan bagian refleksi tidak tampil.
+  const { data: refleksi } = await supabase
+    .from("refleksi")
+    .select("dibuat, isi, devotions (slug, title, devotion_date)")
+    .eq("user_id", user.id)
+    .order("dibuat", { ascending: false })
+    .limit(50);
+
   return (
     <div className="mx-auto max-w-2xl px-4 py-10">
       <div className="flex items-start justify-between">
@@ -68,7 +77,7 @@ export default async function ProfilePage() {
         </div>
         <div className="rounded-lg border border-slate-200 p-4 text-center">
           <p className="text-3xl font-bold text-[#B4433E]">{heartCount ?? 0}</p>
-          <p className="mt-1 text-sm text-slate-600">Heart diberikan</p>
+          <p className="mt-1 text-sm text-slate-600">Suka diberikan</p>
         </div>
       </div>
 
@@ -100,8 +109,40 @@ export default async function ProfilePage() {
       ) : (
         <p className="mt-3 text-sm text-slate-500">
           Belum ada saat teduh yang ditandai selesai. Baca saat teduh lalu tekan
-          “Tandai selesai membaca”.
+          “Selesai membaca”.
         </p>
+      )}
+
+      {refleksi && refleksi.length > 0 && (
+        <>
+          <h2 className="mt-10 text-lg font-semibold text-slate-700">
+            Refleksi saya
+          </h2>
+          <ul className="mt-3 divide-y divide-slate-100">
+            {refleksi.map((r) => {
+              const d = r.devotions as unknown as {
+                slug: string;
+                title: string;
+                devotion_date: string;
+              };
+              return (
+                <li key={d.slug} className="py-3">
+                  <div className="flex items-center justify-between gap-3">
+                    <Link href={`/saat-teduh/${d.slug}`} className="hover:text-[#9B3F76]">
+                      {d.title}
+                    </Link>
+                    <span className="text-xs text-slate-500">
+                      {formatTanggalID(d.devotion_date)}
+                    </span>
+                  </div>
+                  <p className="mt-1 whitespace-pre-line text-sm text-slate-600">
+                    {r.isi}
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
+        </>
       )}
     </div>
   );
