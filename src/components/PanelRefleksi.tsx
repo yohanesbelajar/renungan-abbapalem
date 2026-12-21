@@ -66,13 +66,32 @@ export default function PanelRefleksi({
     setPesan("Refleksi tersimpan.");
   }
 
-  function keWhatsApp() {
+  async function bagikan() {
     const teks = isi.trim();
     const bagian = [`✧ ${judul} — ${tanggal}`];
     if (teks) bagian.push(teks);
-    bagian.push(`https://sate-alpalem.xyz/saat-teduh/${slug}`);
-    const url = `https://wa.me/?text=${encodeURIComponent(bagian.join("\n\n"))}`;
-    window.open(url, "_blank", "noopener,noreferrer");
+    const tautan = `https://sate-alpalem.xyz/saat-teduh/${slug}`;
+    bagian.push(tautan);
+    const isiBagikan = `${bagian.join("\n\n")}`;
+    const data: ShareData = { title: judul, text: isiBagikan };
+    // Bagikan web: pakai pilihan aplikasi bawaan perangkat kalau tersedia
+    // (termasuk teks doa/refleksi sekaligus tautannya); kalau tidak, salin tautan.
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      try {
+        await navigator.share(data);
+        return;
+      } catch (e) {
+        // Pengguna menutup lembar bagikan — bukan galat
+        if ((e as { name?: string })?.name === "AbortError") return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(isiBagikan);
+      setGagal(false);
+      setPesan("Teks & tautan disalin — tempel di aplikasi mana pun.");
+    } catch {
+      window.open(tautan, "_blank", "noopener,noreferrer");
+    }
   }
 
   return (
@@ -109,16 +128,7 @@ export default function PanelRefleksi({
         >
           <span>{busy ? "Menyimpan…" : "Simpan"}</span>
         </button>
-        <button onClick={keWhatsApp} className="btn btn-sm btn-wa">
-          <svg
-            aria-hidden
-            viewBox="0 0 24 24"
-            width="16"
-            height="16"
-            fill="currentColor"
-          >
-            <path d="M12 2.2a9.7 9.7 0 0 0-8.3 14.7L2.2 21.8l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3a8 8 0 1 1 7 3.8Zm4.4-5.9c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.1-.2 0-.4.1-.5l.6-.7c.1-.2.1-.3 0-.5l-.8-1.8c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4-.3.3-.9 1-.9 2.3 0 1.4 1 2.7 1.1 2.9.1.2 1.9 3 4.7 4.1 2.3.9 2.8.7 3.3.7.5-.1 1.6-.7 1.8-1.3.2-.7.2-1.2.2-1.3-.1-.2-.2-.2-.4-.3Z" />
-          </svg>
+        <button onClick={bagikan} className="btn btn-sm">
           <span>Bagikan</span>
         </button>
       </div>

@@ -72,7 +72,8 @@ export default function BagikanGrup({
         {sibuk ? "Menyiapkan…" : "Bagikan laporan"}
       </button>
       <p className="mt-2 text-[13px] text-tinta-2">
-        Mengirim kartu laporan grup (gambar) beserta keterangannya ke WhatsApp.
+        Mengirim kartu laporan grup (gambar) beserta keterangannya — pilih
+        aplikasi tujuan saat dibagikan.
       </p>
     </section>
   );
