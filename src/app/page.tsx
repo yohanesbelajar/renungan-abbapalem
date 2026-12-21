@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { DekorasiNatal } from "@/components/natal/DekorasiNatal";
+import BerandaTab from "@/components/BerandaTab";
 import { IkonPanah } from "@/components/Ikon";
 import { todayJakarta, formatTanggalID } from "@/lib/dates";
 import { VALUE_STATEMENT } from "@/lib/constants";
@@ -42,7 +43,7 @@ export default async function HomePage() {
   const lainnya = (arsip ?? []).filter((d) => d.slug !== featured?.slug);
   const sebelumnya = lainnya.slice(0, 3);
 
-  return (
+  const isiRenungan = (
     <div data-edisi-terkini={featured?.devotion_date ?? undefined}>
       {/* ============ HERO "HALAMAN DEPAN" ============
           Desain dipilih Jo 6 Des 2026: masthead dua garis, judul serif rata
@@ -209,4 +210,6 @@ export default async function HomePage() {
       </section>
     </div>
   );
+
+  return <BerandaTab renungan={isiRenungan} />;
 }

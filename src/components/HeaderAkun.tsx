@@ -7,7 +7,7 @@ import { muatSesi, type Sesi } from "@/lib/sesi-klien";
 // Tombol akun di bilah atas. Server tidak tahu status login (itu yang membuat
 // halaman jadi no-store), jadi tombol ini mulai sebagai "Masuk" lalu berganti
 // setelah sesi terbaca di browser. Lebar dikunci supaya tata letak tidak geser.
-export default function HeaderAkun({ className = "" }: { className?: string }) {
+export default function HeaderAkun() {
   const [sesi, setSesi] = useState<Sesi | null>(null);
 
   useEffect(() => {
@@ -22,14 +22,7 @@ export default function HeaderAkun({ className = "" }: { className?: string }) {
 
   return (
     <span className="inline-flex items-center gap-1">
-      {sesi?.staf && (
-        <Link
-          href="/admin"
-          className={`hidden min-h-11 items-center rounded-full px-3 text-[14px] font-medium text-tinta-2 transition hover:bg-lavender hover:text-plum sm:inline-flex ${className}`}
-        >
-          Admin
-        </Link>
-      )}
+      {/* Tautan Admin pindah ke tab Menu di beranda (khusus staf), 21 Des 2026. */}
       <Link
         href={sesi?.masuk ? "/profil" : "/masuk"}
         aria-busy={sesi === null}
