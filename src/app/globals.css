@@ -1563,15 +1563,28 @@ html[data-musim="natal"] .tombol-musik-natal {
    Profil, Mode gelap); 2 kolom di HP, 4 + 3 sebaris di desktop (≥1024px). */
 
 .tab-kepala {
-  /* Posisi tab di TENGAH kepala (perintah Jo 21 Des 2026). */
+  /* Posisi tab di TENGAH kepala (perintah Jo 21 Des 2026):
+     dipusatkan mutlak, bukan ikut alur flex — supaya tab TIDAK bergeser
+     karena ada/tidaknya tombol "Masuk" di kanan. Tab dibuat lebih besar
+     supaya enak untuk orang tua; di HP lebar tab dibatasi supaya tidak
+     menabrak tombol "Masuk". */
   position: absolute;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
   display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  gap: 10px;
   min-width: 0;
+  width: min(52vw, 320px);
+}
+.tab-kepala .tab-sate {
+  flex: 1 1 0;
+  min-height: 46px;
+  padding: 8px 8px;
+  font-size: 16px;
+  white-space: nowrap;
 }
 .header-sate {
   position: relative;

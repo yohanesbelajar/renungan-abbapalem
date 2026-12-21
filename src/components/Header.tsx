@@ -12,8 +12,7 @@ import TabKepala from "./TabKepala";
 export default function Header() {
   return (
     <header className="header-sate sticky top-0 z-40 border-b border-garis-tipis bg-cream/80 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-2 px-4">
-        <span className="min-w-[76px]" aria-hidden="true" />
+      <div className="mx-auto flex h-16 max-w-5xl items-center justify-end gap-2 px-4">
         <TabKepala />
         <HeaderAkun />
       </div>
