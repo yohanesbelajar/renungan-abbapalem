@@ -299,7 +299,7 @@ export default function BacaanPb() {
                    batas mulai ditampilkan sendiri, tanpa tombol yang tak bisa
                    diklik. */
                 <p className="rounded-xl border border-garis bg-krem-2 px-4 py-3 text-center text-[13.5px] text-tinta-2">
-                  Absen aktif mulai 16 Januari 2027.
+                  Absen aktif mulai 1 Januari 2027.
                 </p>
               ) : !hariTampil ? null : (
                 <>
