@@ -26,6 +26,11 @@ export async function POST(request: Request) {
     if (jumlah > 60) return NextResponse.json({ ok: false }, { status: 429 });
   }
 
-  revalidateTag("devotions", "max");
+  // { expire: 0 } = kedaluwarsa seketika. Profil "max" (yang dipakai sampai
+  // 22 Des 2026) memberi jendela basi 1 TAHUN: halaman edisi yang sebelumnya
+  // ter-cache "tidak ada" (404) terus disajikan basi sehingga edisi baru tak
+  // bisa dibuka berjam-jam. Invalidasinya datang dari luar Server Action,
+  // jadi pakai objek expire 0 (dokumentasi Next: revalidateTag).
+  revalidateTag("devotions", { expire: 0 });
   return NextResponse.json({ ok: true });
 }

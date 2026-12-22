@@ -21,8 +21,8 @@ const BUCKET = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public
 const UMUR_CACHE_MS = 10 * 60 * 1000;
 let cache: { isi: ManifestAudio; waktu: number } | null = null;
 
-export async function manifestAudio(): Promise<ManifestAudio> {
-  if (cache && Date.now() - cache.waktu < UMUR_CACHE_MS) return cache.isi;
+export async function manifestAudio(paksa = false): Promise<ManifestAudio> {
+  if (!paksa && cache && Date.now() - cache.waktu < UMUR_CACHE_MS) return cache.isi;
   try {
     const res = await fetch(`${BUCKET}/manifest.json`, {
       cache: "no-store",
@@ -40,7 +40,12 @@ export async function manifestAudio(): Promise<ManifestAudio> {
 
 export async function audioUntuk(slug: string): Promise<EntriAudio | null> {
   const semua = await manifestAudio();
-  return semua[slug] ?? null;
+  if (semua[slug]) return semua[slug];
+  // Slug tidak ada di manifest yang ter-cache: bisa saja audio edisi ini baru
+  // dibuat (alur pagi menulis manifest setelah halaman sempat dirender).
+  // Baca ulang sekali tanpa cache supaya pemutar tidak menunggu 10 menit.
+  const segar = await manifestAudio(true);
+  return segar[slug] ?? null;
 }
 
 export function urlAudio(berkas: string): string {

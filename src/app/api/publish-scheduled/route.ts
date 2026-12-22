@@ -31,7 +31,9 @@ async function publishDue() {
   // tanpa menunggu masa revalidate.
   if ((due?.length ?? 0) > 0) {
     try {
-      revalidateTag("devotions", "max");
+      // { expire: 0 }: tanpa jendela basi 1 tahun (profil "max") yang dulu
+      // menyajikan 404 lama untuk edisi yang baru terbit.
+      revalidateTag("devotions", { expire: 0 });
     } catch {
       // Di luar konteks cache (mis. dijalankan lokal) — abaikan.
     }
