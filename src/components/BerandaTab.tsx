@@ -3,12 +3,13 @@
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { muatSesi } from "@/lib/sesi-klien";
+import TombolJadikanAplikasi from "./TombolJadikanAplikasi";
 import { EV_TAB_BERANDA, bacaTabDariLokasi, type TabBeranda } from "@/lib/tab-beranda";
 
 // Panel beranda (mockup2, disetujui Jo 21 Des 2026; tab pindah ke kepala 21 Des 2026):
 //   Renungan = isi beranda (edisi hari ini, edisi sebelumnya, topik)
-//   Menu     = 7 tombol bulat (Arsip, Topik, Alkitab, Grup, Tentang, Profil, Mode gelap)
-//              + Admin khusus staf
+//   Menu     = 7 tombol bulat (Arsip, Topik, Alkitab, Bacaan PB, Grup, Tentang,
+//              Profil) + Mode gelap + pil "Jadikan aplikasi" + Admin khusus staf
 // Tab yang terbuka dibaca dari URL `?tab=menu` (default "renungan"). Tabbar-nya
 // ada di Header (TabKepala) — jangan menaruh tab kedua di sini.
 
@@ -45,6 +46,16 @@ const ITEM_MENU: { href: string; label: string; ikon: ReactNode }[] = [
       <>
         <path d="M12 6.5C10.5 5.4 8.6 5 6 5H3v13h3c2.6 0 4.5.4 6 1.5 1.5-1.1 3.4-1.5 6-1.5h3V5h-3c-2.6 0-4.5.4-6 1.5Z" />
         <path d="M12 6.5V19" />
+      </>
+    ),
+  },
+  {
+    href: "/bacaan-pb",
+    label: "Bacaan PB",
+    ikon: (
+      <>
+        <path d="M6.5 3.5h11a1.5 1.5 0 0 1 1.5 1.5v15.2a.6.6 0 0 1-.95.5L12 16.6l-6.05 4.1a.6.6 0 0 1-.95-.5V5a1.5 1.5 0 0 1 1.5-1.5Z" />
+        <path d="M9.2 10.4l2 2 3.6-3.8" />
       </>
     ),
   },
@@ -228,6 +239,10 @@ export default function BerandaTab({
             ))}
             <TombolModeGelap />
           </div>
+
+          {/* Kartu-pil "Jadikan aplikasi" — hanya tampil bila situs belum
+              berjalan sebagai aplikasi (komponen memutuskan sendiri). */}
+          <TombolJadikanAplikasi />
 
           {staf && (
             <p className="mt-8 text-center">

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { DekorasiNatal } from "@/components/natal/DekorasiNatal";
 import BerandaTab from "@/components/BerandaTab";
+import BarisBacaanPb from "@/components/BarisBacaanPb";
 import { IkonPanah } from "@/components/Ikon";
 import { todayJakarta, formatTanggalID } from "@/lib/dates";
 import { VALUE_STATEMENT } from "@/lib/constants";
@@ -89,6 +90,9 @@ export default async function HomePage({
                   {/* "&" tidak boleh terpisah dari kata sesudahnya di ujung baris */}
                   {featured.title.replace(/&\s+/g, "&\u00a0")}
                 </h1>
+
+                {/* Baris kecil Bacaan PB 2027 — hanya ada selama 16 Jan – 18 Mei 2027. */}
+                <BarisBacaanPb />
 
                 {pembuka && (
                   <p className="drop-cap mt-5 max-w-[54ch] text-[16.5px] leading-[1.74] text-tinta-2 sm:text-[17.5px]">

@@ -1,0 +1,2449 @@
+[
+ {
+  "hari": 1,
+  "tanggal": "2027-01-16",
+  "hariNama": "Sabtu",
+  "bacaan": "Matius 1–2",
+  "pasal": 2,
+  "ayat": 48,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Matius",
+    "kode": "Mat",
+    "pasal": [
+     1,
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 2,
+  "tanggal": "2027-01-17",
+  "hariNama": "Minggu",
+  "bacaan": "Matius 3–4",
+  "pasal": 2,
+  "ayat": 42,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Matius",
+    "kode": "Mat",
+    "pasal": [
+     3,
+     4
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 3,
+  "tanggal": "2027-01-18",
+  "hariNama": "Senin",
+  "bacaan": "Matius 5–6",
+  "pasal": 2,
+  "ayat": 82,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Matius",
+    "kode": "Mat",
+    "pasal": [
+     5,
+     6
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 4,
+  "tanggal": "2027-01-19",
+  "hariNama": "Selasa",
+  "bacaan": "Matius 7–8",
+  "pasal": 2,
+  "ayat": 63,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Matius",
+    "kode": "Mat",
+    "pasal": [
+     7,
+     8
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 5,
+  "tanggal": "2027-01-20",
+  "hariNama": "Rabu",
+  "bacaan": "Matius 9–10",
+  "pasal": 2,
+  "ayat": 80,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Matius",
+    "kode": "Mat",
+    "pasal": [
+     9,
+     10
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 6,
+  "tanggal": "2027-01-21",
+  "hariNama": "Kamis",
+  "bacaan": "Matius 11–12",
+  "pasal": 2,
+  "ayat": 80,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Matius",
+    "kode": "Mat",
+    "pasal": [
+     11,
+     12
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 7,
+  "tanggal": "2027-01-22",
+  "hariNama": "Jumat",
+  "bacaan": "Matius 13",
+  "pasal": 1,
+  "ayat": 58,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Matius",
+    "kode": "Mat",
+    "pasal": [
+     13
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 8,
+  "tanggal": "2027-01-23",
+  "hariNama": "Sabtu",
+  "bacaan": "Matius 14–15",
+  "pasal": 2,
+  "ayat": 75,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Matius",
+    "kode": "Mat",
+    "pasal": [
+     14,
+     15
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 9,
+  "tanggal": "2027-01-24",
+  "hariNama": "Minggu",
+  "bacaan": "Matius 16–17",
+  "pasal": 2,
+  "ayat": 55,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Matius",
+    "kode": "Mat",
+    "pasal": [
+     16,
+     17
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 10,
+  "tanggal": "2027-01-25",
+  "hariNama": "Senin",
+  "bacaan": "Matius 18–19",
+  "pasal": 2,
+  "ayat": 65,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Matius",
+    "kode": "Mat",
+    "pasal": [
+     18,
+     19
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 11,
+  "tanggal": "2027-01-26",
+  "hariNama": "Selasa",
+  "bacaan": "Matius 20–21",
+  "pasal": 2,
+  "ayat": 80,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Matius",
+    "kode": "Mat",
+    "pasal": [
+     20,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 12,
+  "tanggal": "2027-01-27",
+  "hariNama": "Rabu",
+  "bacaan": "Matius 22–23",
+  "pasal": 2,
+  "ayat": 85,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Matius",
+    "kode": "Mat",
+    "pasal": [
+     22,
+     23
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 13,
+  "tanggal": "2027-01-28",
+  "hariNama": "Kamis",
+  "bacaan": "Matius 24–25",
+  "pasal": 2,
+  "ayat": 97,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Matius",
+    "kode": "Mat",
+    "pasal": [
+     24,
+     25
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 14,
+  "tanggal": "2027-01-29",
+  "hariNama": "Jumat",
+  "bacaan": "Matius 26",
+  "pasal": 1,
+  "ayat": 75,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Matius",
+    "kode": "Mat",
+    "pasal": [
+     26
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 15,
+  "tanggal": "2027-01-30",
+  "hariNama": "Sabtu",
+  "bacaan": "Matius 27",
+  "pasal": 1,
+  "ayat": 66,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Matius",
+    "kode": "Mat",
+    "pasal": [
+     27
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 16,
+  "tanggal": "2027-01-31",
+  "hariNama": "Minggu",
+  "bacaan": "Matius 28; Markus 1",
+  "pasal": 2,
+  "ayat": 65,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Matius",
+    "kode": "Mat",
+    "pasal": [
+     28
+    ]
+   },
+   {
+    "nama": "Markus",
+    "kode": "Mrk",
+    "pasal": [
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 17,
+  "tanggal": "2027-02-01",
+  "hariNama": "Senin",
+  "bacaan": "Markus 2–3",
+  "pasal": 2,
+  "ayat": 63,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Markus",
+    "kode": "Mrk",
+    "pasal": [
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 18,
+  "tanggal": "2027-02-02",
+  "hariNama": "Selasa",
+  "bacaan": "Markus 4–5",
+  "pasal": 2,
+  "ayat": 84,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Markus",
+    "kode": "Mrk",
+    "pasal": [
+     4,
+     5
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 19,
+  "tanggal": "2027-02-03",
+  "hariNama": "Rabu",
+  "bacaan": "Markus 6–7",
+  "pasal": 2,
+  "ayat": 93,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Markus",
+    "kode": "Mrk",
+    "pasal": [
+     6,
+     7
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 20,
+  "tanggal": "2027-02-04",
+  "hariNama": "Kamis",
+  "bacaan": "Markus 8–9",
+  "pasal": 2,
+  "ayat": 88,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Markus",
+    "kode": "Mrk",
+    "pasal": [
+     8,
+     9
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 21,
+  "tanggal": "2027-02-05",
+  "hariNama": "Jumat",
+  "bacaan": "Markus 10–11",
+  "pasal": 2,
+  "ayat": 85,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Markus",
+    "kode": "Mrk",
+    "pasal": [
+     10,
+     11
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 22,
+  "tanggal": "2027-02-06",
+  "hariNama": "Sabtu",
+  "bacaan": "Markus 12–13",
+  "pasal": 2,
+  "ayat": 81,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Markus",
+    "kode": "Mrk",
+    "pasal": [
+     12,
+     13
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 23,
+  "tanggal": "2027-02-07",
+  "hariNama": "Minggu",
+  "bacaan": "Markus 14",
+  "pasal": 1,
+  "ayat": 72,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Markus",
+    "kode": "Mrk",
+    "pasal": [
+     14
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 24,
+  "tanggal": "2027-02-08",
+  "hariNama": "Senin",
+  "bacaan": "Markus 15–16",
+  "pasal": 2,
+  "ayat": 67,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Markus",
+    "kode": "Mrk",
+    "pasal": [
+     15,
+     16
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 25,
+  "tanggal": "2027-02-09",
+  "hariNama": "Selasa",
+  "bacaan": "Lukas 1",
+  "pasal": 1,
+  "ayat": 80,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Lukas",
+    "kode": "Luk",
+    "pasal": [
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 26,
+  "tanggal": "2027-02-10",
+  "hariNama": "Rabu",
+  "bacaan": "Lukas 2–3",
+  "pasal": 2,
+  "ayat": 90,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Lukas",
+    "kode": "Luk",
+    "pasal": [
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 27,
+  "tanggal": "2027-02-11",
+  "hariNama": "Kamis",
+  "bacaan": "Lukas 4–5",
+  "pasal": 2,
+  "ayat": 83,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Lukas",
+    "kode": "Luk",
+    "pasal": [
+     4,
+     5
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 28,
+  "tanggal": "2027-02-12",
+  "hariNama": "Jumat",
+  "bacaan": "Lukas 6–7",
+  "pasal": 2,
+  "ayat": 99,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Lukas",
+    "kode": "Luk",
+    "pasal": [
+     6,
+     7
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 29,
+  "tanggal": "2027-02-13",
+  "hariNama": "Sabtu",
+  "bacaan": "Lukas 8",
+  "pasal": 1,
+  "ayat": 56,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Lukas",
+    "kode": "Luk",
+    "pasal": [
+     8
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 30,
+  "tanggal": "2027-02-14",
+  "hariNama": "Minggu",
+  "bacaan": "Lukas 9",
+  "pasal": 1,
+  "ayat": 62,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Lukas",
+    "kode": "Luk",
+    "pasal": [
+     9
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 31,
+  "tanggal": "2027-02-15",
+  "hariNama": "Senin",
+  "bacaan": "Lukas 10–11",
+  "pasal": 2,
+  "ayat": 96,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Lukas",
+    "kode": "Luk",
+    "pasal": [
+     10,
+     11
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 32,
+  "tanggal": "2027-02-16",
+  "hariNama": "Selasa",
+  "bacaan": "Lukas 12–13",
+  "pasal": 2,
+  "ayat": 94,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Lukas",
+    "kode": "Luk",
+    "pasal": [
+     12,
+     13
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 33,
+  "tanggal": "2027-02-17",
+  "hariNama": "Rabu",
+  "bacaan": "Lukas 14–15",
+  "pasal": 2,
+  "ayat": 67,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Lukas",
+    "kode": "Luk",
+    "pasal": [
+     14,
+     15
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 34,
+  "tanggal": "2027-02-18",
+  "hariNama": "Kamis",
+  "bacaan": "Lukas 16–17",
+  "pasal": 2,
+  "ayat": 68,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Lukas",
+    "kode": "Luk",
+    "pasal": [
+     16,
+     17
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 35,
+  "tanggal": "2027-02-19",
+  "hariNama": "Jumat",
+  "bacaan": "Lukas 18–19",
+  "pasal": 2,
+  "ayat": 91,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Lukas",
+    "kode": "Luk",
+    "pasal": [
+     18,
+     19
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 36,
+  "tanggal": "2027-02-20",
+  "hariNama": "Sabtu",
+  "bacaan": "Lukas 20–21",
+  "pasal": 2,
+  "ayat": 85,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Lukas",
+    "kode": "Luk",
+    "pasal": [
+     20,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 37,
+  "tanggal": "2027-02-21",
+  "hariNama": "Minggu",
+  "bacaan": "Lukas 22",
+  "pasal": 1,
+  "ayat": 71,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Lukas",
+    "kode": "Luk",
+    "pasal": [
+     22
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 38,
+  "tanggal": "2027-02-22",
+  "hariNama": "Senin",
+  "bacaan": "Lukas 23",
+  "pasal": 1,
+  "ayat": 56,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Lukas",
+    "kode": "Luk",
+    "pasal": [
+     23
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 39,
+  "tanggal": "2027-02-23",
+  "hariNama": "Selasa",
+  "bacaan": "Lukas 24",
+  "pasal": 1,
+  "ayat": 53,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Lukas",
+    "kode": "Luk",
+    "pasal": [
+     24
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 40,
+  "tanggal": "2027-02-24",
+  "hariNama": "Rabu",
+  "bacaan": "Yohanes 1",
+  "pasal": 1,
+  "ayat": 51,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Yohanes",
+    "kode": "Yoh",
+    "pasal": [
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 41,
+  "tanggal": "2027-02-25",
+  "hariNama": "Kamis",
+  "bacaan": "Yohanes 2–3",
+  "pasal": 2,
+  "ayat": 61,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Yohanes",
+    "kode": "Yoh",
+    "pasal": [
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 42,
+  "tanggal": "2027-02-26",
+  "hariNama": "Jumat",
+  "bacaan": "Yohanes 4–5",
+  "pasal": 2,
+  "ayat": 101,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Yohanes",
+    "kode": "Yoh",
+    "pasal": [
+     4,
+     5
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 43,
+  "tanggal": "2027-02-27",
+  "hariNama": "Sabtu",
+  "bacaan": "Yohanes 6",
+  "pasal": 1,
+  "ayat": 71,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Yohanes",
+    "kode": "Yoh",
+    "pasal": [
+     6
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 44,
+  "tanggal": "2027-02-28",
+  "hariNama": "Minggu",
+  "bacaan": "Yohanes 7",
+  "pasal": 1,
+  "ayat": 53,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Yohanes",
+    "kode": "Yoh",
+    "pasal": [
+     7
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 45,
+  "tanggal": "2027-03-01",
+  "hariNama": "Senin",
+  "bacaan": "Yohanes 8",
+  "pasal": 1,
+  "ayat": 59,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Yohanes",
+    "kode": "Yoh",
+    "pasal": [
+     8
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 46,
+  "tanggal": "2027-03-02",
+  "hariNama": "Selasa",
+  "bacaan": "Yohanes 9–10",
+  "pasal": 2,
+  "ayat": 83,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Yohanes",
+    "kode": "Yoh",
+    "pasal": [
+     9,
+     10
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 47,
+  "tanggal": "2027-03-03",
+  "hariNama": "Rabu",
+  "bacaan": "Yohanes 11",
+  "pasal": 1,
+  "ayat": 57,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Yohanes",
+    "kode": "Yoh",
+    "pasal": [
+     11
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 48,
+  "tanggal": "2027-03-04",
+  "hariNama": "Kamis",
+  "bacaan": "Yohanes 12–13",
+  "pasal": 2,
+  "ayat": 88,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Yohanes",
+    "kode": "Yoh",
+    "pasal": [
+     12,
+     13
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 49,
+  "tanggal": "2027-03-05",
+  "hariNama": "Jumat",
+  "bacaan": "Yohanes 14–15",
+  "pasal": 2,
+  "ayat": 58,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Yohanes",
+    "kode": "Yoh",
+    "pasal": [
+     14,
+     15
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 50,
+  "tanggal": "2027-03-06",
+  "hariNama": "Sabtu",
+  "bacaan": "Yohanes 16–17",
+  "pasal": 2,
+  "ayat": 59,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Yohanes",
+    "kode": "Yoh",
+    "pasal": [
+     16,
+     17
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 51,
+  "tanggal": "2027-03-07",
+  "hariNama": "Minggu",
+  "bacaan": "Yohanes 18–19",
+  "pasal": 2,
+  "ayat": 82,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Yohanes",
+    "kode": "Yoh",
+    "pasal": [
+     18,
+     19
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 52,
+  "tanggal": "2027-03-08",
+  "hariNama": "Senin",
+  "bacaan": "Yohanes 20",
+  "pasal": 1,
+  "ayat": 31,
+  "periode": "Lebaran (H-2 s.d. H+3)",
+  "kitab": [
+   {
+    "nama": "Yohanes",
+    "kode": "Yoh",
+    "pasal": [
+     20
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 53,
+  "tanggal": "2027-03-09",
+  "hariNama": "Selasa",
+  "bacaan": "Yohanes 21",
+  "pasal": 1,
+  "ayat": 25,
+  "periode": "Lebaran (H-2 s.d. H+3)",
+  "kitab": [
+   {
+    "nama": "Yohanes",
+    "kode": "Yoh",
+    "pasal": [
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 54,
+  "tanggal": "2027-03-10",
+  "hariNama": "Rabu",
+  "bacaan": "Kisah Para Rasul 1",
+  "pasal": 1,
+  "ayat": 26,
+  "periode": "Lebaran (H-2 s.d. H+3)",
+  "kitab": [
+   {
+    "nama": "Kisah Para Rasul",
+    "kode": "Kis",
+    "pasal": [
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 55,
+  "tanggal": "2027-03-11",
+  "hariNama": "Kamis",
+  "bacaan": "Kisah Para Rasul 2",
+  "pasal": 1,
+  "ayat": 47,
+  "periode": "Lebaran (H-2 s.d. H+3)",
+  "kitab": [
+   {
+    "nama": "Kisah Para Rasul",
+    "kode": "Kis",
+    "pasal": [
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 56,
+  "tanggal": "2027-03-12",
+  "hariNama": "Jumat",
+  "bacaan": "Kisah Para Rasul 3",
+  "pasal": 1,
+  "ayat": 26,
+  "periode": "Lebaran (H-2 s.d. H+3)",
+  "kitab": [
+   {
+    "nama": "Kisah Para Rasul",
+    "kode": "Kis",
+    "pasal": [
+     3
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 57,
+  "tanggal": "2027-03-13",
+  "hariNama": "Sabtu",
+  "bacaan": "Kisah Para Rasul 4",
+  "pasal": 1,
+  "ayat": 37,
+  "periode": "Lebaran (H-2 s.d. H+3)",
+  "kitab": [
+   {
+    "nama": "Kisah Para Rasul",
+    "kode": "Kis",
+    "pasal": [
+     4
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 58,
+  "tanggal": "2027-03-14",
+  "hariNama": "Minggu",
+  "bacaan": "Kisah Para Rasul 5–6",
+  "pasal": 2,
+  "ayat": 57,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Kisah Para Rasul",
+    "kode": "Kis",
+    "pasal": [
+     5,
+     6
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 59,
+  "tanggal": "2027-03-15",
+  "hariNama": "Senin",
+  "bacaan": "Kisah Para Rasul 7",
+  "pasal": 1,
+  "ayat": 60,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Kisah Para Rasul",
+    "kode": "Kis",
+    "pasal": [
+     7
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 60,
+  "tanggal": "2027-03-16",
+  "hariNama": "Selasa",
+  "bacaan": "Kisah Para Rasul 8–9",
+  "pasal": 2,
+  "ayat": 83,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Kisah Para Rasul",
+    "kode": "Kis",
+    "pasal": [
+     8,
+     9
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 61,
+  "tanggal": "2027-03-17",
+  "hariNama": "Rabu",
+  "bacaan": "Kisah Para Rasul 10–11",
+  "pasal": 2,
+  "ayat": 78,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Kisah Para Rasul",
+    "kode": "Kis",
+    "pasal": [
+     10,
+     11
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 62,
+  "tanggal": "2027-03-18",
+  "hariNama": "Kamis",
+  "bacaan": "Kisah Para Rasul 12; Yakobus 1",
+  "pasal": 2,
+  "ayat": 52,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Kisah Para Rasul",
+    "kode": "Kis",
+    "pasal": [
+     12
+    ]
+   },
+   {
+    "nama": "Yakobus",
+    "kode": "Yak",
+    "pasal": [
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 63,
+  "tanggal": "2027-03-19",
+  "hariNama": "Jumat",
+  "bacaan": "Yakobus 2–3",
+  "pasal": 2,
+  "ayat": 44,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Yakobus",
+    "kode": "Yak",
+    "pasal": [
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 64,
+  "tanggal": "2027-03-20",
+  "hariNama": "Sabtu",
+  "bacaan": "Yakobus 4–5",
+  "pasal": 2,
+  "ayat": 37,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Yakobus",
+    "kode": "Yak",
+    "pasal": [
+     4,
+     5
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 65,
+  "tanggal": "2027-03-21",
+  "hariNama": "Minggu",
+  "bacaan": "Kisah Para Rasul 13",
+  "pasal": 1,
+  "ayat": 52,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Kisah Para Rasul",
+    "kode": "Kis",
+    "pasal": [
+     13
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 66,
+  "tanggal": "2027-03-22",
+  "hariNama": "Senin",
+  "bacaan": "Kisah Para Rasul 14; Galatia 1",
+  "pasal": 2,
+  "ayat": 52,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Kisah Para Rasul",
+    "kode": "Kis",
+    "pasal": [
+     14
+    ]
+   },
+   {
+    "nama": "Galatia",
+    "kode": "Gal",
+    "pasal": [
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 67,
+  "tanggal": "2027-03-23",
+  "hariNama": "Selasa",
+  "bacaan": "Galatia 2–3",
+  "pasal": 2,
+  "ayat": 50,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Galatia",
+    "kode": "Gal",
+    "pasal": [
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 68,
+  "tanggal": "2027-03-24",
+  "hariNama": "Rabu",
+  "bacaan": "Galatia 4–5",
+  "pasal": 2,
+  "ayat": 57,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Galatia",
+    "kode": "Gal",
+    "pasal": [
+     4,
+     5
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 69,
+  "tanggal": "2027-03-25",
+  "hariNama": "Kamis",
+  "bacaan": "Galatia 6; Kisah Para Rasul 15",
+  "pasal": 2,
+  "ayat": 59,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Galatia",
+    "kode": "Gal",
+    "pasal": [
+     6
+    ]
+   },
+   {
+    "nama": "Kisah Para Rasul",
+    "kode": "Kis",
+    "pasal": [
+     15
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 70,
+  "tanggal": "2027-03-26",
+  "hariNama": "Jumat",
+  "bacaan": "Kisah Para Rasul 16–17",
+  "pasal": 2,
+  "ayat": 74,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Kisah Para Rasul",
+    "kode": "Kis",
+    "pasal": [
+     16,
+     17
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 71,
+  "tanggal": "2027-03-27",
+  "hariNama": "Sabtu",
+  "bacaan": "Kisah Para Rasul 18; 1 Tesalonika 1",
+  "pasal": 2,
+  "ayat": 38,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Kisah Para Rasul",
+    "kode": "Kis",
+    "pasal": [
+     18
+    ]
+   },
+   {
+    "nama": "1 Tesalonika",
+    "kode": "1Te",
+    "pasal": [
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 72,
+  "tanggal": "2027-03-28",
+  "hariNama": "Minggu",
+  "bacaan": "1 Tesalonika 2–3",
+  "pasal": 2,
+  "ayat": 33,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "1 Tesalonika",
+    "kode": "1Te",
+    "pasal": [
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 73,
+  "tanggal": "2027-03-29",
+  "hariNama": "Senin",
+  "bacaan": "1 Tesalonika 4–5",
+  "pasal": 2,
+  "ayat": 46,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "1 Tesalonika",
+    "kode": "1Te",
+    "pasal": [
+     4,
+     5
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 74,
+  "tanggal": "2027-03-30",
+  "hariNama": "Selasa",
+  "bacaan": "2 Tesalonika 1–2",
+  "pasal": 2,
+  "ayat": 29,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "2 Tesalonika",
+    "kode": "2Te",
+    "pasal": [
+     1,
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 75,
+  "tanggal": "2027-03-31",
+  "hariNama": "Rabu",
+  "bacaan": "2 Tesalonika 3; Kisah Para Rasul 19",
+  "pasal": 2,
+  "ayat": 59,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "2 Tesalonika",
+    "kode": "2Te",
+    "pasal": [
+     3
+    ]
+   },
+   {
+    "nama": "Kisah Para Rasul",
+    "kode": "Kis",
+    "pasal": [
+     19
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 76,
+  "tanggal": "2027-04-01",
+  "hariNama": "Kamis",
+  "bacaan": "Kisah Para Rasul 20; 1 Korintus 1",
+  "pasal": 2,
+  "ayat": 69,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Kisah Para Rasul",
+    "kode": "Kis",
+    "pasal": [
+     20
+    ]
+   },
+   {
+    "nama": "1 Korintus",
+    "kode": "1Ko",
+    "pasal": [
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 77,
+  "tanggal": "2027-04-02",
+  "hariNama": "Jumat",
+  "bacaan": "1 Korintus 2–3",
+  "pasal": 2,
+  "ayat": 39,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "1 Korintus",
+    "kode": "1Ko",
+    "pasal": [
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 78,
+  "tanggal": "2027-04-03",
+  "hariNama": "Sabtu",
+  "bacaan": "1 Korintus 4–6",
+  "pasal": 3,
+  "ayat": 54,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "1 Korintus",
+    "kode": "1Ko",
+    "pasal": [
+     4,
+     5,
+     6
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 79,
+  "tanggal": "2027-04-04",
+  "hariNama": "Minggu",
+  "bacaan": "1 Korintus 7–9",
+  "pasal": 3,
+  "ayat": 80,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "1 Korintus",
+    "kode": "1Ko",
+    "pasal": [
+     7,
+     8,
+     9
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 80,
+  "tanggal": "2027-04-05",
+  "hariNama": "Senin",
+  "bacaan": "1 Korintus 10–11",
+  "pasal": 2,
+  "ayat": 67,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "1 Korintus",
+    "kode": "1Ko",
+    "pasal": [
+     10,
+     11
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 81,
+  "tanggal": "2027-04-06",
+  "hariNama": "Selasa",
+  "bacaan": "1 Korintus 12–14",
+  "pasal": 3,
+  "ayat": 84,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "1 Korintus",
+    "kode": "1Ko",
+    "pasal": [
+     12,
+     13,
+     14
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 82,
+  "tanggal": "2027-04-07",
+  "hariNama": "Rabu",
+  "bacaan": "1 Korintus 15",
+  "pasal": 1,
+  "ayat": 58,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "1 Korintus",
+    "kode": "1Ko",
+    "pasal": [
+     15
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 83,
+  "tanggal": "2027-04-08",
+  "hariNama": "Kamis",
+  "bacaan": "1 Korintus 16; 2 Korintus 1–2",
+  "pasal": 3,
+  "ayat": 65,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "1 Korintus",
+    "kode": "1Ko",
+    "pasal": [
+     16
+    ]
+   },
+   {
+    "nama": "2 Korintus",
+    "kode": "2Ko",
+    "pasal": [
+     1,
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 84,
+  "tanggal": "2027-04-09",
+  "hariNama": "Jumat",
+  "bacaan": "2 Korintus 3–5",
+  "pasal": 3,
+  "ayat": 57,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "2 Korintus",
+    "kode": "2Ko",
+    "pasal": [
+     3,
+     4,
+     5
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 85,
+  "tanggal": "2027-04-10",
+  "hariNama": "Sabtu",
+  "bacaan": "2 Korintus 6–8",
+  "pasal": 3,
+  "ayat": 58,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "2 Korintus",
+    "kode": "2Ko",
+    "pasal": [
+     6,
+     7,
+     8
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 86,
+  "tanggal": "2027-04-11",
+  "hariNama": "Minggu",
+  "bacaan": "2 Korintus 9–11",
+  "pasal": 3,
+  "ayat": 66,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "2 Korintus",
+    "kode": "2Ko",
+    "pasal": [
+     9,
+     10,
+     11
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 87,
+  "tanggal": "2027-04-12",
+  "hariNama": "Senin",
+  "bacaan": "2 Korintus 12–13; Roma 1",
+  "pasal": 3,
+  "ayat": 67,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "2 Korintus",
+    "kode": "2Ko",
+    "pasal": [
+     12,
+     13
+    ]
+   },
+   {
+    "nama": "Roma",
+    "kode": "Rom",
+    "pasal": [
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 88,
+  "tanggal": "2027-04-13",
+  "hariNama": "Selasa",
+  "bacaan": "Roma 2–4",
+  "pasal": 3,
+  "ayat": 85,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Roma",
+    "kode": "Rom",
+    "pasal": [
+     2,
+     3,
+     4
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 89,
+  "tanggal": "2027-04-14",
+  "hariNama": "Rabu",
+  "bacaan": "Roma 5–7",
+  "pasal": 3,
+  "ayat": 69,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Roma",
+    "kode": "Rom",
+    "pasal": [
+     5,
+     6,
+     7
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 90,
+  "tanggal": "2027-04-15",
+  "hariNama": "Kamis",
+  "bacaan": "Roma 8–9",
+  "pasal": 2,
+  "ayat": 72,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Roma",
+    "kode": "Rom",
+    "pasal": [
+     8,
+     9
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 91,
+  "tanggal": "2027-04-16",
+  "hariNama": "Jumat",
+  "bacaan": "Roma 10–12",
+  "pasal": 3,
+  "ayat": 78,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Roma",
+    "kode": "Rom",
+    "pasal": [
+     10,
+     11,
+     12
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 92,
+  "tanggal": "2027-04-17",
+  "hariNama": "Sabtu",
+  "bacaan": "Roma 13–15",
+  "pasal": 3,
+  "ayat": 70,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Roma",
+    "kode": "Rom",
+    "pasal": [
+     13,
+     14,
+     15
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 93,
+  "tanggal": "2027-04-18",
+  "hariNama": "Minggu",
+  "bacaan": "Roma 16; Kisah Para Rasul 21",
+  "pasal": 2,
+  "ayat": 67,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Roma",
+    "kode": "Rom",
+    "pasal": [
+     16
+    ]
+   },
+   {
+    "nama": "Kisah Para Rasul",
+    "kode": "Kis",
+    "pasal": [
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 94,
+  "tanggal": "2027-04-19",
+  "hariNama": "Senin",
+  "bacaan": "Kisah Para Rasul 22–23",
+  "pasal": 2,
+  "ayat": 65,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Kisah Para Rasul",
+    "kode": "Kis",
+    "pasal": [
+     22,
+     23
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 95,
+  "tanggal": "2027-04-20",
+  "hariNama": "Selasa",
+  "bacaan": "Kisah Para Rasul 24–26",
+  "pasal": 3,
+  "ayat": 86,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Kisah Para Rasul",
+    "kode": "Kis",
+    "pasal": [
+     24,
+     25,
+     26
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 96,
+  "tanggal": "2027-04-21",
+  "hariNama": "Rabu",
+  "bacaan": "Kisah Para Rasul 27–28",
+  "pasal": 2,
+  "ayat": 75,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Kisah Para Rasul",
+    "kode": "Kis",
+    "pasal": [
+     27,
+     28
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 97,
+  "tanggal": "2027-04-22",
+  "hariNama": "Kamis",
+  "bacaan": "Efesus 1–3",
+  "pasal": 3,
+  "ayat": 66,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Efesus",
+    "kode": "Efe",
+    "pasal": [
+     1,
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 98,
+  "tanggal": "2027-04-23",
+  "hariNama": "Jumat",
+  "bacaan": "Efesus 4–6",
+  "pasal": 3,
+  "ayat": 89,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Efesus",
+    "kode": "Efe",
+    "pasal": [
+     4,
+     5,
+     6
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 99,
+  "tanggal": "2027-04-24",
+  "hariNama": "Sabtu",
+  "bacaan": "Kolose 1–3",
+  "pasal": 3,
+  "ayat": 77,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Kolose",
+    "kode": "Kol",
+    "pasal": [
+     1,
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 100,
+  "tanggal": "2027-04-25",
+  "hariNama": "Minggu",
+  "bacaan": "Kolose 4; Filemon 1; Filipi 1",
+  "pasal": 3,
+  "ayat": 73,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Kolose",
+    "kode": "Kol",
+    "pasal": [
+     4
+    ]
+   },
+   {
+    "nama": "Filemon",
+    "kode": "Flm",
+    "pasal": [
+     1
+    ]
+   },
+   {
+    "nama": "Filipi",
+    "kode": "Flp",
+    "pasal": [
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 101,
+  "tanggal": "2027-04-26",
+  "hariNama": "Senin",
+  "bacaan": "Filipi 2–4",
+  "pasal": 3,
+  "ayat": 74,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Filipi",
+    "kode": "Flp",
+    "pasal": [
+     2,
+     3,
+     4
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 102,
+  "tanggal": "2027-04-27",
+  "hariNama": "Selasa",
+  "bacaan": "1 Timotius 1–3",
+  "pasal": 3,
+  "ayat": 51,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "1 Timotius",
+    "kode": "1Ti",
+    "pasal": [
+     1,
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 103,
+  "tanggal": "2027-04-28",
+  "hariNama": "Rabu",
+  "bacaan": "1 Timotius 4–6",
+  "pasal": 3,
+  "ayat": 62,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "1 Timotius",
+    "kode": "1Ti",
+    "pasal": [
+     4,
+     5,
+     6
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 104,
+  "tanggal": "2027-04-29",
+  "hariNama": "Kamis",
+  "bacaan": "Titus 1–3",
+  "pasal": 3,
+  "ayat": 46,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Titus",
+    "kode": "Tit",
+    "pasal": [
+     1,
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 105,
+  "tanggal": "2027-04-30",
+  "hariNama": "Jumat",
+  "bacaan": "1 Petrus 1–3",
+  "pasal": 3,
+  "ayat": 72,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "1 Petrus",
+    "kode": "1Pt",
+    "pasal": [
+     1,
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 106,
+  "tanggal": "2027-05-01",
+  "hariNama": "Sabtu",
+  "bacaan": "1 Petrus 4–5; 2 Timotius 1–2",
+  "pasal": 4,
+  "ayat": 77,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "1 Petrus",
+    "kode": "1Pt",
+    "pasal": [
+     4,
+     5
+    ]
+   },
+   {
+    "nama": "2 Timotius",
+    "kode": "2Ti",
+    "pasal": [
+     1,
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 107,
+  "tanggal": "2027-05-02",
+  "hariNama": "Minggu",
+  "bacaan": "2 Timotius 3–4",
+  "pasal": 2,
+  "ayat": 39,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "2 Timotius",
+    "kode": "2Ti",
+    "pasal": [
+     3,
+     4
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 108,
+  "tanggal": "2027-05-03",
+  "hariNama": "Senin",
+  "bacaan": "2 Petrus 1–3",
+  "pasal": 3,
+  "ayat": 61,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "2 Petrus",
+    "kode": "2Pt",
+    "pasal": [
+     1,
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 109,
+  "tanggal": "2027-05-04",
+  "hariNama": "Selasa",
+  "bacaan": "Ibrani 1–3",
+  "pasal": 3,
+  "ayat": 51,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Ibrani",
+    "kode": "Ibr",
+    "pasal": [
+     1,
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 110,
+  "tanggal": "2027-05-05",
+  "hariNama": "Rabu",
+  "bacaan": "Ibrani 4–6",
+  "pasal": 3,
+  "ayat": 50,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Ibrani",
+    "kode": "Ibr",
+    "pasal": [
+     4,
+     5,
+     6
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 111,
+  "tanggal": "2027-05-06",
+  "hariNama": "Kamis",
+  "bacaan": "Ibrani 7–9",
+  "pasal": 3,
+  "ayat": 69,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Ibrani",
+    "kode": "Ibr",
+    "pasal": [
+     7,
+     8,
+     9
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 112,
+  "tanggal": "2027-05-07",
+  "hariNama": "Jumat",
+  "bacaan": "Ibrani 10–11",
+  "pasal": 2,
+  "ayat": 79,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Ibrani",
+    "kode": "Ibr",
+    "pasal": [
+     10,
+     11
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 113,
+  "tanggal": "2027-05-08",
+  "hariNama": "Sabtu",
+  "bacaan": "Ibrani 12–13",
+  "pasal": 2,
+  "ayat": 54,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Ibrani",
+    "kode": "Ibr",
+    "pasal": [
+     12,
+     13
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 114,
+  "tanggal": "2027-05-09",
+  "hariNama": "Minggu",
+  "bacaan": "Yudas 1; 1 Yohanes 1–2",
+  "pasal": 3,
+  "ayat": 64,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Yudas",
+    "kode": "Yud",
+    "pasal": [
+     1
+    ]
+   },
+   {
+    "nama": "1 Yohanes",
+    "kode": "1Yo",
+    "pasal": [
+     1,
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 115,
+  "tanggal": "2027-05-10",
+  "hariNama": "Senin",
+  "bacaan": "1 Yohanes 3–5",
+  "pasal": 3,
+  "ayat": 66,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "1 Yohanes",
+    "kode": "1Yo",
+    "pasal": [
+     3,
+     4,
+     5
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 116,
+  "tanggal": "2027-05-11",
+  "hariNama": "Selasa",
+  "bacaan": "2 Yohanes 1; 3 Yohanes 1; Wahyu 1",
+  "pasal": 3,
+  "ayat": 47,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "2 Yohanes",
+    "kode": "2Yo",
+    "pasal": [
+     1
+    ]
+   },
+   {
+    "nama": "3 Yohanes",
+    "kode": "3Yo",
+    "pasal": [
+     1
+    ]
+   },
+   {
+    "nama": "Wahyu",
+    "kode": "Why",
+    "pasal": [
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 117,
+  "tanggal": "2027-05-12",
+  "hariNama": "Rabu",
+  "bacaan": "Wahyu 2–4",
+  "pasal": 3,
+  "ayat": 62,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Wahyu",
+    "kode": "Why",
+    "pasal": [
+     2,
+     3,
+     4
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 118,
+  "tanggal": "2027-05-13",
+  "hariNama": "Kamis",
+  "bacaan": "Wahyu 5–7",
+  "pasal": 3,
+  "ayat": 48,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Wahyu",
+    "kode": "Why",
+    "pasal": [
+     5,
+     6,
+     7
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 119,
+  "tanggal": "2027-05-14",
+  "hariNama": "Jumat",
+  "bacaan": "Wahyu 8–10",
+  "pasal": 3,
+  "ayat": 45,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Wahyu",
+    "kode": "Why",
+    "pasal": [
+     8,
+     9,
+     10
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 120,
+  "tanggal": "2027-05-15",
+  "hariNama": "Sabtu",
+  "bacaan": "Wahyu 11–13",
+  "pasal": 3,
+  "ayat": 54,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Wahyu",
+    "kode": "Why",
+    "pasal": [
+     11,
+     12,
+     13
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 121,
+  "tanggal": "2027-05-16",
+  "hariNama": "Minggu",
+  "bacaan": "Wahyu 14–16",
+  "pasal": 3,
+  "ayat": 49,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Wahyu",
+    "kode": "Why",
+    "pasal": [
+     14,
+     15,
+     16
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 122,
+  "tanggal": "2027-05-17",
+  "hariNama": "Senin",
+  "bacaan": "Wahyu 17–19",
+  "pasal": 3,
+  "ayat": 63,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Wahyu",
+    "kode": "Why",
+    "pasal": [
+     17,
+     18,
+     19
+    ]
+   }
+  ]
+ },
+ {
+  "hari": 123,
+  "tanggal": "2027-05-18",
+  "hariNama": "Selasa",
+  "bacaan": "Wahyu 20–22",
+  "pasal": 3,
+  "ayat": 63,
+  "periode": "Normal",
+  "kitab": [
+   {
+    "nama": "Wahyu",
+    "kode": "Why",
+    "pasal": [
+     20,
+     21,
+     22
+    ]
+   }
+  ]
+ }
+]

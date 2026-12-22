@@ -1765,8 +1765,10 @@ html[data-musim="natal"] .tombol-musik-natal {
   max-width: 420px;
   margin: 18px auto 0;
 }
-.kisi-menu > :nth-child(7) {
-  /* Tombol ke-7 (Mode gelap) tidak lagi yatim: pil lebar dua kolom. */
+.kisi-menu > :last-child {
+  /* Tombol terakhir (Mode gelap, dulu ke-7, kini ke-8 setelah Bacaan PB
+     menyusul): pil lebar dua kolom. Memakai :last-child supaya tidak bergeser
+     lagi bila tombol bulat bertambah. */
   grid-column: 1 / -1;
   justify-self: stretch;
   width: 100%;
@@ -1781,16 +1783,16 @@ html[data-musim="natal"] .tombol-musik-natal {
   border: 1.5px solid var(--color-garis);
   box-shadow: var(--shadow-kartu);
 }
-.kisi-menu > :nth-child(7) .c {
+.kisi-menu > :last-child .c {
   width: 60px;
   height: 60px;
   flex: 0 0 auto;
 }
-.kisi-menu > :nth-child(7) .c svg {
+.kisi-menu > :last-child .c svg {
   width: 28px;
   height: 28px;
 }
-.kisi-menu > :nth-child(7) .t {
+.kisi-menu > :last-child .t {
   text-align: left;
 }
 .menu-bulat {
@@ -1844,6 +1846,52 @@ button.menu-bulat {
   border-radius: 18px;
 }
 
+/* Kartu-pil "Jadikan aplikasi" (22 Des 2026): lebar mengikuti kolom menu,
+   di bawah kisi tombol bulat. Token tema yang sama dengan pil Mode gelap —
+   ikut gelap/terang sendiri, tanpa warna baru. Hanya dirender komponen
+   TombolJadikanAplikasi bila situs belum berjalan sebagai aplikasi. */
+.menu-pil {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 420px;
+  min-height: 56px;
+  margin: 18px auto 0;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--color-kertas);
+  color: var(--color-ungu);
+  border: 1.5px solid var(--color-garis);
+  box-shadow: var(--shadow-kartu);
+  font: inherit;
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+.menu-pil svg {
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+.menu-pil:hover {
+  border-color: rgba(150, 50, 150, 0.4);
+  box-shadow: var(--shadow-naik);
+  transform: translateY(-2px);
+}
+.menu-pil:focus-visible {
+  outline: 3px solid var(--color-senja-muda);
+  outline-offset: 4px;
+}
+.menu-pil:disabled {
+  opacity: 0.75;
+  cursor: default;
+  transform: none;
+}
+
 @media (min-width: 640px) {
   .tabstrip {
     padding: 8px 8px 0;
@@ -1872,12 +1920,12 @@ button.menu-bulat {
     margin: 28px auto 0;
   }
   .kisi-menu > *,
-  .kisi-menu > :nth-child(7) {
+  .kisi-menu > :last-child {
     width: 164px;
     grid-column: auto;
   }
-  /* Desktop: tombol ke-7 kembali jadi bulatan seperti enam tombol lain. */
-  .kisi-menu > :nth-child(7) {
+  /* Desktop: tombol terakhir kembali jadi bulatan seperti tombol lain. */
+  .kisi-menu > :last-child {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1889,15 +1937,15 @@ button.menu-bulat {
     background: none;
     box-shadow: none;
   }
-  .kisi-menu > :nth-child(7) .c {
+  .kisi-menu > :last-child .c {
     width: 104px;
     height: 104px;
   }
-  .kisi-menu > :nth-child(7) .c svg {
+  .kisi-menu > :last-child .c svg {
     width: 46px;
     height: 46px;
   }
-  .kisi-menu > :nth-child(7) .t {
+  .kisi-menu > :last-child .t {
     text-align: center;
   }
   .menu-bulat .c {
@@ -1912,9 +1960,11 @@ button.menu-bulat {
 
 @media (prefers-reduced-motion: reduce) {
   .tab-sate,
+  .menu-pil,
   .menu-bulat .c {
     transition: none;
   }
+  .menu-pil:hover,
   .menu-bulat:hover .c {
     transform: none;
   }
