@@ -108,7 +108,7 @@ function LoginInner() {
       </form>
       <p className="mt-4 text-center text-sm">
         Belum punya akun?{" "}
-        <Link href="/daftar" className="text-[#9B3F76] hover:underline">
+        <Link href="/daftar" className="inline-flex min-h-11 min-w-11 items-center justify-center text-[#9B3F76] hover:underline">
           Daftar
         </Link>
       </p>
@@ -123,7 +123,7 @@ function LoginInner() {
             if (error) setError(error.message);
             else setInfo("Tautan reset kata sandi telah dikirim ke email Anda.");
           }}
-          className="text-slate-500 hover:text-[#9B3F76] hover:underline"
+          className="inline-flex min-h-11 items-center justify-center text-slate-500 hover:text-[#9B3F76] hover:underline"
         >
           Lupa kata sandi?
         </button>

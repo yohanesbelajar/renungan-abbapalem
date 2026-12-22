@@ -68,7 +68,7 @@ export default async function TopikPage({
     <div className="mx-auto max-w-3xl px-4 py-10 sm:py-14">
       <Link
         href="/topik"
-        className="inline-flex min-h-9 items-center text-[14px] font-medium text-tinta-2 transition hover:text-ungu"
+        className="inline-flex min-h-11 min-w-11 items-center text-[14px] font-medium text-tinta-2 transition hover:text-ungu"
       >
         ← Semua topik
       </Link>
@@ -86,7 +86,7 @@ export default async function TopikPage({
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
         {kartu.map((d) => (
-          <DevotionCardItem key={d.slug} d={d} />
+          <DevotionCardItem key={d.slug} d={d} tingkat={2} />
         ))}
       </div>
 

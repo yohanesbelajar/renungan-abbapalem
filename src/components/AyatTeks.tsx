@@ -405,7 +405,7 @@ export function PopupAyat({
                 type="button"
                 onClick={() => setPasalPenuh((p) => Math.max(1, (p ?? 1) - 1))}
                 disabled={pasalPenuh <= 1}
-                className="min-h-9 rounded-full px-3 text-[13px] font-medium text-tinta-2 transition enabled:hover:bg-lavender enabled:hover:text-plum disabled:opacity-40"
+                className="min-h-11 rounded-full px-3 text-[13px] font-medium text-tinta-2 transition enabled:hover:bg-lavender enabled:hover:text-plum disabled:opacity-40"
               >
                 ← Pasal {pasalPenuh - 1}
               </button>
@@ -418,7 +418,7 @@ export function PopupAyat({
                   setPasalPenuh((p) => Math.min(jumlahPasal, (p ?? 1) + 1))
                 }
                 disabled={pasalPenuh >= jumlahPasal}
-                className="min-h-9 rounded-full px-3 text-[13px] font-medium text-tinta-2 transition enabled:hover:bg-lavender enabled:hover:text-plum disabled:opacity-40"
+                className="min-h-11 rounded-full px-3 text-[13px] font-medium text-tinta-2 transition enabled:hover:bg-lavender enabled:hover:text-plum disabled:opacity-40"
               >
                 Pasal {pasalPenuh + 1} →
               </button>

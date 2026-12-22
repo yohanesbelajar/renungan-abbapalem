@@ -196,7 +196,7 @@ export default async function ArchivePage({
         <>
           <Link
             href="/arsip"
-            className="inline-flex min-h-9 items-center text-[14px] font-medium text-tinta-2 transition hover:text-ungu"
+            className="inline-flex min-h-11 min-w-11 items-center text-[14px] font-medium text-tinta-2 transition hover:text-ungu"
           >
             ← Semua tahun
           </Link>
@@ -212,7 +212,7 @@ export default async function ArchivePage({
         <>
           <Link
             href={`/arsip?tahun=${tahunDariBulan}`}
-            className="inline-flex min-h-9 items-center text-[14px] font-medium text-tinta-2 transition hover:text-ungu"
+            className="inline-flex min-h-11 min-w-11 items-center text-[14px] font-medium text-tinta-2 transition hover:text-ungu"
           >
             ← {tahunDariBulan}
           </Link>
@@ -270,13 +270,13 @@ export default async function ArchivePage({
               aria-label="Cari topik atau ayat"
             />
             {/* Cakupan: dicentang = judul saja; tidak dicentang = judul + isi */}
-            <label className="absolute right-2 top-1/2 z-10 flex -translate-y-1/2 cursor-pointer items-center gap-1.5 rounded-full px-1.5 py-1 text-[14px] font-medium text-tinta-2 transition select-none hover:text-ungu">
+            <label className="absolute right-2 top-1/2 z-10 flex min-h-11 -translate-y-1/2 cursor-pointer items-center gap-1.5 rounded-full px-1.5 py-1 text-[14px] font-medium text-tinta-2 transition select-none hover:text-ungu">
               <input
                 type="checkbox"
                 name="di"
                 value="judul"
                 defaultChecked={hanyaJudul}
-                className="h-[22px] w-[22px] accent-[#6C3483]"
+                className="h-6 w-6 accent-[#6C3483]"
               />
               judul saja
             </label>
@@ -378,7 +378,7 @@ export default async function ArchivePage({
                   </span>
                 </span>
                 {o.tema && (
-                  <span className="inline-flex max-w-[55%] items-center gap-1.5 rounded-full bg-lavender px-2.5 py-1 text-[13px] font-semibold tracking-[0.02em] text-ungu-2">
+                  <span className="inline-flex max-w-[55%] items-center gap-1.5 rounded-full bg-lavender px-2.5 py-1 text-[13px] font-semibold tracking-[0.02em] text-ungu-2" title={o.tema}>
                     <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-current opacity-70" />
                     <span className="truncate">{o.tema}</span>
                   </span>

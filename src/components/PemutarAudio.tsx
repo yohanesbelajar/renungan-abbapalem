@@ -119,7 +119,7 @@ export default function PemutarAudio({
       <audio
         ref={audio}
         src={src}
-        preload="auto"
+        preload="none"
         onPlay={() => setMain(true)}
         onPause={() => {
           setMain(false);
@@ -172,7 +172,7 @@ export default function PemutarAudio({
         />
       </div>
 
-      <div className="mt-1.5 flex items-center gap-1 pl-[58px]">
+      <div className="mt-1.5 flex flex-wrap items-center gap-1 sm:pl-[58px]">
         <button
           type="button"
           onClick={() => maju(-15)}
@@ -196,7 +196,7 @@ export default function PemutarAudio({
           value={laju}
           onChange={(e) => ubahLaju(Number(e.target.value))}
           aria-label="Kecepatan audio"
-          className="ml-auto min-h-11 min-w-20 rounded-[2px] border border-garis px-2 text-[13px] font-semibold text-tinta-2"
+          className="ml-auto min-h-11 min-w-[4.5rem] rounded-[2px] border border-garis px-2 text-[13px] font-semibold text-tinta-2"
         >
           {[0.75, 1, 1.25, 1.5].map((v) => (
             <option key={v} value={v}>

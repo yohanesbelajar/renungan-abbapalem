@@ -15,6 +15,38 @@ const MAKS_KARAKTER = 1500;
 
 const NAMA_KITAB = /^[a-z0-9]{2,4}$/;
 
+// Pembatas sederhana per IP (audit 22 Des 2026, R8): layanan TTS memakai
+// msedge-tts gratis. Pembaca yang memutar satu pasal (±20–30 potongan dalam
+// semenit) tetap aman di bawah batas ini; penyalahgunaan kena 429. Tidak
+// memakai database — cukup memori fungsi (per instance).
+const BATAS_PER_MENIT = 60;
+const JENDELA_MS = 60_000;
+const catatan = new Map<string, { mulai: number; jumlah: number }>();
+
+function ipKlien(req: NextRequest): string {
+  const fwd = req.headers.get("x-forwarded-for");
+  if (fwd) return fwd.split(",")[0].trim();
+  return req.headers.get("x-real-ip") ?? "tanpa-ip";
+}
+
+function lolosBatas(ip: string): boolean {
+  const kini = Date.now();
+  const c = catatan.get(ip);
+  if (!c || kini - c.mulai > JENDELA_MS) {
+    catatan.set(ip, { mulai: kini, jumlah: 1 });
+    // Buang catatan lama sewaktu-waktu supaya peta tidak membesar.
+    if (catatan.size > 5000) {
+      for (const [k, v] of catatan) {
+        if (kini - v.mulai > JENDELA_MS) catatan.delete(k);
+      }
+    }
+    return true;
+  }
+  if (c.jumlah >= BATAS_PER_MENIT) return false;
+  c.jumlah += 1;
+  return true;
+}
+
 type KitabJson = { nama: string; kode: string; pasal: string[][] };
 
 function tolak(pesan: string, kode = 400) {
@@ -25,6 +57,16 @@ function tolak(pesan: string, kode = 400) {
 }
 
 export async function GET(req: NextRequest) {
+  if (!lolosBatas(ipKlien(req))) {
+    return new Response(JSON.stringify({ galat: "terlalu banyak permintaan suara — coba sebentar lagi" }), {
+      status: 429,
+      headers: {
+        "Content-Type": "application/json",
+        "Cache-Control": "no-store",
+        "Retry-After": "60",
+      },
+    });
+  }
   const sp = req.nextUrl.searchParams;
   const versi = sp.get("versi") === "bimk" ? "bimk" : "tb";
   const kitab = (sp.get("kitab") ?? "").toLowerCase();

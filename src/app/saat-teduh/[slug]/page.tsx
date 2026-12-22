@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { formatTanggalID } from "@/lib/dates";
 import type { Metadata } from "next";
-import { createClient } from "@/lib/supabase/server";
+import { anonClient } from "@/lib/supabase/anon";
 import DevotionActions from "@/components/DevotionActions";
 import PanelRefleksi from "@/components/PanelRefleksi";
 import IsiTeduh from "@/components/IsiTeduh";
@@ -25,14 +25,16 @@ function tanggalPanjang(iso: string): string {
 }
 
 
-export const dynamic = "force-dynamic";
+// Halaman edisi TIDAK lagi force-dynamic: bagian pribadi (hati, selesai,
+// refleksi, tombol masuk) dibaca di komponen klien, jadi HTML-nya sama untuk
+// semua pengunjung dan boleh di-cache CDN (header di next.config.ts).
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const supabase = await createClient();
+  const supabase = anonClient();
   const { data } = await supabase
     .from("devotions")
     .select("title, summary, devotion_date, theme")
@@ -67,42 +69,6 @@ export default async function DevotionPage({
   const { d, prev, next, related } = lengkap;
   const audio = await audioUntuk(d.slug);
 
-  // Bagian pribadi (heart/selesai) tetap dibaca langsung dari sesi pengunjung.
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  let hearted = false;
-  let completed = false;
-  let refleksiIsi = "";
-  if (user) {
-    const [fav, prog, refl] = await Promise.all([
-      supabase
-        .from("favorites")
-        .select("devotion_id")
-        .eq("user_id", user.id)
-        .eq("devotion_id", d.id)
-        .maybeSingle(),
-      supabase
-        .from("reading_progress")
-        .select("devotion_id")
-        .eq("user_id", user.id)
-        .eq("devotion_id", d.id)
-        .maybeSingle(),
-      // Refleksi pribadi (patch supabase-patch-refleksi.sql). Kalau tabel
-      // belum ada, kueri gagal diam-diam dan kotak refleksi kosong.
-      supabase
-        .from("refleksi")
-        .select("isi")
-        .eq("user_id", user.id)
-        .eq("devotion_id", d.id)
-        .maybeSingle(),
-    ]);
-    hearted = !!fav.data;
-    completed = !!prog.data;
-    refleksiIsi = (refl.data?.isi as string | undefined) ?? "";
-  }
-
   const menit = (() => {
     const kata = d.body.replace(/<[^>]+>/g, " ").trim().split(/\s+/).filter(Boolean).length;
     return Math.max(2, Math.round(kata / 180));
@@ -115,11 +81,11 @@ export default async function DevotionPage({
     >
       {/* Breadcrumb */}
       <nav className="flex items-center gap-2 text-[13px] text-tinta-3" aria-label="Breadcrumb">
-        <Link href="/" className="inline-flex min-h-11 items-center transition hover:text-ungu">
+        <Link href="/" className="inline-flex min-h-11 min-w-11 items-center justify-center transition hover:text-ungu">
           Beranda
         </Link>
         <span aria-hidden>›</span>
-        <Link href="/arsip" className="inline-flex min-h-11 items-center transition hover:text-ungu">
+        <Link href="/arsip" className="inline-flex min-h-11 min-w-11 items-center justify-center transition hover:text-ungu">
           Arsip
         </Link>
       </nav>
@@ -170,14 +136,8 @@ export default async function DevotionPage({
       </div>
       <p className="a-kolofon">Dept. Pengajaran Abbalove Palem</p>
 
-      {/* Aksi */}
-      <DevotionActions
-        devotionId={d.id}
-        heartsCount={d.hearts_count}
-        initialHearted={hearted}
-        initialCompleted={completed}
-        loggedIn={!!user}
-      />
+      {/* Aksi — status hati/selesai dibaca di browser */}
+      <DevotionActions devotionId={d.id} heartsCount={d.hearts_count} />
 
       {/* Panen refleksi: catatan pribadi + bagikan ke WhatsApp */}
       <PanelRefleksi
@@ -185,8 +145,6 @@ export default async function DevotionPage({
         slug={d.slug}
         judul={d.title}
         tanggal={tanggalPanjang(d.devotion_date)}
-        initialIsi={refleksiIsi}
-        loggedIn={!!user}
       />
 
       {/* Navigasi sebelum/berikutnya */}

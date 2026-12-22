@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import Link from "next/link";
 import { formatTanggalID } from "@/lib/dates";
@@ -8,6 +9,10 @@ import SaklarPbGrup from "@/components/profil/SaklarPbGrup";
 
 
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = {
+  title: "Profil",
+  description: "Perjalanan bacaan Anda di Abbalove Palem — Saat Teduh.",
+};
 
 export default async function ProfilePage() {
   const supabase = await createClient();

@@ -1,4 +1,9 @@
 import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Halaman tidak ditemukan",
+};
 
 // Halaman 404 buatan sendiri — hanya tampil saat alamat tidak ada.
 export default function NotFound() {

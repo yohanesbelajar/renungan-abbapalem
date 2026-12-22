@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import AksiGrup from "@/components/grup/AksiGrup";
@@ -8,6 +9,10 @@ import { susunProgresPb, type ProgresPb } from "@/lib/grup-pb";
 import { hariIniJakarta, keadaanProgram } from "@/lib/bacaan-pb";
 
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = {
+  title: "Grup",
+  description: "Grup saat teduh Abbalove Palem — saling menguatkan dalam bacaan harian.",
+};
 
 export type BarisKomunitas = {
   grup_id: string;

@@ -206,7 +206,7 @@ export default function BacaanPb() {
                 <Link
                   key={`${k.kode}-${p}`}
                   href={tautanPasal(k.kode, p)}
-                  className="underline-offset-2 hover:underline"
+                  className="tautan-sentuh underline-offset-2 hover:underline"
                 >
                   {k.nama} {p}
                 </Link>
@@ -289,23 +289,14 @@ export default function BacaanPb() {
             </div>
 
             <div className="mt-5">
-              {sebelum || !hariIni ? (
-                <>
-                  <button
-                    type="button"
-                    disabled
-                    aria-disabled="true"
-                    className="btn btn-sekunder w-full opacity-60"
-                  >
-                    Saya sudah baca hari ini
-                  </button>
-                  {sebelum && (
-                    <p className="mt-2 text-center text-[13px] text-tinta-3">
-                      Absen aktif mulai 16 Januari 2027.
-                    </p>
-                  )}
-                </>
-              ) : (
+              {sebelum ? (
+                /* Sebelum program: tombol mati dulu terasa "rusak". Keterangan
+                   batas mulai ditampilkan sendiri, tanpa tombol yang tak bisa
+                   diklik. */
+                <p className="rounded-xl border border-garis bg-krem-2 px-4 py-3 text-center text-[13.5px] text-tinta-2">
+                  Absen aktif mulai 16 Januari 2027.
+                </p>
+              ) : !hariIni ? null : (
                 <>
                   <button
                     type="button"
@@ -389,7 +380,13 @@ export default function BacaanPb() {
         </p>
       )}
 
-      {kartu}
+      {/* Wadah kartu selalu ada dengan tinggi minimum setinggi kartu (S3,
+          audit 22 Des 2026): kartu hari ini baru dirender setelah tanggal
+          (WIB) diketahui di browser, dan tanpa ruang cadangan seluruh
+          halaman di bawahnya melompat ±397 px (CLS 0,187). */}
+      <div className="pb-kartu-wadah">
+        {kartu ?? <div aria-hidden className="pb-kartu-mati" />}
+      </div>
 
       {/* Laporan bacaan pribadi (rancangan 8.1): hanya selama program berjalan
           atau setelah selesai; sebelum 16 Januari tidak ditampilkan. Yang belum
@@ -398,7 +395,7 @@ export default function BacaanPb() {
         <p className="mt-6 text-[13.5px] leading-relaxed text-tinta-2">
           <Link
             href="/masuk?next=/bacaan-pb"
-            className="font-semibold text-ungu-2 underline-offset-2 hover:underline"
+            className="tautan-sentuh font-semibold text-ungu-2 underline-offset-2 hover:underline"
           >
             Masuk akun
           </Link>{" "}

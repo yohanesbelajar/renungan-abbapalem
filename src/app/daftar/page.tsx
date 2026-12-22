@@ -170,7 +170,7 @@ export default function RegisterPage() {
       </form>
       <p className="mt-4 text-center text-sm">
         Sudah punya akun?{" "}
-        <Link href="/masuk" className="text-[#9B3F76] hover:underline">
+        <Link href="/masuk" className="inline-flex min-h-11 min-w-11 items-center justify-center text-[#9B3F76] hover:underline">
           Masuk
         </Link>
       </p>

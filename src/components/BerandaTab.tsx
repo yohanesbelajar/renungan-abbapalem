@@ -219,63 +219,69 @@ export default function BerandaTab({
         aria-labelledby="tab-menu"
         hidden={tab !== "menu"}
       >
-        <div className="mx-auto max-w-4xl px-4 pb-16 pt-4 sm:px-8 sm:pb-20 sm:pt-8">
-          <div className="text-center">
-            <h2 className="judul-editorial text-[26px] text-plum sm:text-[32px]">Menu</h2>
+        <div className="menu-halaman mx-auto max-w-4xl px-4 pb-16 pt-4 sm:px-8 sm:pb-20 sm:pt-8">
+          <div className="menu-kepala text-center">
+            {/* h1 (bukan h2): di tab Menu tidak ada h1 lain yang terlihat
+                (audit 22 Des 2026, R1) — kata tetap "Menu". */}
+            <h1 className="judul-editorial text-[26px] text-plum sm:text-[32px] lg:text-[44px]">Menu</h1>
           </div>
 
-          <div className="daftar-menu" data-daftar-menu>
-            {ITEM_MENU.map((m) => (
-              <Link key={m.href} href={m.href} className="baris-menu" data-menu-bulat={m.label}>
-                <span className="ikon-menu">
+          <div className="menu-kisi">
+            <div className="daftar-menu" data-daftar-menu>
+              {ITEM_MENU.map((m) => (
+                <Link key={m.href} href={m.href} className="baris-menu" data-menu-bulat={m.label}>
+                  <span className="ikon-menu">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.9"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      {m.ikon}
+                    </svg>
+                  </span>
+                  <span className="label-menu">{m.label}</span>
                   <svg
+                    className="panah-menu"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="1.9"
+                    strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     aria-hidden="true"
                   >
-                    {m.ikon}
+                    <path d="M9 6l6 6-6 6" />
                   </svg>
-                </span>
-                <span className="label-menu">{m.label}</span>
-                <svg
-                  className="panah-menu"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M9 6l6 6-6 6" />
-                </svg>
-              </Link>
-            ))}
+                </Link>
+              ))}
+            </div>
+
+            <div className="menu-samping">
+              <div className="daftar-menu daftar-menu-saklar">
+                <TombolModeGelap />
+              </div>
+
+              {/* Kartu-pil "Jadikan aplikasi" — hanya tampil bila situs belum
+                  berjalan sebagai aplikasi (komponen memutuskan sendiri). */}
+              <TombolJadikanAplikasi />
+
+              {staf && (
+                <p className="mt-8 text-center lg:mt-5">
+                  <Link
+                    href="/admin"
+                    data-tautan-admin
+                    className="inline-flex min-h-11 items-center rounded-full px-4 text-[13.5px] font-semibold text-ungu-2 transition hover:bg-lavender hover:text-plum"
+                  >
+                    Admin
+                  </Link>
+                </p>
+              )}
+            </div>
           </div>
-
-          <div className="daftar-menu daftar-menu-saklar">
-            <TombolModeGelap />
-          </div>
-
-          {/* Kartu-pil "Jadikan aplikasi" — hanya tampil bila situs belum
-              berjalan sebagai aplikasi (komponen memutuskan sendiri). */}
-          <TombolJadikanAplikasi />
-
-          {staf && (
-            <p className="mt-8 text-center">
-              <Link
-                href="/admin"
-                data-tautan-admin
-                className="inline-flex min-h-11 items-center rounded-full px-4 text-[13.5px] font-semibold text-ungu-2 transition hover:bg-lavender hover:text-plum"
-              >
-                Admin
-              </Link>
-            </p>
-          )}
         </div>
       </div>
     </div>

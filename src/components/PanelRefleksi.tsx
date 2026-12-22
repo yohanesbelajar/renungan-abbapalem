@@ -3,35 +3,68 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { muatSesi } from "@/lib/sesi-klien";
 
 const BATAS = 1000;
 
+// Refleksi pribadi dimuat di browser (sesi + RLS), bukan diteruskan dari
+// server — halaman edisi tetap bisa di-cache CDN.
 export default function PanelRefleksi({
   devotionId,
   slug,
   judul,
   tanggal,
-  initialIsi,
-  loggedIn,
 }: {
   devotionId: string;
   slug: string;
   judul: string;
   tanggal: string;
-  initialIsi: string;
-  loggedIn: boolean;
 }) {
   const router = useRouter();
-  const [isi, setIsi] = useState(initialIsi);
+  const [isi, setIsi] = useState("");
   const [busy, setBusy] = useState(false);
-  const [pesan, setPesan] = useState<string | null>(
-    initialIsi.trim().length > 0 ? "Refleksi tersimpan." : null
-  );
+  const [pesan, setPesan] = useState<string | null>(null);
   const [gagal, setGagal] = useState(false);
   // Saat kolom diklik, kotak tulis melebar hampir menutupi layar (mode menulis).
   // "Selip" (⌄) menutupnya kembali; isi tulisan tetap ada.
   const [melebar, setMelebar] = useState(false);
   const refTulis = useRef<HTMLTextAreaElement | null>(null);
+  const sudahDisunting = useRef(false);
+
+  useEffect(() => {
+    let batal = false;
+    (async () => {
+      let masuk = false;
+      try {
+        masuk = (await muatSesi()).masuk;
+      } catch {
+        masuk = false;
+      }
+      if (batal || !masuk) return;
+      const supabase = createClient();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      if (!user || batal) return;
+      // Refleksi pribadi (patch supabase-patch-refleksi.sql). Kalau tabel
+      // belum ada, kueri gagal diam-diam dan kotak refleksi kosong.
+      const { data } = await supabase
+        .from("refleksi")
+        .select("isi")
+        .eq("user_id", user.id)
+        .eq("devotion_id", devotionId)
+        .maybeSingle();
+      if (batal || sudahDisunting.current) return;
+      const isiTersimpan = (data?.isi as string | undefined) ?? "";
+      if (isiTersimpan) {
+        setIsi(isiTersimpan);
+        setPesan("Refleksi tersimpan.");
+      }
+    })();
+    return () => {
+      batal = true;
+    };
+  }, [devotionId]);
 
   useEffect(() => {
     if (!melebar) return;
@@ -60,7 +93,6 @@ export default function PanelRefleksi({
   }
 
   async function simpan() {
-    if (!loggedIn) return requireLogin();
     if (busy) return;
     const teks = isi.trim();
     if (!teks) {
@@ -162,6 +194,7 @@ export default function PanelRefleksi({
               if (!melebar) setMelebar(true);
             }}
             onChange={(e) => {
+              sudahDisunting.current = true;
               setIsi(e.target.value);
               setPesan(null);
               setGagal(false);

@@ -16,9 +16,11 @@ import {
 const PL = 39; // kitab 1–39 = Perjanjian Lama
 
 function kelasTombol(aktif: boolean) {
-  return aktif
-    ? "rounded-full bg-plum px-4 py-1.5 text-[13px] font-semibold text-white"
-    : "rounded-full border border-garis px-4 py-1.5 text-[13px] font-semibold text-tinta-2";
+  return `inline-flex min-h-11 min-w-11 items-center justify-center ${
+    aktif
+      ? "rounded-full bg-plum px-4 text-[13px] font-semibold text-white"
+      : "rounded-full border border-garis px-4 text-[13px] font-semibold text-tinta-2"
+  }`;
 }
 
 export default function Alkitab() {
@@ -235,7 +237,7 @@ export default function Alkitab() {
                     key={b.kode}
                     type="button"
                     onClick={() => bukaKitab(b.kode)}
-                    className="kartu px-3 py-2.5 text-left text-[14px] font-medium text-tinta hover:border-ungu"
+                    className="kartu inline-flex min-h-11 items-center px-3 py-2.5 text-left text-[14px] font-medium text-tinta hover:border-ungu"
                   >
                     {b.nama}
                   </button>
@@ -256,7 +258,7 @@ export default function Alkitab() {
               setKode("");
               setPasal(0);
             }}
-            className="mb-3 text-[13px] font-semibold text-ungu"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center text-[13px] font-semibold text-ungu"
           >
             ← Semua kitab
           </button>
@@ -266,7 +268,7 @@ export default function Alkitab() {
                 key={i}
                 type="button"
                 onClick={() => bukaPasal(i + 1)}
-                className="kartu py-2.5 text-center text-[14px] font-medium text-tinta hover:border-ungu"
+                className="kartu inline-flex min-h-11 min-w-11 items-center justify-center py-2.5 text-center text-[14px] font-medium text-tinta hover:border-ungu"
               >
                 {i + 1}
               </button>
@@ -285,7 +287,7 @@ export default function Alkitab() {
                 hentikan();
                 setPasal(0);
               }}
-              className="text-[13px] font-semibold text-ungu"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center text-[13px] font-semibold text-ungu"
             >
               ← Pasal lain
             </button>
@@ -294,7 +296,7 @@ export default function Alkitab() {
                 type="button"
                 disabled={pasal <= 1}
                 onClick={() => bukaPasal(pasal - 1)}
-                className="kartu px-3 py-1.5 text-[13px] font-medium text-tinta disabled:opacity-40"
+                className="kartu inline-flex min-h-11 min-w-11 items-center justify-center px-3 py-1.5 text-[13px] font-medium text-tinta disabled:opacity-40"
               >
                 ‹ Sebelumnya
               </button>
@@ -302,7 +304,7 @@ export default function Alkitab() {
                 type="button"
                 disabled={!kitab || pasal >= (kitab?.pasal.length ?? 0)}
                 onClick={() => bukaPasal(pasal + 1)}
-                className="kartu px-3 py-1.5 text-[13px] font-medium text-tinta disabled:opacity-40"
+                className="kartu inline-flex min-h-11 min-w-11 items-center justify-center px-3 py-1.5 text-[13px] font-medium text-tinta disabled:opacity-40"
               >
                 Berikutnya ›
               </button>
@@ -405,7 +407,7 @@ export default function Alkitab() {
                   setLaju(v);
                   if (audioRef.current) audioRef.current.playbackRate = v;
                 }}
-                className="shrink-0 rounded-lg border border-garis bg-kertas px-2 py-1 text-[12px] text-tinta"
+                className="min-h-11 shrink-0 rounded-lg border border-garis bg-kertas px-2 py-1 text-[12px] text-tinta"
                 aria-label="Kecepatan"
               >
                 <option value={0.8}>0,8×</option>

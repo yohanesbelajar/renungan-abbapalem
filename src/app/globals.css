@@ -217,6 +217,28 @@
   background: var(--color-krem-3);
 }
 
+/* Mode TERANG (audit 22 Des 2026, S2): pink/merah terang dari bahan PDF —
+   #ff0066 (3,68:1), #ff0000 (3,81), #ff3399 (3,24), #ff3366 (3,38) di atas
+   krem — gagal AA untuk teks 18 px reguler. Dipetakan ke versi gelapnya di
+   sini; data DB tidak diubah. Aturan gelap di bawah (urutan sesudah) tetap
+   menang saat sistem gelap tanpa pilihan manual. */
+:root:not([data-tema="gelap"]) .isi-teduh [style*="color:#ff0066"],
+:root:not([data-tema="gelap"]) .isi-teduh [style*="color:#FF0066"],
+:root:not([data-tema="gelap"]) .isi-teduh [style*="color: #ff0066"] {
+  color: #c40050 !important;
+}
+:root:not([data-tema="gelap"]) .isi-teduh [style*="color:#ff0000"],
+:root:not([data-tema="gelap"]) .isi-teduh [style*="color:#FF0000"],
+:root:not([data-tema="gelap"]) .isi-teduh [style*="color: #ff0000"] {
+  color: #b80000 !important;
+}
+:root:not([data-tema="gelap"]) .isi-teduh [style*="color:#ff3399"],
+:root:not([data-tema="gelap"]) .isi-teduh [style*="color:#FF3399"],
+:root:not([data-tema="gelap"]) .isi-teduh [style*="color:#ff3366"],
+:root:not([data-tema="gelap"]) .isi-teduh [style*="color:#FF3366"] {
+  color: #b0005a !important;
+}
+
 /* Warna teks inline dari bahan PDF (disimpan editor sebagai style="color:#…").
    Sebagian warnanya gelap total — #000, #0000ff, #950095 — dan hanya terbaca
    di atas kertas terang. Di mode gelap warnanya dipetakan ke versi terang;
@@ -235,7 +257,8 @@
   :root:not([data-tema="terang"]) .isi-teduh [style*="color:#990099"],
   :root:not([data-tema="terang"]) .isi-teduh [style*="color:#cc0099"],
   :root:not([data-tema="terang"]) .isi-teduh [style*="color:#ff0000"],
-  :root:not([data-tema="terang"]) .isi-teduh [style*="color:#ff3399"] {
+  :root:not([data-tema="terang"]) .isi-teduh [style*="color:#ff3399"],
+  :root:not([data-tema="terang"]) .isi-teduh [style*="color:#ff3366"] {
     color: #f5a8d4 !important;
   }
 }
@@ -251,7 +274,8 @@
 :root[data-tema="gelap"] .isi-teduh [style*="color:#990099"],
 :root[data-tema="gelap"] .isi-teduh [style*="color:#cc0099"],
 :root[data-tema="gelap"] .isi-teduh [style*="color:#ff0000"],
-:root[data-tema="gelap"] .isi-teduh [style*="color:#ff3399"] {
+:root[data-tema="gelap"] .isi-teduh [style*="color:#ff3399"],
+:root[data-tema="gelap"] .isi-teduh [style*="color:#ff3366"] {
   color: #f5a8d4 !important;
 }
 
@@ -596,7 +620,7 @@ body {
   align-items: center;
   gap: 0.4rem;
   max-width: 100%;
-  min-height: 40px;
+  min-height: 44px;
   padding: 0.45rem 0.9rem;
   border: 1px solid var(--color-garis);
   border-radius: 999px;
@@ -644,6 +668,9 @@ body {
 }
 .a-tema {
   margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-family: var(--font-newsreader), Georgia, serif;
   font-style: italic;
   font-size: 14px;
@@ -1007,8 +1034,9 @@ body {
 /* Rujukan ayat di dalam isi: tombol yang tampak seperti tautan */
 .tautan-ayat {
   display: inline;
-  margin: 0;
-  padding: 0;
+  /* Batas sasaran sentuh 44 px tanpa mengubah tinggi baris teks (R2). */
+  padding: 0.4rem 0;
+  margin: -0.4rem 0;
   border: 0;
   background: none;
   font: inherit;
@@ -2178,4 +2206,136 @@ html[data-musim="natal"] .tombol-musik-natal {
 .btn-wa:hover {
   background: linear-gradient(168deg, #26ab6d 0%, #1a9163 50%, #15805a 100%);
   transform: translateY(-1px);
+}
+
+/* Tautan teks pendamping: area sentuh 44 px tanpa menambah tinggi baris (R2). */
+.tautan-sentuh {
+  display: inline-block;
+  padding: 0.7rem 0;
+  margin: -0.7rem 0;
+}
+
+/* ========== Bacaan PB 2027: ruang cadangan kartu (S3, audit 22 Des 2026) ==========
+   Kartu "hari ini" baru dirender setelah tanggal WIB diketahui di browser.
+   Tinggi cadangan diambil dari kartu sungguhan (diukur 390×844 dan 1280×900,
+   lihat laporan) supaya bagian di bawahnya tidak melompat saat kartu muncul. */
+.pb-kartu-wadah {
+  min-height: 400px;
+}
+.pb-kartu-mati {
+  min-height: 400px;
+  margin-top: 1.5rem;
+  border-radius: 20px;
+  background: var(--color-kertas);
+  border: 1.5px solid var(--color-garis-tipis);
+  box-shadow: var(--shadow-kartu);
+}
+@media (min-width: 640px) {
+  .pb-kartu-wadah,
+  .pb-kartu-mati {
+    min-height: 340px;
+  }
+}
+
+/* ========== Menu PC (desktop) — bukan tampilan HP yang dilebarkan ==========
+   22 Des 2026 (Jo: "tampilan web versi pc tidak menarik, terutama halaman
+   menu, mirip tampilan hp di layar besar"). Hanya ≥1024 px; tampilan HP
+   (<1024 px) tidak disentuh. Kata-kata tetap persis sama — yang berubah hanya
+   susunan: judul rata kiri, kisi 2 kolom kartu-baris di kiri, kolom kanan
+   untuk saklar Mode gelap + pil "Jadikan aplikasi" (+ Admin bagi staf). */
+@media (min-width: 1024px) {
+  /* Tab bar tidak lagi melebar penuh menjadi 2 tombol raksasa: dibatasi
+     selebar tab wajar, tetap di tengah. */
+  .tab-dalam {
+    max-width: 620px;
+  }
+  .tab-sate {
+    min-height: 46px;
+    font-size: 15.5px;
+  }
+  .tab-sate svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .menu-halaman {
+    max-width: 1080px;
+  }
+  .menu-kepala {
+    text-align: left;
+  }
+  .menu-kisi {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+    margin-top: 22px;
+  }
+  .daftar-menu[data-daftar-menu] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    max-width: none;
+    margin: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    border-radius: 0;
+    overflow: visible;
+  }
+  .daftar-menu[data-daftar-menu] .baris-menu {
+    min-height: 92px;
+    padding: 14px 18px;
+    gap: 16px;
+    background: var(--color-kertas);
+    border: 1.5px solid var(--color-garis);
+    border-radius: 18px;
+    box-shadow: var(--shadow-kartu);
+    transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease,
+      border-color 0.15s ease;
+  }
+  .daftar-menu[data-daftar-menu] .baris-menu + .baris-menu {
+    border-top: 1.5px solid var(--color-garis);
+  }
+  .daftar-menu[data-daftar-menu] .baris-menu:hover {
+    background: var(--color-kertas);
+    border-color: rgba(150, 50, 150, 0.4);
+    box-shadow: var(--shadow-naik);
+    transform: translateY(-2px);
+  }
+  .daftar-menu[data-daftar-menu] .ikon-menu {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+  }
+  .daftar-menu[data-daftar-menu] .ikon-menu svg {
+    width: 24px;
+    height: 24px;
+  }
+  .daftar-menu[data-daftar-menu] .label-menu {
+    font-size: 17.5px;
+  }
+  .menu-samping .daftar-menu {
+    max-width: none;
+    margin: 0;
+  }
+  .menu-samping .daftar-menu-saklar {
+    margin-top: 0;
+  }
+  .menu-samping .baris-menu {
+    min-height: 72px;
+  }
+  .menu-samping .menu-pil {
+    max-width: none;
+    margin: 14px auto 0;
+  }
+  .menu-samping > p {
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .daftar-menu[data-daftar-menu] .baris-menu:hover {
+    transform: none;
+  }
 }

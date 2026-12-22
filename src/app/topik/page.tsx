@@ -34,7 +34,7 @@ export default async function DaftarTopikPage() {
               className="group flex items-center justify-between gap-4 py-3.5 transition"
             >
               <span className="min-w-0">
-                <span className="block truncate text-[17px] font-semibold text-plum transition group-hover:text-ungu">
+                <span className="block truncate text-[17px] font-semibold text-plum transition group-hover:text-ungu" title={t.tema}>
                   {t.tema}
                 </span>
                 <span className="mt-0.5 block text-[12.5px] text-tinta-3">

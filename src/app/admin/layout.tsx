@@ -1,9 +1,14 @@
 import { redirect } from "next/navigation";
+import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import KeluarAdmin from "@/components/admin/KeluarAdmin";
 import NavigasiAdmin, { TautanLuar } from "@/components/admin/NavigasiAdmin";
 
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = {
+  title: "Admin",
+  description: "Panel admin Abbalove Palem — Saat Teduh.",
+};
 
 const LABEL_PERAN: Record<string, string> = {
   superadmin: "Super admin",

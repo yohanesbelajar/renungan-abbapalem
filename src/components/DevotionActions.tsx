@@ -1,34 +1,69 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { muatSesi } from "@/lib/sesi-klien";
 
+// Status pribadi (hati & selesai dibaca) dibaca di browser, bukan di server —
+// supaya halaman edisi /saat-teduh/<slug> tidak lagi memanggil auth.getUser()
+// di server dan bisa di-cache CDN seperti halaman publik lain.
 export default function DevotionActions({
   devotionId,
   heartsCount: initialCount,
-  initialHearted,
-  initialCompleted,
-  loggedIn,
 }: {
   devotionId: string;
   heartsCount: number;
-  initialHearted: boolean;
-  initialCompleted: boolean;
-  loggedIn: boolean;
 }) {
   const router = useRouter();
   const [count, setCount] = useState(initialCount);
-  const [hearted, setHearted] = useState(initialHearted);
-  const [completed, setCompleted] = useState(initialCompleted);
+  const [hearted, setHearted] = useState(false);
+  const [completed, setCompleted] = useState(false);
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    let batal = false;
+    (async () => {
+      let masuk = false;
+      try {
+        masuk = (await muatSesi()).masuk;
+      } catch {
+        masuk = false;
+      }
+      if (batal || !masuk) return;
+      const supabase = createClient();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      if (!user || batal) return;
+      const [fav, prog] = await Promise.all([
+        supabase
+          .from("favorites")
+          .select("devotion_id")
+          .eq("user_id", user.id)
+          .eq("devotion_id", devotionId)
+          .maybeSingle(),
+        supabase
+          .from("reading_progress")
+          .select("devotion_id")
+          .eq("user_id", user.id)
+          .eq("devotion_id", devotionId)
+          .maybeSingle(),
+      ]);
+      if (batal) return;
+      setHearted(!!fav.data);
+      setCompleted(!!prog.data);
+    })();
+    return () => {
+      batal = true;
+    };
+  }, [devotionId]);
 
   function requireLogin() {
     router.push(`/masuk?next=${encodeURIComponent(window.location.pathname)}`);
   }
 
   async function toggleHeart() {
-    if (!loggedIn) return requireLogin();
     if (busy) return;
     setBusy(true);
     const supabase = createClient();
@@ -51,7 +86,6 @@ export default function DevotionActions({
   }
 
   async function toggleCompleted() {
-    if (!loggedIn) return requireLogin();
     if (busy) return;
     setBusy(true);
     const supabase = createClient();

@@ -15,8 +15,11 @@ identitas tanpa persetujuan Jo.
 - Tailwind CSS v4, komponen sendiri
 - Supabase (PostgreSQL + Auth) — skema: `../Tahap 1 Perencanaan/schema.sql`
   lalu patch `supabase-patch-set-role.sql`
-- Vercel (hosting) + Vercel Cron sekali sehari pukul 00.05 UTC (07.05 WIB)
-  untuk penerbitan terjadwal (`vercel.json`)
+- Vercel (hosting) + Vercel Cron sekali sehari untuk penerbitan terjadwal
+  (`vercel.json`, jadwal `5 0 * * *`). Menurut data `published_at` 30 edisi
+  terakhir, edisi tayang pukul **00:05 WIB (17:05 UTC)** — catatan lama yang
+  menyebut 07:05 WIB keliru (audit 22 Des 2026, R6); selisih jam terhadap
+  dokumentasi Vercel tidak bisa diverifikasi dari kode.
 
 ## Pemasangan (urut)
 
@@ -40,22 +43,31 @@ identitas tanpa persetujuan Jo.
    ```
 5. **Vercel** — hubungkan repo GitHub (akun Jo), set env yang sama.
    Cron sudah dikonfigurasi di `vercel.json` (jadwal `5 0 * * *` — sekali
-   sehari pukul 00.05 UTC / 07.05 WIB).
+   sehari; edisi tayang pukul 00:05 WIB / 17:05 UTC menurut data).
 6. **Uji** — pastikan kriteria di `../Tahap 1 Perencanaan/laporan-tahap1.md` §7 lulus.
 
 ## Struktur
 
 ```
 src/app/            halaman (App Router)
-  page.tsx          beranda
-  saat teduh/[slug]/  halaman baca
+  page.tsx          beranda (tab Renungan | Menu lewat ?tab=menu)
+  saat-teduh/[slug]/  halaman baca edisi
   arsip/ tentang/ masuk/ daftar/ profil/
+  bacaan-pb/        jadwal Bacaan PB 2027 + absen harian (123 hari)
+  alkitab/          pembaca Alkitab TB & BIMK + suara
+  topik/            daftar tema + /topik/[slug]
+  grup/             grup saat teduh (butuh login)
+  offline/          halaman mode luring
   admin/            dashboard, saat teduh, statistik, pengguna
   auth/callback/    callback verifikasi/reset Supabase
   api/publish-scheduled/  cron penerbitan terjadwal
+  api/alkitab/suara/  TTS Alkitab (msedge-tts, dibatasi per IP)
+  sitemap.xml, robots.txt
 src/components/     Header, Footer, kartu saat teduh, aksi heart/selesai, form admin
 src/lib/            klien Supabase (client/server/service), konstanta, tanggal
-middleware.ts       refresh sesi Supabase
+src/middleware.ts   refresh sesi Supabase
+public/sw.js        service worker (PWA, versi cache di VERSI)
+public/manifest.webmanifest  manifest PWA
 ```
 
 ## Aturan penting
@@ -65,4 +77,6 @@ middleware.ts       refresh sesi Supabase
 - RLS aktif di semua tabel (lihat schema.sql) — jangan dilonggarkan.
 - Role admin/editor hanya lewat dashboard admin (RPC `set_user_role`),
   tidak ada lewat pendaftaran.
-- "Lanjutkan dengan Google" ditunda sampai domain terpasang (izin Jo).
+- Tombol "Lanjutkan dengan Google" aktif di `/masuk` dan `/daftar`
+  (`src/components/GoogleButton.tsx`) — catatan lama "ditunda" sudah tidak
+  berlaku (audit 22 Des 2026, R6).

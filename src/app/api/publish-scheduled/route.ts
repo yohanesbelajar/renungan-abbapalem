@@ -1,5 +1,6 @@
 // Penerbitan terjadwal: ubah status 'scheduled' menjadi 'published'
-// saat waktunya tiba. Dipasang di Vercel Cron (berjalan tiap menit).
+// saat waktunya tiba. Dipasang di Vercel Cron sekali sehari (jadwal
+// harian di vercel.json — bukan tiap menit).
 import { NextResponse } from "next/server";
 import { revalidateTag } from "next/cache";
 import { createClient } from "@/lib/supabase/server";

@@ -65,7 +65,7 @@ export default async function TahunPage({
     <div className="mx-auto max-w-3xl px-4 py-10 sm:py-14">
       <Link
         href="/arsip"
-        className="inline-flex min-h-9 items-center text-[14px] font-medium text-tinta-2 transition hover:text-ungu"
+        className="inline-flex min-h-11 min-w-11 items-center text-[14px] font-medium text-tinta-2 transition hover:text-ungu"
       >
         ← Semua tahun
       </Link>
@@ -85,7 +85,7 @@ export default async function TahunPage({
               <span className="mt-0.5 block text-[13px] text-tinta-3">{o.n} saat teduh</span>
             </span>
             {o.tema && (
-              <span className="inline-flex max-w-[55%] items-center gap-1.5 rounded-full bg-lavender px-2.5 py-1 text-[11.5px] font-semibold tracking-[0.02em] text-ungu-2">
+              <span className="inline-flex max-w-[55%] items-center gap-1.5 rounded-full bg-lavender px-2.5 py-1 text-[11.5px] font-semibold tracking-[0.02em] text-ungu-2" title={o.tema}>
                 <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-current opacity-70" />
                 <span className="truncate">{o.tema}</span>
               </span>
