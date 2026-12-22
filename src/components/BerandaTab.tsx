@@ -14,11 +14,12 @@ import { EV_TAB_BERANDA, bacaTabDariLokasi, type TabBeranda } from "@/lib/tab-be
 
 type Tab = TabBeranda;
 
-const ITEM_MENU: { href: string; label: string; ket: string; ikon: ReactNode }[] = [
+// Keterangan kecil di bawah tiap tombol dihapus 22 Des 2026 (perintah Jo):
+// tombol = ikon + nama saja, tidak ada teks penjelasan.
+const ITEM_MENU: { href: string; label: string; ikon: ReactNode }[] = [
   {
     href: "/arsip",
     label: "Arsip",
-    ket: "Renungan edisi-edisi lama",
     ikon: (
       <>
         <rect x="3" y="4" width="18" height="4.4" rx="1.2" />
@@ -30,7 +31,6 @@ const ITEM_MENU: { href: string; label: string; ket: string; ikon: ReactNode }[]
   {
     href: "/topik",
     label: "Topik",
-    ket: "Tema-tema bulanan",
     ikon: (
       <>
         <path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3.4 13.4V3.4h10l7.2 7.2a2 2 0 0 1 0 2.8Z" />
@@ -41,7 +41,6 @@ const ITEM_MENU: { href: string; label: string; ket: string; ikon: ReactNode }[]
   {
     href: "/alkitab",
     label: "Alkitab",
-    ket: "Baca Alkitab & dengarkan",
     ikon: (
       <>
         <path d="M12 6.5C10.5 5.4 8.6 5 6 5H3v13h3c2.6 0 4.5.4 6 1.5 1.5-1.1 3.4-1.5 6-1.5h3V5h-3c-2.6 0-4.5.4-6 1.5Z" />
@@ -52,7 +51,6 @@ const ITEM_MENU: { href: string; label: string; ket: string; ikon: ReactNode }[]
   {
     href: "/grup",
     label: "Grup",
-    ket: "Papan baca bersama",
     ikon: (
       <>
         <circle cx="9" cy="8.4" r="3.1" />
@@ -65,7 +63,6 @@ const ITEM_MENU: { href: string; label: string; ket: string; ikon: ReactNode }[]
   {
     href: "/tentang",
     label: "Tentang",
-    ket: "Tentang Saat Teduh Palem",
     ikon: (
       <>
         <circle cx="12" cy="12" r="9" />
@@ -77,7 +74,6 @@ const ITEM_MENU: { href: string; label: string; ket: string; ikon: ReactNode }[]
   {
     href: "/profil",
     label: "Profil",
-    ket: "Akun & pengaturan pribadi",
     ikon: (
       <>
         <circle cx="12" cy="8.2" r="3.6" />
@@ -147,7 +143,6 @@ function TombolModeGelap() {
         </svg>
       </span>
       <span className="t">{label}</span>
-      <span className="d">{gelap ? "Kembali ke tampilan terang" : "Gelapkan tampilan"}</span>
     </button>
   );
 }
@@ -210,7 +205,6 @@ export default function BerandaTab({
         <div className="mx-auto max-w-4xl px-4 pb-16 pt-4 sm:px-8 sm:pb-20 sm:pt-8">
           <div className="text-center">
             <h2 className="judul-editorial text-[26px] text-plum sm:text-[32px]">Menu</h2>
-            <p className="mt-1 text-[13px] text-tinta-3 sm:text-[14.5px]">Pilih salah satu</p>
           </div>
 
           <div className="kisi-menu">
@@ -230,7 +224,6 @@ export default function BerandaTab({
                   </svg>
                 </span>
                 <span className="t">{m.label}</span>
-                <span className="d">{m.ket}</span>
               </Link>
             ))}
             <TombolModeGelap />
@@ -247,10 +240,6 @@ export default function BerandaTab({
               </Link>
             </p>
           )}
-
-          <p className="petunjuk-menu">
-            Kembali ke renungan: tekan tab <b>Renungan</b> di atas.
-          </p>
         </div>
       </div>
     </div>

@@ -1771,11 +1771,10 @@ html[data-musim="natal"] .tombol-musik-natal {
   justify-self: stretch;
   width: 100%;
   min-height: 88px;
-  display: grid;
-  grid-template-columns: 60px 1fr;
-  grid-template-rows: auto auto;
+  display: flex;
   align-items: center;
-  column-gap: 16px;
+  justify-content: center;
+  gap: 16px;
   padding: 10px 18px;
   border-radius: 999px;
   background: var(--color-kertas);
@@ -1783,22 +1782,15 @@ html[data-musim="natal"] .tombol-musik-natal {
   box-shadow: var(--shadow-kartu);
 }
 .kisi-menu > :nth-child(7) .c {
-  grid-row: 1 / span 2;
   width: 60px;
   height: 60px;
+  flex: 0 0 auto;
 }
 .kisi-menu > :nth-child(7) .c svg {
   width: 28px;
   height: 28px;
 }
 .kisi-menu > :nth-child(7) .t {
-  grid-column: 2;
-  align-self: end;
-  text-align: left;
-}
-.kisi-menu > :nth-child(7) .d {
-  grid-column: 2;
-  align-self: start;
   text-align: left;
 }
 .menu-bulat {
@@ -1841,13 +1833,6 @@ button.menu-bulat {
   line-height: 1.15;
   text-align: center;
 }
-.menu-bulat .d {
-  display: block;
-  font-size: 12.5px;
-  color: var(--color-tinta-3);
-  text-align: center;
-  line-height: 1.4;
-}
 .menu-bulat:hover .c {
   border-color: rgba(150, 50, 150, 0.4);
   box-shadow: var(--shadow-naik);
@@ -1857,21 +1842,6 @@ button.menu-bulat {
   outline: 3px solid var(--color-senja-muda);
   outline-offset: 4px;
   border-radius: 18px;
-}
-.petunjuk-menu {
-  margin: 20px auto 0;
-  max-width: 420px;
-  padding: 11px 14px;
-  border-radius: 14px;
-  background: var(--color-lavender);
-  color: var(--color-tinta-2);
-  font-size: 12.5px;
-  text-align: center;
-  line-height: 1.5;
-}
-.petunjuk-menu b {
-  color: var(--color-plum);
-  font-weight: 650;
 }
 
 @media (min-width: 640px) {
@@ -1927,8 +1897,7 @@ button.menu-bulat {
     width: 46px;
     height: 46px;
   }
-  .kisi-menu > :nth-child(7) .t,
-  .kisi-menu > :nth-child(7) .d {
+  .kisi-menu > :nth-child(7) .t {
     text-align: center;
   }
   .menu-bulat .c {
@@ -1938,12 +1907,6 @@ button.menu-bulat {
   .menu-bulat .c svg {
     width: 46px;
     height: 46px;
-  }
-  .menu-bulat .d {
-    display: block;
-  }
-  .petunjuk-menu {
-    display: none;
   }
 }
 
