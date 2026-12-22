@@ -8,6 +8,7 @@ import { muatSesi } from "@/lib/sesi-klien";
 import LaporanBacaan from "./LaporanBacaan";
 import {
   JADWAL_PB,
+  TANGGAL_ABSEN_BUKA,
   TOTAL_HARI,
   cariHari,
   hariIniJakarta,
@@ -166,6 +167,10 @@ export default function BacaanPb() {
 
   const hariIni = tanggal ? cariHari(tanggal) : null;
   const status = tanggal ? keadaanProgram(tanggal) : null;
+  // Absen dibuka 1 Jan 2027: pada 1–15 Jan belum ada hari jadwal, jadi yang
+  // ditampilkan tetap bacaan hari pertama (16 Jan) dan tombolnya mencentang
+  // tanggal itu. Sebelum 1 Jan keterangan batas mulai tetap tampil.
+  const absenTerbuka = tanggal !== null && tanggal >= TANGGAL_ABSEN_BUKA;
   const sekitar = status === "jalan" && hariIni ? hariSekitar(hariIni) : null;
   const jumlahSelesai = selesai.size;
   const persen = persenSelesai(jumlahSelesai);
@@ -289,22 +294,22 @@ export default function BacaanPb() {
             </div>
 
             <div className="mt-5">
-              {sebelum ? (
-                /* Sebelum program: tombol mati dulu terasa "rusak". Keterangan
+              {sebelum && !absenTerbuka ? (
+                /* Sebelum 1 Jan 2027: tombol mati dulu terasa "rusak". Keterangan
                    batas mulai ditampilkan sendiri, tanpa tombol yang tak bisa
                    diklik. */
                 <p className="rounded-xl border border-garis bg-krem-2 px-4 py-3 text-center text-[13.5px] text-tinta-2">
                   Absen aktif mulai 16 Januari 2027.
                 </p>
-              ) : !hariIni ? null : (
+              ) : !hariTampil ? null : (
                 <>
                   <button
                     type="button"
-                    onClick={() => alih(hariIni.tanggal)}
-                    disabled={busy === hariIni.tanggal || keadaan === "memuat"}
+                    onClick={() => alih(hariTampil.tanggal)}
+                    disabled={busy === hariTampil.tanggal || keadaan === "memuat"}
                     aria-pressed={sudah}
                     className={`btn w-full ${sudah ? "btn-utama" : "btn-sekunder"} ${
-                      busy === hariIni.tanggal ? "opacity-70" : ""
+                      busy === hariTampil.tanggal ? "opacity-70" : ""
                     }`}
                   >
                     {sudah && (

@@ -28,6 +28,10 @@ export const JADWAL_PB: HariBacaan[] = data as HariBacaan[];
 export const TOTAL_HARI = 123;
 export const TANGGAL_MULAI = "2027-01-16";
 export const TANGGAL_SELESAI = "2027-05-18";
+/** Mulai tanggal ini tombol absen sudah bisa dipakai (perintah Jo, 22 Des 2026),
+ *  walaupun bacaan hari pertama baru jatuh pada TANGGAL_MULAI. Jadwal 123 hari
+ *  tidak berubah — hanya pembukaan absennya yang maju. */
+export const TANGGAL_ABSEN_BUKA = "2027-01-01";
 
 /** Keadaan program untuk sebuah tanggal (YYYY-MM-DD, WIB). */
 export type KeadaanProgram = "sebelum" | "jalan" | "selesai";
