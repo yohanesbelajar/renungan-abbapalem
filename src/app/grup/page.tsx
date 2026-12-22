@@ -2,7 +2,10 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import AksiGrup from "@/components/grup/AksiGrup";
+import KartuPbBersama from "@/components/grup/KartuPbBersama";
 import { inisial } from "@/lib/grup-tampilan";
+import { susunProgresPb, type ProgresPb } from "@/lib/grup-pb";
+import { hariIniJakarta, keadaanProgram } from "@/lib/bacaan-pb";
 
 export const dynamic = "force-dynamic";
 
@@ -45,6 +48,20 @@ export default async function HalamanKomunitas() {
     grup.set(b.grup_id, g);
   }
 
+  // Progres Bacaan PB per grup (supabase-patch-pb-grup.sql). Kalau patch belum
+  // dijalankan RPC menjawab galat — bagian PB disembunyikan, halaman tetap jalan.
+  const statusPb = keadaanProgram(hariIniJakarta());
+  const { data: pbData, error: pbError } = await supabase.rpc("komunitas_progres_pb");
+  const pbBaris = pbError
+    ? []
+    : ((pbData ?? []) as ProgresPb[]).filter((b) => b.grup_id);
+  const pbPerGrup = new Map<string, ProgresPb[]>();
+  for (const b of pbBaris) {
+    const isi = pbPerGrup.get(b.grup_id) ?? [];
+    isi.push(b);
+    pbPerGrup.set(b.grup_id, isi);
+  }
+
   return (
     <div className="mx-auto max-w-2xl px-4 pb-16 pt-8">
       <p className="label-kecil text-ungu">Bersama-sama</p>
@@ -68,10 +85,15 @@ export default async function HalamanKomunitas() {
           const persen = jumlah > 0 ? Math.round((sudah / jumlah) * 100) : 0;
           const lengkap = jumlah > 0 && sudah === jumlah;
           const teratas = [...g.anggota].sort((a, b) => b.streak - a.streak)[0];
+          const pb = susunProgresPb(
+            pbPerGrup.get(id) ?? [],
+            g.anggota.map((a) => ({ user_id: a.user_id, nama: a.nama }))
+          );
+          const tampilPb = statusPb !== "sebelum" && pb.tampil.length > 0;
 
           return (
+            <div key={id}>
             <Link
-              key={id}
               href={`/grup/${id}`}
               data-kartu-grup={id}
               className="kartu-naik block overflow-hidden rounded-2xl border border-garis-tipis bg-kertas"
@@ -139,6 +161,20 @@ export default async function HalamanKomunitas() {
                 </div>
               </div>
             </Link>
+
+            {tampilPb && (
+              <KartuPbBersama
+                ringkas
+                anggota={pb.tampil}
+                bersama={pb.bersama}
+                totalAnggota={jumlah}
+                hariIni={pb.hariIni}
+                palingJauh={pb.palingJauh}
+                rekap={statusPb === "selesai"}
+                className="mt-2"
+              />
+            )}
+            </div>
           );
         })}
 

@@ -6,7 +6,10 @@ import UbahPeran from "@/components/grup/UbahPeran";
 import KeluarkanAnggota from "@/components/grup/KeluarkanAnggota";
 import TinggalkanGrup from "@/components/grup/TinggalkanGrup";
 import BagikanGrup from "@/components/grup/BagikanGrup";
+import KartuPbBersama from "@/components/grup/KartuPbBersama";
 import { HARI_SINGKAT, inisial } from "@/lib/grup-tampilan";
+import { susunProgresPb, type ProgresPb } from "@/lib/grup-pb";
+import { hariIniJakarta, keadaanProgram } from "@/lib/bacaan-pb";
 import type { BarisKomunitas } from "../page";
 
 export const dynamic = "force-dynamic";
@@ -52,6 +55,20 @@ export default async function HalamanGrup({
   const persen = jumlah > 0 ? Math.round((sudah / jumlah) * 100) : 0;
   const lengkap = sudah === jumlah && jumlah > 0;
   const streakTerbaik = Math.max(...anggota.map((a) => a.streak ?? 0));
+
+  // Progres Bacaan PB grup ini (supabase-patch-pb-grup.sql). Galat = patch belum
+  // dijalankan → bagian PB disembunyikan, halaman tetap jalan.
+  const statusPb = keadaanProgram(hariIniJakarta());
+  const { data: pbData, error: pbError } = await supabase.rpc("komunitas_progres_pb");
+  const pbGrup = pbError
+    ? []
+    : ((pbData ?? []) as ProgresPb[]).filter((b) => b.grup_id === id);
+  const pb = susunProgresPb(
+    pbGrup,
+    anggota.map((a) => ({ user_id: a.user_id, nama: a.nama }))
+  );
+  const pbPeta = new Map(pb.daftar.map((a) => [a.user_id, a]));
+  const pakaiPb = !pbError && statusPb !== "sebelum" && pb.tampil.length > 0;
 
   const peranSaya =
     anggota.find((a) => a.user_id === user.id)?.peran ?? "member";
@@ -157,6 +174,18 @@ export default async function HalamanGrup({
         </div>
       </section>
 
+      {/* ===== Bacaan PB 2027 · bersama (rancangan 8.2) ===== */}
+      {pakaiPb && (
+        <KartuPbBersama
+          anggota={pb.tampil}
+          bersama={pb.bersama}
+          totalAnggota={jumlah}
+          hariIni={pb.hariIni}
+          palingJauh={pb.palingJauh}
+          rekap={statusPb === "selesai"}
+        />
+      )}
+
       {/* Bagikan laporan ke WhatsApp (teks + kartu gambar) */}
       <BagikanGrup
         grupId={id}
@@ -190,6 +219,7 @@ export default async function HalamanGrup({
         <ul className="divide-y divide-garis-tipis">
           {urut.map((a) => {
             const bintang = a.minggu ?? Array<boolean>(7).fill(false);
+            const pbA = pbPeta.get(a.user_id);
             const tebal =
               a.peran === "owner"
                 ? "font-bold"
@@ -278,6 +308,15 @@ export default async function HalamanGrup({
                       </span>
                     ))}
                   </span>
+                  {pakaiPb && pbA && pbA.tampil && pbA.selesai !== null && (
+                    <span
+                      data-pb-chip
+                      title={`Bacaan PB ${pbA.selesai} dari 123 hari`}
+                      className="inline-flex items-center rounded-full bg-lavender px-2 py-1 text-[11.5px] font-bold text-ungu-2"
+                    >
+                      PB {pbA.selesai}/123
+                    </span>
+                  )}
                   <span
                     data-streak-angka
                     title="Baca beruntun — dihitung dari bacaan tepat waktu, mulai 0 tiap 1 Januari"

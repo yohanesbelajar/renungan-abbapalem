@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { muatSesi } from "@/lib/sesi-klien";
+import LaporanBacaan from "./LaporanBacaan";
 import {
   JADWAL_PB,
   TOTAL_HARI,
@@ -352,7 +353,10 @@ export default function BacaanPb() {
   })();
 
   return (
-    <div className="mx-auto max-w-3xl px-4 pb-16 pt-6 sm:px-8 sm:pt-10">
+    <div
+      data-halaman="bacaan-pb"
+      className="mx-auto max-w-3xl px-4 pb-16 pt-6 sm:px-8 sm:pt-10"
+    >
       <h1 className="judul-editorial text-[32px] text-plum sm:text-[42px]">Bacaan PB 2027</h1>
       <p className="mt-2 text-[15px] leading-relaxed text-tinta-2">
         Membaca seluruh Perjanjian Baru dalam 123 hari, 16 Januari – 18 Mei 2027.
@@ -386,6 +390,24 @@ export default function BacaanPb() {
       )}
 
       {kartu}
+
+      {/* Laporan bacaan pribadi (rancangan 8.1): hanya selama program berjalan
+          atau setelah selesai; sebelum 16 Januari tidak ditampilkan. Yang belum
+          masuk melihat ajakan masuk yang sederhana. */}
+      {tanggal && status === "jalan" && keadaan === "belum-masuk" && (
+        <p className="mt-6 text-[13.5px] leading-relaxed text-tinta-2">
+          <Link
+            href="/masuk?next=/bacaan-pb"
+            className="font-semibold text-ungu-2 underline-offset-2 hover:underline"
+          >
+            Masuk akun
+          </Link>{" "}
+          untuk melihat laporan bacaan Anda.
+        </p>
+      )}
+      {tanggal &&
+        (status === "jalan" || status === "selesai") &&
+        keadaan === "siap" && <LaporanBacaan tanggal={tanggal} selesai={selesai} />}
 
       {/* Tiga hari sebelum & sesudah */}
       {sekitar && hariIni && (

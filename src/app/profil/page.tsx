@@ -4,6 +4,7 @@ import Link from "next/link";
 import { formatTanggalID } from "@/lib/dates";
 import LogoutButton from "@/components/LogoutButton";
 import AturUsername from "@/components/AturUsername";
+import SaklarPbGrup from "@/components/profil/SaklarPbGrup";
 
 
 export const dynamic = "force-dynamic";
@@ -49,6 +50,14 @@ export default async function ProfilePage() {
     .order("dibuat", { ascending: false })
     .limit(50);
 
+  // Saklar Bacaan PB di grup (patch supabase-patch-pb-grup.sql). Kalau tabel
+  // belum ada, bagian ini tidak ditampilkan sama sekali.
+  const { data: visibilitas, error: galatVisibilitas } = await supabase
+    .from("pb_visibilitas")
+    .select("tampil")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
   return (
     <div className="mx-auto max-w-2xl px-4 py-10">
       <div className="flex items-start justify-between">
@@ -82,6 +91,13 @@ export default async function ProfilePage() {
       </div>
 
       <AturUsername awal={profile?.username ?? ""} />
+
+      {!galatVisibilitas && (
+        <>
+          <h2 className="mt-10 text-lg font-semibold text-slate-700">Bacaan PB 2027</h2>
+          <SaklarPbGrup awal={visibilitas?.tampil ?? true} />
+        </>
+      )}
 
       <h2 className="mt-10 text-lg font-semibold text-slate-700">
         Riwayat bacaan selesai

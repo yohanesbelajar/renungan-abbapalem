@@ -6,10 +6,12 @@ import { muatSesi } from "@/lib/sesi-klien";
 import TombolJadikanAplikasi from "./TombolJadikanAplikasi";
 import { EV_TAB_BERANDA, bacaTabDariLokasi, type TabBeranda } from "@/lib/tab-beranda";
 
-// Panel beranda (mockup2, disetujui Jo 21 Des 2026; tab pindah ke kepala 21 Des 2026):
+// Panel beranda (mockup2, disetujui Jo 21 Des 2026; tab pindah ke kepala 21 Des 2026;
+// bentuk Menu = usul 1, 22 Des 2026):
 //   Renungan = isi beranda (edisi hari ini, edisi sebelumnya, topik)
-//   Menu     = 7 tombol bulat (Arsip, Topik, Alkitab, Bacaan PB, Grup, Tentang,
-//              Profil) + Mode gelap + pil "Jadikan aplikasi" + Admin khusus staf
+//   Menu     = daftar baris berikon (Arsip, Topik, Alkitab, Bacaan PB, Grup,
+//              Tentang, Profil) + baris saklar Mode gelap + pil "Jadikan
+//              aplikasi" + Admin khusus staf
 // Tab yang terbuka dibaca dari URL `?tab=menu` (default "renungan"). Tabbar-nya
 // ada di Header (TabKepala) — jangan menaruh tab kedua di sini.
 
@@ -94,9 +96,10 @@ const ITEM_MENU: { href: string; label: string; ikon: ReactNode }[] = [
   },
 ];
 
-// Tombol bulat Mode gelap/terang di tab Menu. Menulis localStorage "sate-tema"
-// dan atribut data-tema di <html> — sama dengan TombolTema dan SKRIP_TEMA di
-// layout, jadi pilihan tetap terbawa saat halaman dimuat ulang.
+// Baris saklar Mode gelap/terang di tab Menu (usul 1, 22 Des 2026). Menulis
+// localStorage "sate-tema" dan atribut data-tema di <html> — sama dengan
+// TombolTema dan SKRIP_TEMA di layout, jadi pilihan tetap terbawa saat halaman
+// dimuat ulang.
 function TombolModeGelap() {
   const [gelap, setGelap] = useState(false);
 
@@ -128,12 +131,12 @@ function TombolModeGelap() {
     <button
       type="button"
       onClick={alih}
-      className="menu-bulat"
+      className="baris-menu baris-saklar"
       data-menu-bulat={label}
       aria-pressed={gelap}
       title={gelap ? "Kembali ke tampilan terang" : "Gelapkan tampilan"}
     >
-      <span className="c">
+      <span className="ikon-menu">
         <svg
           viewBox="0 0 24 24"
           fill="none"
@@ -153,7 +156,10 @@ function TombolModeGelap() {
           )}
         </svg>
       </span>
-      <span className="t">{label}</span>
+      <span className="label-menu">{label}</span>
+      <span aria-hidden className="saklar">
+        <span className="saklar-tombol" />
+      </span>
     </button>
   );
 }
@@ -218,10 +224,10 @@ export default function BerandaTab({
             <h2 className="judul-editorial text-[26px] text-plum sm:text-[32px]">Menu</h2>
           </div>
 
-          <div className="kisi-menu">
+          <div className="daftar-menu" data-daftar-menu>
             {ITEM_MENU.map((m) => (
-              <Link key={m.href} href={m.href} className="menu-bulat" data-menu-bulat={m.label}>
-                <span className="c">
+              <Link key={m.href} href={m.href} className="baris-menu" data-menu-bulat={m.label}>
+                <span className="ikon-menu">
                   <svg
                     viewBox="0 0 24 24"
                     fill="none"
@@ -234,9 +240,24 @@ export default function BerandaTab({
                     {m.ikon}
                   </svg>
                 </span>
-                <span className="t">{m.label}</span>
+                <span className="label-menu">{m.label}</span>
+                <svg
+                  className="panah-menu"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9 6l6 6-6 6" />
+                </svg>
               </Link>
             ))}
+          </div>
+
+          <div className="daftar-menu daftar-menu-saklar">
             <TombolModeGelap />
           </div>
 
