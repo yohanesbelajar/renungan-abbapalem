@@ -59,6 +59,7 @@ export async function GET(
           // Jangan biarkan CDN menyimpan potongan 206: satu URL bisa
           // menyajikan byte awal untuk permintaan lain. Cukup cache browser.
           "Cache-Control": "private, max-age=31536000",
+          Vary: "Range",
         },
       });
     }
@@ -71,6 +72,7 @@ export async function GET(
       "Content-Length": String(total),
       "Accept-Ranges": "bytes",
       "Cache-Control": "public, max-age=31536000, immutable",
+      Vary: "Range",
     },
   });
 }
@@ -94,6 +96,7 @@ export async function HEAD(
       "Content-Length": res.headers.get("content-length") ?? "",
       "Accept-Ranges": "bytes",
       "Cache-Control": "public, max-age=31536000, immutable",
+      Vary: "Range",
     },
   });
 }
