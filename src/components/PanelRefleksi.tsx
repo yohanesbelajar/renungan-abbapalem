@@ -1,9 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { muatSesi } from "@/lib/sesi-klien";
+import { DAFTAR_KITAB } from "@/lib/daftar-alkitab";
+import {
+  cariPemicu,
+  pecahRefleksi,
+  pilihKitab,
+  saringKitab,
+  type Pemicu,
+} from "@/lib/ayat-refleksi";
+import TeksRefleksi from "@/components/TeksRefleksi";
 
 const BATAS = 1000;
 
@@ -28,8 +37,32 @@ export default function PanelRefleksi({
   // Saat kolom diklik, kotak tulis melebar hampir menutupi layar (mode menulis).
   // "Selip" (⌄) menutupnya kembali; isi tulisan tetap ada.
   const [melebar, setMelebar] = useState(false);
+  // Saran kitab saat mengetik "/" (mis. "/mat" → Matius).
+  const [pemicu, setPemicu] = useState<Pemicu | null>(null);
+  const [pilihan, setPilihan] = useState(0);
   const refTulis = useRef<HTMLTextAreaElement | null>(null);
   const sudahDisunting = useRef(false);
+  const kursorTertunda = useRef<number | null>(null);
+
+  const saran = useMemo(
+    () => (pemicu ? saringKitab(DAFTAR_KITAB, pemicu.kueri) : []),
+    [pemicu],
+  );
+  const adaTautan = useMemo(
+    () => pecahRefleksi(isi, DAFTAR_KITAB).some((b) => b.jenis === "tautan"),
+    [isi],
+  );
+
+  // Kembalikan kursor ke sesudah nama kitab yang dipilih.
+  useEffect(() => {
+    const pos = kursorTertunda.current;
+    if (pos === null) return;
+    kursorTertunda.current = null;
+    const el = refTulis.current;
+    if (!el) return;
+    el.focus({ preventScroll: true });
+    el.setSelectionRange(pos, pos);
+  }, [isi]);
 
   useEffect(() => {
     let batal = false;
@@ -90,6 +123,24 @@ export default function PanelRefleksi({
 
   function requireLogin() {
     router.push(`/masuk?next=${encodeURIComponent(window.location.pathname)}`);
+  }
+
+  // Ketuk/enter pada saran: "/..." diganti nama kitab lengkap + spasi.
+  function pakaiSaran(nama: string) {
+    if (!pemicu) return;
+    const hasil = pilihKitab(isi, pemicu, nama);
+    kursorTertunda.current = hasil.kursor;
+    sudahDisunting.current = true;
+    setIsi(hasil.teks);
+    setPemicu(null);
+    setPilihan(0);
+    setPesan(null);
+    setGagal(false);
+  }
+
+  function perbaruiPemicu(el: HTMLTextAreaElement) {
+    setPemicu(cariPemicu(el.value, el.selectionStart ?? el.value.length));
+    setPilihan(0);
   }
 
   async function simpan() {
@@ -198,14 +249,63 @@ export default function PanelRefleksi({
               setIsi(e.target.value);
               setPesan(null);
               setGagal(false);
+              perbaruiPemicu(e.target);
+            }}
+            onSelect={(e) => perbaruiPemicu(e.currentTarget)}
+            onKeyDown={(e) => {
+              if (!pemicu || saran.length === 0) return;
+              if (e.key === "ArrowDown") {
+                e.preventDefault();
+                setPilihan((p) => (p + 1) % saran.length);
+              } else if (e.key === "ArrowUp") {
+                e.preventDefault();
+                setPilihan((p) => (p - 1 + saran.length) % saran.length);
+              } else if (e.key === "Enter" || e.key === "Tab") {
+                e.preventDefault();
+                pakaiSaran(saran[Math.min(pilihan, saran.length - 1)].nama);
+              } else if (e.key === "Escape") {
+                e.preventDefault();
+                e.stopPropagation();
+                setPemicu(null);
+              }
             }}
             placeholder="Satu kalimat atau satu paragraf — apa yang mengena hari ini…"
             aria-describedby="hitung-refleksi"
             aria-expanded={melebar}
           />
+          {pemicu && saran.length > 0 && (
+            <ul className="refleksi-saran" role="listbox" aria-label="Saran kitab">
+              {saran.map((k, i) => (
+                <li
+                  key={k.kode}
+                  role="option"
+                  aria-selected={i === Math.min(pilihan, saran.length - 1)}
+                >
+                  <button
+                    type="button"
+                    tabIndex={-1}
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => pakaiSaran(k.nama)}
+                  >
+                    {k.nama}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
           <p id="hitung-refleksi" className="refleksi-hitung">
             {isi.length}/{BATAS}
           </p>
+          {adaTautan && (
+            <div className="refleksi-pratinjau">
+              <p className="refleksi-pratinjau-label">Pratinjau</p>
+              <TeksRefleksi
+                teks={isi}
+                daftar={DAFTAR_KITAB}
+                className="refleksi-pratinjau-isi"
+              />
+            </div>
+          )}
         </div>
       </div>
 

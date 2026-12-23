@@ -6,6 +6,8 @@ import { formatTanggalID } from "@/lib/dates";
 import LogoutButton from "@/components/LogoutButton";
 import AturUsername from "@/components/AturUsername";
 import SaklarPbGrup from "@/components/profil/SaklarPbGrup";
+import TeksRefleksi from "@/components/TeksRefleksi";
+import { DAFTAR_KITAB } from "@/lib/daftar-alkitab";
 
 
 export const dynamic = "force-dynamic";
@@ -156,9 +158,11 @@ export default async function ProfilePage() {
                       {formatTanggalID(d.devotion_date)}
                     </span>
                   </div>
-                  <p className="mt-1 whitespace-pre-line text-sm text-slate-600">
-                    {r.isi}
-                  </p>
+                  <TeksRefleksi
+                    teks={r.isi as string}
+                    daftar={DAFTAR_KITAB}
+                    className="mt-1 whitespace-pre-line text-sm text-slate-600"
+                  />
                 </li>
               );
             })}
