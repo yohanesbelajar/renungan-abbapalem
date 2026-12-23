@@ -122,7 +122,7 @@ export default async function DevotionPage({
         <PemutarAudio
           slug={d.slug}
           judul={d.title}
-          src={urlAudio(audio.berkas)}
+          src={urlAudio(audio.berkas, audio.hash ?? audio.berkas)}
           durasi={audio.durasi}
         />
       )}

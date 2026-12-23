@@ -12,6 +12,9 @@ export type EntriAudio = {
   durasi: number;
   judul: string;
   tanggal: string;
+  // Sidik isi audio (ditulis buat_audio.py). Dipakai sebagai `?v=` di URL
+  // pemutar supaya tiap audio punya alamat sendiri di cache CDN.
+  hash?: string;
 };
 
 export type ManifestAudio = Record<string, EntriAudio>;
@@ -48,8 +51,16 @@ export async function audioUntuk(slug: string): Promise<EntriAudio | null> {
   return segar[slug] ?? null;
 }
 
-export function urlAudio(berkas: string): string {
+export function urlAudio(berkas: string, versi?: string): string {
   // Lewat rute sendiri supaya bisa di-cache CDN + browser (Supabase mengirim
   // no-cache sehingga audio terasa patah-patah saat play/geser).
-  return `/api/audio/${encodeURIComponent(berkas)}`;
+  //
+  // `?v=<hash>`: CDN Vercel pernah menyimpan jawaban 200 PENUH untuk URL audio
+  // baru (permintaan pertama tanpa header Range), lalu menyajikan 200 itu
+  // untuk permintaan Range berikutnya (206 diharapkan). Safari/iOS menolak
+  // memutar audio yang dijawab 200 untuk permintaan Range ("tidak bisa
+  // di-play"). Hash isi mengubah URL setiap audio dibuat ulang, sehingga URL
+  // yang sempat tercemar jawaban 200 tidak pernah dipakai lagi.
+  const q = versi ? `?v=${encodeURIComponent(versi)}` : "";
+  return `/api/audio/${encodeURIComponent(berkas)}${q}`;
 }
