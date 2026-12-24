@@ -86,7 +86,7 @@ export default async function HomePage({
                   {hariIni ? "Saat teduh hari ini" : "Saat teduh terbaru"}
                 </p>
 
-                <h1 className="judul-editorial mt-4 max-w-[19ch] text-balance text-[32px] text-plum sm:text-[46px] lg:text-[50px]">
+                <h1 className="judul-editorial mt-4 max-w-[19ch] text-balance text-[34px] text-plum sm:text-[48px] lg:text-[54px]">
                   {/* "&" tidak boleh terpisah dari kata sesudahnya di ujung baris */}
                   {featured.title.replace(/&\s+/g, "&\u00a0")}
                 </h1>
@@ -114,14 +114,14 @@ export default async function HomePage({
               {/* Rail: tema bulan + edisi sebelumnya */}
               <aside className="border-t border-garis pt-5 sm:border-l sm:border-t-0 sm:pl-10 sm:pt-0">
                 <p className="label-kecil text-tinta-3">Tema bulan ini</p>
-                <p className="judul-editorial mt-2 text-[28px] text-plum sm:text-[30px]">
+                <p className="judul-editorial mt-2 text-[30px] text-plum sm:text-[34px]">
                   {featured.theme || "Saat Teduh"}
                 </p>
                 <p className="mt-2 text-[13px] tracking-[0.04em] text-tinta-3">
                   {bulanIni} · edisi harian
                 </p>
 
-                <div className="my-6 h-px bg-garis" />
+                <div className="my-7 h-px bg-garis" />
 
                 <p className="label-kecil text-tinta-3">Edisi sebelumnya</p>
                 <ul className="edisi-lalu">
@@ -166,7 +166,7 @@ export default async function HomePage({
             <h2 className="judul-editorial mt-2 text-[30px] text-plum sm:text-[34px]">
               Saat teduh terbaru
             </h2>
-            <p className="mt-2 text-[15px] text-tinta-2">
+            <p className="mt-2 text-[15px] leading-relaxed text-tinta-2">
               Edisi {bulanIni} dan sebelumnya.
             </p>
           </div>

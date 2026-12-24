@@ -209,10 +209,10 @@ export default function Alkitab() {
     <div className="mx-auto max-w-3xl px-4 pb-40 pt-6 sm:py-10 sm:pb-32">
       <p className="label-kecil text-ungu">Alkitab</p>
       <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="judul-rapat text-[26px] text-plum sm:text-[34px]">
+        <h1 className="judul-rapat text-[28px] text-plum sm:text-[36px]">
           {kode && info ? (pasal ? `${info.nama} ${pasal}` : info.nama) : "Baca Alkitab"}
         </h1>
-        <div className="flex items-center gap-1 rounded-full bg-krem-2 p-1">
+        <div className="flex items-center gap-1 rounded-full bg-krem-2 p-1 shadow-[inset_0_0_0_1px_rgba(74,35,82,0.06)]">
           <button onClick={() => gantiVersi("tb")} className={kelasTombol(versi === "tb")} type="button">
             TB
           </button>
@@ -231,13 +231,13 @@ export default function Alkitab() {
               <h2 className="mb-2 text-[13px] font-semibold uppercase tracking-wide text-tinta-3">
                 {gi === 0 ? "Perjanjian Lama" : "Perjanjian Baru"}
               </h2>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-2.5">
                 {grup.map((b) => (
                   <button
                     key={b.kode}
                     type="button"
                     onClick={() => bukaKitab(b.kode)}
-                    className="kartu inline-flex min-h-11 items-center px-3 py-2.5 text-left text-[14px] font-medium text-tinta hover:border-ungu"
+                    className="kartu kartu-naik kartu-alkitab inline-flex min-h-12 items-center px-3.5 py-3 text-left text-[14.5px] font-medium text-tinta"
                   >
                     {b.nama}
                   </button>
@@ -262,13 +262,13 @@ export default function Alkitab() {
           >
             ← Semua kitab
           </button>
-          <div className="grid grid-cols-6 gap-2 sm:grid-cols-10">
+          <div className="grid grid-cols-6 gap-2 sm:grid-cols-10 sm:gap-2.5">
             {kitab.pasal.map((_, i) => (
               <button
                 key={i}
                 type="button"
                 onClick={() => bukaPasal(i + 1)}
-                className="kartu inline-flex min-h-11 min-w-11 items-center justify-center py-2.5 text-center text-[14px] font-medium text-tinta hover:border-ungu"
+                className="kartu kartu-naik kartu-alkitab inline-flex min-h-12 min-w-11 items-center justify-center py-3 text-center text-[14.5px] font-medium text-tinta"
               >
                 {i + 1}
               </button>
@@ -313,7 +313,7 @@ export default function Alkitab() {
 
           {memuat && <p className="py-8 text-center text-[14px] text-tinta-3">Memuat teks…</p>}
 
-          <div className="kartu p-5 sm:p-6">
+          <div className="kartu p-5 sm:p-7">
             {ayat.map((t, i) => (
               <p
                 key={i}
@@ -322,7 +322,7 @@ export default function Alkitab() {
                   const idx = potongan.findIndex((p) => i >= p.dari && i <= p.sampai);
                   if (idx >= 0) putar(idx);
                 }}
-                className={`cursor-pointer rounded px-1 py-0.5 text-[16.5px] leading-[1.85] transition-colors ${
+                className={`cursor-pointer rounded px-1.5 py-1 text-[17px] leading-[1.9] transition-colors ${
                   ayatAktif === i ? "bg-lavender text-plum" : "text-tinta"
                 }`}
               >
