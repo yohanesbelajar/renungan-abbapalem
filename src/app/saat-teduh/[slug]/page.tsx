@@ -137,7 +137,13 @@ export default async function DevotionPage({
       <p className="a-kolofon">Dept. Pengajaran Abbalove Palem</p>
 
       {/* Aksi — status hati/selesai dibaca di browser */}
-      <DevotionActions devotionId={d.id} heartsCount={d.hearts_count} />
+      <DevotionActions
+        devotionId={d.id}
+        heartsCount={d.hearts_count}
+        slug={d.slug}
+        judul={d.title}
+        tanggal={tanggalPanjang(d.devotion_date)}
+      />
 
       {/* Panen refleksi: catatan pribadi + bagikan ke WhatsApp */}
       <PanelRefleksi

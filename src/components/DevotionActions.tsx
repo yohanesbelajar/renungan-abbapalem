@@ -11,15 +11,23 @@ import { muatSesi } from "@/lib/sesi-klien";
 export default function DevotionActions({
   devotionId,
   heartsCount: initialCount,
+  slug,
+  judul,
+  tanggal,
 }: {
   devotionId: string;
   heartsCount: number;
+  slug: string;
+  judul: string;
+  tanggal: string;
 }) {
   const router = useRouter();
   const [count, setCount] = useState(initialCount);
   const [hearted, setHearted] = useState(false);
   const [completed, setCompleted] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [bagiSibuk, setBagiSibuk] = useState(false);
+  const [pesanBagikan, setPesanBagikan] = useState<string | null>(null);
 
   useEffect(() => {
     let batal = false;
@@ -107,7 +115,52 @@ export default function DevotionActions({
     setBusy(false);
   }
 
+  // Bagikan edisi ke WhatsApp/aplikasi lain: kartu gambar (judul + tema +
+  // tanggal, 1200×630) + teks pengantar + tautan. Gambar ikut dikirim lewat
+  // lembar bagikan perangkat supaya di WhatsApp tampil gambar, bukan cuma teks.
+  // Kalau perangkat tidak mendukung berbagi berkas, kartu diunduh.
+  async function bagikanEdisi() {
+    if (bagiSibuk) return;
+    setBagiSibuk(true);
+    setPesanBagikan(null);
+    const tautan = `${window.location.origin}/saat-teduh/${slug}`;
+    const kartu = `/saat-teduh/${slug}/opengraph-image`;
+    const teks = `✧ ${judul} — ${tanggal}\n\n${tautan}`;
+    try {
+      const res = await fetch(kartu);
+      if (!res.ok) throw new Error(String(res.status));
+      const blob = await res.blob();
+      const berkas = new File([blob], `saat-teduh-${slug}.png`, { type: "image/png" });
+      const data: ShareData = { files: [berkas], title: judul, text: teks };
+      if (typeof navigator !== "undefined" && navigator.canShare?.(data)) {
+        try {
+          await navigator.share(data);
+          return;
+        } catch (e) {
+          if ((e as { name?: string })?.name === "AbortError") return;
+        }
+      }
+    } catch {
+      // Gagal menyiapkan gambar → lanjut ke jalur teks di bawah.
+    }
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      try {
+        await navigator.share({ title: judul, text: teks });
+        return;
+      } catch (e) {
+        if ((e as { name?: string })?.name === "AbortError") return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(teks);
+      setPesanBagikan("Teks & tautan disalin — tempel di aplikasi mana pun.");
+    } catch {
+      window.open(tautan, "_blank", "noopener,noreferrer");
+    }
+  }
+
   return (
+    <>
     <div className="aksi-lembar mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
       <button
         onClick={toggleHeart}
@@ -162,6 +215,23 @@ export default function DevotionActions({
         <span>{completed ? "Selesai dibaca" : "Selesai membaca"}</span>
       </button>
 
+      <button
+        type="button"
+        onClick={bagikanEdisi}
+        disabled={bagiSibuk}
+        className="btn btn-sm btn-halus"
+        data-bagikan-edisi
+      >
+        <span aria-hidden>↗</span>
+        <span>{bagiSibuk ? "Menyiapkan…" : "Bagikan"}</span>
+      </button>
+
     </div>
+    {pesanBagikan && (
+      <p className="mt-2 text-[13px] text-tinta-2" role="status">
+        {pesanBagikan}
+      </p>
+    )}
+    </>
   );
 }
