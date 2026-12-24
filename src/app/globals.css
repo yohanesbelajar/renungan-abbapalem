@@ -2600,3 +2600,68 @@ html[data-musim="natal"] .tombol-musik-natal {
     font-size: 14px;
   }
 }
+
+/* Tombol Masuk gaya baru (permintaan Jo 25 Des 2026: "percantik tombol masuk"):
+   pil terisi gradasi plum→ungu dengan ikon panah-masuk, bayangan lembut,
+   dan kilau halus saat didekatkan — tetap tombol (label "Masuk" tak berubah),
+   lebar & tinggi tetap supaya tata letak tab tidak bergeser. Mode gelap ikut
+   token warna supaya kontras tetap ≥ AA. */
+.akun-strip .btn-masuk-senja {
+  min-height: 38px;
+  padding: 0 0.95rem;
+  min-width: 0;
+  gap: 0.4rem;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  color: #fff;
+  background: linear-gradient(180deg, #963296 0%, #7a2679 60%, #6d216c 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 1px 2px rgba(53, 22, 58, 0.25), 0 8px 18px -10px rgba(122, 38, 121, 0.65);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+.akun-strip .btn-masuk-senja svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  opacity: 0.95;
+}
+.akun-strip .btn-masuk-senja:hover {
+  filter: brightness(1.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 2px 4px rgba(53, 22, 58, 0.28), 0 12px 24px -10px rgba(122, 38, 121, 0.7);
+  transform: translateY(-1px);
+}
+.akun-strip .btn-masuk-senja:active {
+  transform: translateY(0);
+  filter: brightness(0.96);
+}
+.akun-strip .btn-masuk-senja[aria-busy="true"] {
+  opacity: 0.85;
+}
+:root[data-tema="gelap"] .akun-strip .btn-masuk-senja {
+  background: linear-gradient(180deg, #c07ad0 0%, #a05db4 100%);
+  color: #1b1320;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 8px 18px -10px rgba(0, 0, 0, 0.7);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="terang"]) .akun-strip .btn-masuk-senja {
+    background: linear-gradient(180deg, #c07ad0 0%, #a05db4 100%);
+    color: #1b1320;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35),
+      0 8px 18px -10px rgba(0, 0, 0, 0.7);
+  }
+}
+@media (min-width: 640px) {
+  .akun-strip .btn-masuk-senja {
+    min-height: 42px;
+    padding: 0 1.15rem;
+    font-size: 14px;
+  }
+  .akun-strip .btn-masuk-senja svg {
+    width: 16px;
+    height: 16px;
+  }
+}

@@ -35,8 +35,13 @@ export default function HeaderAkun() {
         <Link
           href="/masuk"
           aria-busy={sesi === null}
-          className="btn btn-masuk btn-sm ml-1 min-w-[76px]"
+          className="btn btn-masuk-senja btn-sm ml-1 min-w-[76px]"
         >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+            <path d="M10 17l5-5-5-5" />
+            <path d="M15 12H3" />
+          </svg>
           Masuk
         </Link>
       )}
