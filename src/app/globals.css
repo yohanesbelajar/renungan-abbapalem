@@ -2562,3 +2562,41 @@ html[data-musim="natal"] .tombol-musik-natal {
 .kaki-pendar {
   font-size: 12.5px;
 }
+
+/* Tombol Masuk di ujung kanan strip tab (perintah Jo 25 Des 2026) — dulu
+   berdiri sendiri di baris tipis di bawah tab dan terlihat menggantung.
+   Sekarang ikut strip yang sama: tab digeser sepanjang lebar tombol supaya
+   tidak pernah bertumpuk; tanpa baris tambahan, tinggi kepala susut 44 px. */
+.tabstrip {
+  padding-right: 92px;
+}
+.akun-strip {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  z-index: 3;
+}
+.akun-strip .btn-masuk {
+  min-height: 38px;
+  padding: 0 0.85rem;
+  min-width: 0;
+  font-size: 13px;
+  border-radius: 999px;
+}
+@media (min-width: 640px) {
+  .tabstrip {
+    padding-right: 108px;
+  }
+  .akun-strip {
+    top: 8px;
+    right: 8px;
+  }
+  .akun-strip .btn-masuk {
+    min-height: 42px;
+    padding: 0 1.1rem;
+    font-size: 14px;
+  }
+}
