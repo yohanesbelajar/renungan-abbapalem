@@ -16,10 +16,12 @@ identitas tanpa persetujuan Jo.
 - Supabase (PostgreSQL + Auth) — skema: `../Tahap 1 Perencanaan/schema.sql`
   lalu patch `supabase-patch-set-role.sql`
 - Vercel (hosting) + Vercel Cron sekali sehari untuk penerbitan terjadwal
-  (`vercel.json`, jadwal `5 0 * * *`). Menurut data `published_at` 30 edisi
-  terakhir, edisi tayang pukul **00:05 WIB (17:05 UTC)** — catatan lama yang
-  menyebut 07:05 WIB keliru (audit 22 Des 2026, R6); selisih jam terhadap
-  dokumentasi Vercel tidak bisa diverifikasi dari kode.
+  (`vercel.json`, jadwal `5 0 * * *` = 00:05 UTC / 07:05 WIB). Menurut data
+  `published_at` 200 edisi terakhir, seluruh edisi tayang pukul **17:05 UTC
+  (00:05 WIB)** — jadi cron yang benar-benar berjalan di produksi 17:05 UTC,
+  belum cocok dengan `vercel.json` di repo; selisih ini tidak bisa dipastikan
+  dari kode (perlu dicek di dasbor Vercel). Usul: setelah dipastikan, samakan
+  `vercel.json` ke `5 17 * * *`.
 
 ## Pemasangan (urut)
 
@@ -43,7 +45,8 @@ identitas tanpa persetujuan Jo.
    ```
 5. **Vercel** — hubungkan repo GitHub (akun Jo), set env yang sama.
    Cron sudah dikonfigurasi di `vercel.json` (jadwal `5 0 * * *` — sekali
-   sehari; edisi tayang pukul 00:05 WIB / 17:05 UTC menurut data).
+   sehari; menurut data `published_at`, edisi tayang 17:05 UTC / 00:05 WIB —
+   lihat catatan selisih jadwal di bagian Teknologi).
 6. **Uji** — pastikan kriteria di `../Tahap 1 Perencanaan/laporan-tahap1.md` §7 lulus.
 
 ## Struktur
@@ -80,3 +83,6 @@ public/manifest.webmanifest  manifest PWA
 - Tombol "Lanjutkan dengan Google" aktif di `/masuk` dan `/daftar`
   (`src/components/GoogleButton.tsx`) — catatan lama "ditunda" sudah tidak
   berlaku (audit 22 Des 2026, R6).
+- Halaman yang tidak ada wajib 404 sungguhan (`notFound()`), dan `generateMetadata`
+  rute dinamis harus memberi judul "Halaman tidak ditemukan" saat datanya kosong
+  — supaya judul tab tidak jatuh ke nama situs.

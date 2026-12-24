@@ -23,6 +23,43 @@ function kelasTombol(aktif: boolean) {
   }`;
 }
 
+// Kerangka halaman Alkitab sebelum data siap: tingginya dibuat sama dengan
+// tampilan akhir supaya kaki halaman tidak melompat saat halaman dibuka (CLS).
+// Dipakai sebagai fallback Suspense di src/app/alkitab/page.tsx.
+export function KerangkaAlkitab() {
+  return (
+    <div className="mx-auto max-w-3xl px-4 pb-40 pt-6 sm:py-10 sm:pb-32">
+      <p className="label-kecil text-ungu">Alkitab</p>
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
+        <h1 className="judul-rapat text-[26px] text-plum sm:text-[34px]">Baca Alkitab</h1>
+        <div className="flex items-center gap-1 rounded-full bg-krem-2 p-1">
+          <button className={kelasTombol(true)} type="button">
+            TB
+          </button>
+          <button className={kelasTombol(false)} type="button">
+            BIMK
+          </button>
+        </div>
+      </div>
+      <p className="mt-1 text-[13px] text-tinta-3">Memuat Alkitab…</p>
+      <div aria-hidden className="mt-6 space-y-6">
+        {[PL, 27].map((jumlah, gi) => (
+          <section key={gi}>
+            <h2 className="mb-2 text-[13px] font-semibold uppercase tracking-wide text-tinta-3">
+              {gi === 0 ? "Perjanjian Lama" : "Perjanjian Baru"}
+            </h2>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+              {Array.from({ length: jumlah }, (_, i) => (
+                <div key={i} className="kartu min-h-11" />
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function Alkitab() {
   const params = useSearchParams();
   const versiAwal = (params.get("versi") === "bimk" ? "bimk" : "tb") as Versi;
@@ -232,16 +269,22 @@ export default function Alkitab() {
                 {gi === 0 ? "Perjanjian Lama" : "Perjanjian Baru"}
               </h2>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                {grup.map((b) => (
-                  <button
-                    key={b.kode}
-                    type="button"
-                    onClick={() => bukaKitab(b.kode)}
-                    className="kartu inline-flex min-h-11 items-center px-3 py-2.5 text-left text-[14px] font-medium text-tinta hover:border-ungu"
-                  >
-                    {b.nama}
-                  </button>
-                ))}
+                {daftar.length === 0
+                  ? // kerangka setinggi tombol asli sampai daftar.json siap,
+                  // supaya kaki halaman tidak melompat (CLS)
+                    Array.from({ length: gi === 0 ? PL : 27 }, (_, i) => (
+                      <div key={i} aria-hidden className="kartu min-h-11" />
+                    ))
+                  : grup.map((b) => (
+                      <button
+                        key={b.kode}
+                        type="button"
+                        onClick={() => bukaKitab(b.kode)}
+                        className="kartu inline-flex min-h-11 items-center px-3 py-2.5 text-left text-[14px] font-medium text-tinta hover:border-ungu"
+                      >
+                        {b.nama}
+                      </button>
+                    ))}
               </div>
             </section>
           ))}

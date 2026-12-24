@@ -33,7 +33,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const hasil = await topikDari(slug);
-  if (!hasil) return {};
+  if (!hasil) return { title: "Halaman tidak ditemukan" };
   const { topik, edisi } = hasil;
   return {
     title: `Topik ${topik.tema}`,
