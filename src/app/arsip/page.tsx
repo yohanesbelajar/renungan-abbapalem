@@ -431,7 +431,7 @@ export default async function ArchivePage({
           className={`${mode === "cari" ? "mt-3" : "mt-6"} scroll-mt-24 space-y-10`}
         >
           {mode === "bulan" ? (
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
               {devotions.map((d) => (
                 <DevotionCardItem key={d.slug} d={d} />
               ))}
@@ -456,7 +456,7 @@ export default async function ArchivePage({
                     </Link>
                   )}
                 </div>
-                <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                <div className="mt-4 grid gap-4 sm:grid-cols-2 sm:gap-5">
                   {g.items.map((d) => (
                     <DevotionCardItem key={d.slug} d={d} />
                   ))}
