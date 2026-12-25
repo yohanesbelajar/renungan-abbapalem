@@ -114,7 +114,7 @@ export default async function DevotionPage({
         )}
       </div>
 
-      <h1 className="judul-editorial mt-4 max-w-[23ch] text-[34px] text-plum sm:text-[48px]">
+      <h1 className="judul-editorial mt-4 max-w-[23ch] text-[31px] text-plum sm:text-[46px]">
         {d.title}
       </h1>
 

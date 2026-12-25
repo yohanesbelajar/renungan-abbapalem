@@ -235,7 +235,7 @@ export default function BacaanPb() {
     const hariTampil = sebelum ? JADWAL_PB[0] : hariIni;
     const sudah = hariTampil ? selesai.has(hariTampil.tanggal) : false;
     return (
-      <section className="kartu kartu-naik mt-6 p-5 sm:p-7" aria-labelledby="pb-kartu-judul">
+      <section className="kartu mt-6 p-5 sm:p-7" aria-labelledby="pb-kartu-judul">
         <p className="label-kecil text-ungu">
           {sebelum ? "Program dimulai" : rampung ? "Program selesai" : "Bacaan hari ini"}
         </p>
@@ -353,8 +353,8 @@ export default function BacaanPb() {
       data-halaman="bacaan-pb"
       className="mx-auto max-w-3xl px-4 pb-16 pt-6 sm:px-8 sm:pt-10"
     >
-      <h1 className="judul-editorial text-[34px] text-plum sm:text-[44px]">Bacaan PB 2027</h1>
-      <p className="mt-2 text-[16px] leading-[1.78] text-tinta-2">
+      <h1 className="judul-editorial text-[32px] text-plum sm:text-[42px]">Bacaan PB 2027</h1>
+      <p className="mt-2 text-[15px] leading-relaxed text-tinta-2">
         Membaca seluruh Perjanjian Baru dalam 123 hari, 16 Januari – 18 Mei 2027.
       </p>
 
@@ -427,10 +427,10 @@ export default function BacaanPb() {
       {/* Daftar lengkap 123 hari — dilipat */}
       <section className="mt-10" aria-labelledby="pb-semua-judul">
         <div className="border-t border-garis pt-6">
-          <h2 id="pb-semua-judul" className="judul-editorial text-[24px] text-plum">
+          <h2 id="pb-semua-judul" className="judul-editorial text-[22px] text-plum">
             Semua 123 hari
           </h2>
-          <p className="mt-1.5 text-[14.5px] leading-[1.75] text-tinta-2">
+          <p className="mt-1 text-[13.5px] leading-relaxed text-tinta-2">
             Jadwal lengkap per bulan. Semua hari bisa dicentang, maju maupun mundur.
           </p>
 

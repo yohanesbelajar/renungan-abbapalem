@@ -32,11 +32,7 @@
   --color-gelap-2: #221d2e;
   /* Aksen "nabrak" dari banner: jingga senja + amber */
   --color-jingga: #8a4318;
-  /* senja dipakai untuk teks kutipan ayat (`.a-tamat` = tanda penutup,
-     `.daftar-isi` nomor pertanyaan). #e08a00 di atas krem hanya 2,57:1 —
-     di bawah AA. Digelapkan ke #a35f00 = 4,77:1 di atas krem, 5,01:1 di
-     atas kertas, 4,50:1 di atas krem-2; hue & kesan hangat tetap. */
-  --color-senja: #a35f00;
+  --color-senja: #e08a00;
   --color-senja-muda: #f7c274;
   --color-merah: #e01b22;
   /* Papan grup: latar status baca + bintang mingguan */
@@ -953,83 +949,18 @@ body {
 .kartu {
   background: var(--color-kertas);
   border: 1px solid var(--color-garis);
-  border-radius: 18px;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset,
-    0 1px 2px rgba(74, 35, 82, 0.05), 0 10px 28px -16px rgba(74, 35, 82, 0.24);
+  border-radius: 14px;
+  box-shadow: var(--shadow-kartu);
 }
 
 .kartu-naik {
-  transition: transform 0.2s ease, box-shadow 0.2s ease,
-    border-color 0.2s ease;
+  transition: transform 0.18s ease, box-shadow 0.18s ease,
+    border-color 0.18s ease;
 }
 .kartu-naik:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 2px 4px rgba(74, 35, 82, 0.07),
-    0 20px 44px -18px rgba(74, 35, 82, 0.3);
-  border-color: rgba(150, 50, 150, 0.26);
-}
-
-/* ---- Kartu daftar renungan (/arsip) --------------------------------
-   Judul serif seperti halaman baca, jarak dalam lebih lega; nomor
-   tanggal tetap kecil supaya judul yang menonjol. */
-.kartu-renungan {
-  padding: 1.35rem 1.4rem 1.1rem;
-  border-radius: 18px;
-}
-.kartu-renungan .tgl-kartu {
-  font-size: 12.5px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-tinta-3);
-  font-variant-numeric: tabular-nums;
-}
-.kartu-renungan h2,
-.kartu-renungan h3 {
-  margin-top: 0.55rem;
-  font-family: var(--font-newsreader), Georgia, "Times New Roman", serif;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  line-height: 1.16;
-  font-size: 20px;
-}
-@media (min-width: 640px) {
-  .kartu-renungan h2,
-  .kartu-renungan h3 {
-    font-size: 22px;
-  }
-}
-.kartu-renungan .tema-kartu {
-  font-size: 12.5px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--color-ungu-2);
-}
-.kartu-renungan .kaki-kartu {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-top: auto;
-  padding-top: 1rem;
-  font-size: 12.5px;
-  color: var(--color-tinta-3);
-}
-.kartu-renungan .hati-nilai {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-}
-.kartu-renungan .panah-kartu {
-  width: 16px;
-  height: 16px;
-  color: var(--color-ungu);
-  opacity: 0.55;
-  transition: transform 0.2s ease, opacity 0.2s ease;
-}
-.kartu-renungan:hover .panah-kartu {
-  opacity: 1;
-  transform: translateX(3px);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-naik);
+  border-color: rgba(150, 50, 150, 0.28);
 }
 
 /* Label kecil huruf besar */
@@ -1599,6 +1530,7 @@ html[data-musim="natal"] .tombol-musik-natal {
 
 
 /* ========== Efek klik global ============================================
+   Umpan balik halus di titik tekan mana pun (lihat components/EfekKlik.tsx).
    Satu cincin tipis + pendar yang memudar ±0,45 detik lalu lenyap.
    Lapisan `pointer-events: none` supaya tidak pernah menahan klik. */
 .efek-klik-lapisan {
@@ -2462,206 +2394,8 @@ html[data-musim="natal"] .tombol-musik-natal {
   }
 }
 
-/* ========== Sapuan restyle 25 Des 2026 (cabang restyle/desi-25des) =====
-   Tampilan saja: skala huruf, jarak, sudut lengkung, bayangan, latar lembut.
-   Tidak ada kata, tautan, atau perilaku yang diubah — semua kelas sudah ada
-   dan memakai token yang sama sehingga mode terang/gelap tetap selaras. */
-
-/* 1. Beranda: latar hero diberi pendar ungu sangat tipis supaya judul
-      terasa "berdiri" tanpa ramai; jarak masthead–judul ditambah sedikit. */
-.hero-depan {
-  background: radial-gradient(
-    120% 85% at 50% -25%,
-    rgba(150, 50, 150, 0.055) 0%,
-    rgba(253, 249, 243, 0) 62%
-  );
-}
-:root[data-tema="gelap"] .hero-depan {
-  background: radial-gradient(
-    120% 85% at 50% -25%,
-    rgba(192, 122, 208, 0.1) 0%,
-    rgba(18, 16, 22, 0) 62%
-  );
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-tema="terang"]) .hero-depan {
-    background: radial-gradient(
-      120% 85% at 50% -25%,
-      rgba(192, 122, 208, 0.1) 0%,
-      rgba(18, 16, 22, 0) 62%
-    );
-  }
-}
-.hero-depan .judul-editorial {
-  letter-spacing: -0.018em;
-}
-.hero-depan .drop-cap {
-  max-width: 56ch;
-}
-.hero-depan .drop-cap::first-letter {
-  padding: 0.05em 0.06em 0 0;
-}
-
-/* 2. Halaman baca: jarak antarbagian lebih lapang, folio & kolofon rapi. */
-.isi-teduh {
-  line-height: 1.78;
-}
-.isi-teduh > div + div {
-  margin-top: 1.15em;
-}
-.isi-teduh .daftar-isi {
-  margin: 1.7rem 0;
-  padding: 1.15rem 0;
-}
-.isi-teduh .daftar-isi li {
-  margin-bottom: 1.1rem;
-  line-height: 1.6;
-}
-.a-folio {
-  padding-top: 0.9rem;
-  letter-spacing: 0.14em;
-}
-.a-folio .a-tema {
-  flex-basis: 100%;
-  justify-content: flex-end;
-}
-.a-kolofon {
-  margin-top: 0.6rem;
-  padding-top: 0.9rem;
-}
-.nav-edisi {
-  padding-top: 1.1rem;
-}
-.a-tema {
-  padding-left: 0.2rem;
-}
-.edisi-taut > span:last-child {
-  font-size: 20px;
-}
-
-/* 3. Kartu: gerak halus pada panah kartu daftar; dimatikan bila pengguna
-      menolak animasi (aturan lama). */
 @media (prefers-reduced-motion: reduce) {
-  .kartu-naik,
-  .kartu-naik:hover,
-  .kartu-renungan:hover .panah-kartu {
-    transition: none;
+  .daftar-menu[data-daftar-menu] .baris-menu:hover {
     transform: none;
-  }
-}
-
-/* 4. Alkitab: tombol kitab/pasal lebih lapang dan pastikan kartu yang
-      boleh diklik punya bayangan lembut yang sama dengan kartu lain. */
-.kartu-alkitab {
-  border-radius: 14px;
-  box-shadow: 0 1px 2px rgba(74, 35, 82, 0.04),
-    0 6px 18px -14px rgba(74, 35, 82, 0.22);
-}
-
-/* 5. Footer: teks redup sedikit lebih nyaman. */
-.kaki-pendar {
-  font-size: 12.5px;
-}
-
-/* Tombol Masuk di ujung kanan strip tab (perintah Jo 25 Des 2026) — dulu
-   berdiri sendiri di baris tipis di bawah tab dan terlihat menggantung.
-   Sekarang ikut strip yang sama: tab digeser sepanjang lebar tombol supaya
-   tidak pernah bertumpuk; tanpa baris tambahan, tinggi kepala susut 44 px. */
-.tabstrip {
-  padding-right: 92px;
-}
-.akun-strip {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  bottom: 0;
-  display: flex;
-  align-items: center;
-  z-index: 3;
-}
-.akun-strip .btn-masuk {
-  min-height: 38px;
-  padding: 0 0.85rem;
-  min-width: 0;
-  font-size: 13px;
-  border-radius: 999px;
-}
-@media (min-width: 640px) {
-  .tabstrip {
-    padding-right: 108px;
-  }
-  .akun-strip {
-    top: 8px;
-    right: 8px;
-  }
-  .akun-strip .btn-masuk {
-    min-height: 42px;
-    padding: 0 1.1rem;
-    font-size: 14px;
-  }
-}
-
-/* Tombol Masuk gaya baru (permintaan Jo 25 Des 2026: "percantik tombol masuk"):
-   pil terisi gradasi plum→ungu dengan ikon panah-masuk, bayangan lembut,
-   dan kilau halus saat didekatkan — tetap tombol (label "Masuk" tak berubah),
-   lebar & tinggi tetap supaya tata letak tab tidak bergeser. Mode gelap ikut
-   token warna supaya kontras tetap ≥ AA. */
-.akun-strip .btn-masuk-senja {
-  min-height: 38px;
-  padding: 0 0.95rem;
-  min-width: 0;
-  gap: 0.4rem;
-  border-radius: 999px;
-  font-size: 13.5px;
-  font-weight: 700;
-  letter-spacing: -0.005em;
-  color: #fff;
-  background: linear-gradient(180deg, #963296 0%, #7a2679 60%, #6d216c 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    0 1px 2px rgba(53, 22, 58, 0.25), 0 8px 18px -10px rgba(122, 38, 121, 0.65);
-  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
-}
-.akun-strip .btn-masuk-senja svg {
-  width: 15px;
-  height: 15px;
-  flex: none;
-  opacity: 0.95;
-}
-.akun-strip .btn-masuk-senja:hover {
-  filter: brightness(1.12);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32),
-    0 2px 4px rgba(53, 22, 58, 0.28), 0 12px 24px -10px rgba(122, 38, 121, 0.7);
-  transform: translateY(-1px);
-}
-.akun-strip .btn-masuk-senja:active {
-  transform: translateY(0);
-  filter: brightness(0.96);
-}
-.akun-strip .btn-masuk-senja[aria-busy="true"] {
-  opacity: 0.85;
-}
-:root[data-tema="gelap"] .akun-strip .btn-masuk-senja {
-  background: linear-gradient(180deg, #c07ad0 0%, #a05db4 100%);
-  color: #1b1320;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    0 8px 18px -10px rgba(0, 0, 0, 0.7);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-tema="terang"]) .akun-strip .btn-masuk-senja {
-    background: linear-gradient(180deg, #c07ad0 0%, #a05db4 100%);
-    color: #1b1320;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35),
-      0 8px 18px -10px rgba(0, 0, 0, 0.7);
-  }
-}
-@media (min-width: 640px) {
-  .akun-strip .btn-masuk-senja {
-    min-height: 42px;
-    padding: 0 1.15rem;
-    font-size: 14px;
-  }
-  .akun-strip .btn-masuk-senja svg {
-    width: 16px;
-    height: 16px;
   }
 }
